@@ -1,2 +1,2 @@
 Disparador del workflow bench-with-engine. Cambiar este fichero lo lanza.
-Revisión 4: finales de línea LF y adaptador con -fopenmp.
+Revisión 5: --prdu con la ABI del producto (lib, directorio nativo).

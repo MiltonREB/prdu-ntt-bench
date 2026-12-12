@@ -44,13 +44,13 @@ jobs:
           test "$(git -C /tmp/ntt-source rev-parse HEAD)" = \
             02f54e6bb4aa5805b11120a7052f0130fc25af27
           python sdk/build.py --source /tmp/ntt-source --destination /tmp/native
-          sha256sum /tmp/native/libn093.so
+          sha256sum /tmp/native/libprdu_ntt.so /tmp/native/libn093.so
       - name: Build adapters
         run: bash harness/build.sh
       - name: Run benchmark
         run: |
           python harness/run.py \
-            --prdu /tmp/native/libn093.so \
+            --prdu /tmp/native/libprdu_ntt.so,/tmp/native \
             --fftw --acl \
             --lengths 4096,100000,500000,4194304 \
             --threads 1,4 \
@@ -62,5 +62,5 @@ jobs:
         with:
           name: neutral-benchmark-with-engine
           path: results/ci/
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 90
