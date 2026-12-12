@@ -5,6 +5,9 @@ name: neutral benchmark with the PRDU engine
 # Cualquiera puede repetir esta ejecución sin acceso al repositorio privado.
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '.ci/engine'
 
 permissions:
   contents: read
