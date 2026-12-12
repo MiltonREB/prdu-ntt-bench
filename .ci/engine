@@ -1,2 +1,2 @@
 Disparador del workflow bench-with-engine. Cambiar este fichero lo lanza.
-Revisión 3: adaptador enlazado con -fopenmp; tabla definitiva.
+Revisión 4: finales de línea LF y adaptador con -fopenmp.
