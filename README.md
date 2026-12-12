@@ -72,14 +72,21 @@ mismo vector, y el informe lo declara (`exactness_basis`).
 
 Ver `PROTOCOL.md` para las reglas completas y `NOTICE.md` para las licencias.
 
-## Hallazgo: la API interna no es la API del producto
+## Corrección: no era un defecto del motor
 
-La primera versión de este banco llamaba directamente a la API interna `n093_*`. Con esa API,
-crear un plan con **dos hilos** y ejecutar a longitud **100.000** provoca un fallo de segmentación
-(18 de 25 ejecuciones con la biblioteca compilada localmente, 25 de 25 con la del runner).
+Una versión anterior de este documento afirmaba que la API interna `n093_*` fallaba con dos
+hilos a longitud 100.000. **La afirmación era incorrecta y queda retirada.**
 
-No es alcanzable desde `prdu_engine_correlate`: 108 llamadas a través de la ABI pública en esa
-longitud, con 1, 2 y 4 hilos y los cuatro modos, devolvieron los coeficientes correctos.
+Lo que ocurría: el adaptador cargaba la biblioteca con `dlopen` desde un programa que **no
+enlazaba OpenMP**. En ese caso, la primera región paralela de la biblioteca puede fallar al
+inicializarse `libgomp` de forma diferida. Se reprodujo con una librería mínima de veinte
+líneas que solo contiene un `#pragma omp parallel for`:
 
-Por eso el adaptador `prdu` ahora usa **la ABI pública**, que es lo que un integrador llama de
-verdad. El defecto de la API interna queda registrado aparte y no se mide aquí.
+| Construcción | n093 | Librería mínima |
+|---|---:|---:|
+| Sonda sin enlazar OpenMP | 27/30 fallos | 13/30 fallos |
+| Sonda enlazada con `-fopenmp` | **0/30** | **0/30** |
+
+El fallo estaba en cómo se construía la sonda, no en el motor. El adaptador ahora enlaza con
+`-fopenmp`, que es lo que necesita cualquier consumidor nativo que cargue la biblioteca por
+`dlopen`. Si integras el SDK desde C++ sin enlazar OpenMP, enlázalo o precarga `libgomp`.
