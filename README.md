@@ -23,35 +23,39 @@ transformada, no el libro de cuentas.
 Antes de publicar tiempos, cada adaptador se compara **byte a byte** contra el oráculo
 congelado N05. Si uno no coincide, la ejecución falla y no se publican sus tiempos.
 
-## Primer resultado — 12 de diciembre de 2026
+## Resultado definitivo en el CI — 12 de diciembre de 2026
 
-Máquina: Intel Core i3-1005G1 @ 1,20 GHz, 2 CPU lógicas, WSL2, g++ 15.2.0, FFTW del sistema,
-ACL v1.5.1. Medianas en microsegundos por llamada completa, 32 filas, 0 fallos de exactitud.
+GitHub Actions, `ubuntu-latest`: AMD EPYC 7763, **4 vCPU**, g++ 15.2.0, FFTW del sistema,
+ACL v1.5.1. Medianas en microsegundos por llamada completa; 24 filas, **0 fallos** de
+exactitud (acuerdo entre adaptadores, sin oráculo N05 en el CI público).
 
-| Longitud | Hilos | ACL | FFTW | PRDU base | PRDU J |
+| Longitud | Hilos | ACL | FFTW | PRDU | PRDU/FFTW |
 |---|---:|---:|---:|---:|---:|
-| 4.096 | 1 | 319,8 | **50,0** | 86,4 | 71,8 |
-| 4.096 | 4 | 336,3 | 300,2 | 78,9 | **69,1** |
-| 100.000 | 1 | 12.993,9 | 3.100,3 | 3.282,3 | **2.632,4** |
-| 100.000 | 4 | 13.275,0 | 5.977,7 | 3.403,4 | **3.004,5** |
-| 500.000 | 1 | 60.049,9 | 42.297,9 | 15.464,9 | **14.400,4** |
-| 500.000 | 4 | 111.958,6 | 32.297,4 | 17.735,3 | **14.545,1** |
-| 4.194.304 | 1 | 744.297,7 | 505.819,8 | 187.778,0 | **176.790,8** |
-| 4.194.304 | 4 | 602.523,7 | 336.779,3 | 214.752,6 | **214.247,9** |
+| 4.096 | 1 | 331,39 | **43,48** | 68,80 | 1,58 |
+| 4.096 | 4 | 331,76 | 97,12 | **68,88** | 0,71 |
+| 100.000 | 1 | 13.985,76 | **2.072,44** | 2.235,73 | 1,08 |
+| 100.000 | 4 | 13.923,56 | 1.657,72 | **1.174,90** | 0,71 |
+| 500.000 | 1 | 60.928,22 | 16.679,76 | **9.936,87** | 0,60 |
+| 500.000 | 4 | 61.244,29 | **10.798,75** | 16.115,00 | 1,49 |
+| 4.194.304 | 1 | 594.761,67 | 277.530,49 | **135.298,03** | 0,49 |
+| 4.194.304 | 4 | 597.988,07 | 153.348,03 | **88.456,17** | 0,58 |
 
 **Lectura honesta:**
 
-- **FFTW gana a 4.096 con un hilo** (50 µs frente a 72 µs). No hay superioridad universal.
-- A partir de 100.000 el motor PRDU gana en todas las configuraciones: 1,2× a 2,9× frente a
-  FFTW y 4,2× a 7,7× frente a ACL.
-- Con más hilos, FFTW empeora en tamaños pequeños por el coste de su paralelismo; PRDU mejora.
-- ACL es la más lenta porque su API de convolución no expone planes reutilizables: recalcula
-  dos transformadas por llamada.
+- **PRDU gana 5 de 8 configuraciones.** Su ventaja crece con la longitud: **2,05× más rápido que
+  FFTW a 2²² con un hilo** y 1,73× con cuatro.
+- **FFTW gana a 4.096 con un hilo** (1,58×) y por poco a 100.000 con un hilo (1,08×).
+- **Anomalía que hay que mirar:** a 500.000 con cuatro hilos PRDU es **más lento que con un
+  hilo** (16,1 ms frente a 9,9 ms). El camino paralelo no está ayudando en esa configuración;
+  puede ser contención en una VM de 4 vCPU sobre un EPYC de 64 núcleos, o un reparto de trabajo
+  mejorable. Queda registrado como observación, no como conclusión.
+- **ACL es la más lenta en todo** porque su API de convolución recalcula dos transformadas por
+  llamada y no expone planes reutilizables.
 
-Estos números son de un portátil compartido con dos núcleos. No son una clasificación mundial
-y no deben citarse como tal; sirven para mostrar el método y para que cualquiera los repita.
+Números de una máquina virtual compartida. No son una clasificación mundial; sirven para mostrar
+el método y para que cualquiera los repita.
 
-## Uso
+## Uso## Uso
 
 ```bash
 bash harness/build.sh
