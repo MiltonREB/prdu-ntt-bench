@@ -1,0 +1,5 @@
+build/
+results/*/inputs/
+results/*/out-*.bin
+__pycache__/
+*.pyc
