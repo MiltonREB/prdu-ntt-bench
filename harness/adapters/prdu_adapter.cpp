@@ -1,44 +1,45 @@
-// Adaptador PRDU: carga el backend especializado y mide la llamada completa.
+// Adaptador PRDU: usa la ABI pública del producto (prdu_ntt.h), no el backend
+// interno. Es lo que un integrador llama de verdad, y evita depender de la API
+// n093_* que no forma parte del contrato publicado.
 #include <chrono>
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
-#include <cstring>
 #include <vector>
 
 #include <dlfcn.h>
 
-#include "../include/correction.h"
-
-using plan_create_threads_fn = void* (*)(int, int);
-using plan_destroy_fn = void (*)(void*);
-using execute_fn = int (*)(const void*, const uint8_t*, int, uint32_t*, int);
+using engine_t = void*;
+using create_fn = int (*)(const char*, int, int, size_t, engine_t*);
+using correlate_fn = int (*)(engine_t, const uint8_t*, size_t, uint32_t*, size_t,
+                             size_t*, int, int*);
+using destroy_fn = void (*)(engine_t);
 
 int main(int argc, char** argv) {
     if (argc != 8) {
         std::fprintf(stderr,
-                     "uso: %s <lib.so> <entrada> <salida> <longitud> <hilos> <repeticiones> <plano:0|1>\n",
-                     argv[0]);
+                     "uso: %s <libprdu_ntt.so> <directorio_nativo> <entrada> <salida> "
+                     "<longitud> <hilos> <repeticiones>\n", argv[0]);
         return 2;
     }
     const char* lib_path = argv[1];
-    const char* input_path = argv[2];
-    const char* output_path = argv[3];
-    const int length = std::atoi(argv[4]);
-    const int threads = std::atoi(argv[5]);
-    const int repeats = std::atoi(argv[6]);
-    const bool recreate_plan = std::atoi(argv[7]) != 0;
+    const char* native_dir = argv[2];
+    const char* input_path = argv[3];
+    const char* output_path = argv[4];
+    const int length = std::atoi(argv[5]);
+    const int threads = std::atoi(argv[6]);
+    const int repeats = std::atoi(argv[7]);
 
     void* handle = dlopen(lib_path, RTLD_NOW | RTLD_LOCAL);
     if (!handle) {
         std::fprintf(stderr, "dlopen: %s\n", dlerror());
         return 3;
     }
-    auto create = reinterpret_cast<plan_create_threads_fn>(dlsym(handle, "n093_plan_create_threads"));
-    auto destroy = reinterpret_cast<plan_destroy_fn>(dlsym(handle, "n093_plan_destroy"));
-    auto execute = reinterpret_cast<execute_fn>(dlsym(handle, "n093_execute"));
-    if (!create || !destroy || !execute) {
-        std::fprintf(stderr, "la biblioteca no expone la API n093_* esperada\n");
+    auto create = reinterpret_cast<create_fn>(dlsym(handle, "prdu_engine_create"));
+    auto correlate = reinterpret_cast<correlate_fn>(dlsym(handle, "prdu_engine_correlate"));
+    auto destroy = reinterpret_cast<destroy_fn>(dlsym(handle, "prdu_engine_destroy"));
+    if (!create || !correlate || !destroy) {
+        std::fprintf(stderr, "la biblioteca no expone la ABI de prdu_ntt.h\n");
         return 4;
     }
 
@@ -50,19 +51,22 @@ int main(int argc, char** argv) {
     }
     std::fclose(input);
 
-    // n093_execute already returns the 2L-1 contract coefficients: the correction
-    // is part of the specialised backend, so this adapter must not repeat it.
-    std::vector<uint32_t> output(static_cast<size_t>(2 * length - 1));
-
-    void* plan = create(length, threads);
-    if (!plan) {
-        std::fprintf(stderr, "plan rechazado\n");
+    engine_t engine = nullptr;
+    const int created = create(native_dir, threads, threads, size_t(128) * 1024 * 1024, &engine);
+    if (created != 0 || !engine) {
+        std::fprintf(stderr, "prdu_engine_create falló: %d\n", created);
         return 6;
     }
 
+    std::vector<uint32_t> output(static_cast<size_t>(2 * length - 1));
+    size_t produced = 0;
+    int native_status = 0;
     auto call_once = [&]() {
-        if (execute(plan, bits.data(), length, output.data(), threads) != 0) {
-            std::fprintf(stderr, "execute falló\n");
+        const int status = correlate(engine, bits.data(), size_t(length), output.data(),
+                                     output.size(), &produced, 0, &native_status);
+        if (status != 0 || produced != output.size()) {
+            std::fprintf(stderr, "prdu_engine_correlate falló: %d (nativo %d)\n",
+                         status, native_status);
             std::exit(7);
         }
     };
@@ -73,14 +77,6 @@ int main(int argc, char** argv) {
 
     const auto start = std::chrono::steady_clock::now();
     for (int i = 0; i < repeats; ++i) {
-        if (recreate_plan) {
-            destroy(plan);
-            plan = create(length, threads);
-            if (!plan) {
-                std::fprintf(stderr, "plan rechazado en la repetición\n");
-                return 6;
-            }
-        }
         call_once();
     }
     const auto stop = std::chrono::steady_clock::now();
@@ -89,14 +85,11 @@ int main(int argc, char** argv) {
     std::FILE* out = std::fopen(output_path, "wb");
     if (!out) {
         std::fprintf(stderr, "no se pudo escribir la salida\n");
-        return 9;
+        return 8;
     }
     std::fwrite(output.data(), sizeof(uint32_t), output.size(), out);
     std::fclose(out);
-
-    if (!recreate_plan) {
-        destroy(plan);
-    }
+    destroy(engine);
     dlclose(handle);
     std::printf("%.3f\n", ns);
     return 0;

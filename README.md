@@ -12,7 +12,7 @@ PRL-06. Cada adaptador lo calcula por su camino idiomático:
 
 | Adaptador | Camino |
 |---|---|
-| `prdu` | motor PRDU (backend especializado con planes preparados); se aporta la biblioteca por ruta |
+| `prdu` | ABI pública del producto (`prdu_ntt.h`: `prdu_engine_create` y `prdu_engine_correlate`); se aportan la biblioteca y su directorio nativo |
 | `fftw` | FFT real de FFTW, espectro de potencia, inversa y redondeo a entero |
 | `acl` | convolución modular con la ACL de AtCoder v1.5.1 en `mod 998244353` |
 
@@ -71,3 +71,15 @@ mismo vector, y el informe lo declara (`exactness_basis`).
 - Los resultados no son una afirmación comercial.
 
 Ver `PROTOCOL.md` para las reglas completas y `NOTICE.md` para las licencias.
+
+## Hallazgo: la API interna no es la API del producto
+
+La primera versión de este banco llamaba directamente a la API interna `n093_*`. Con esa API,
+crear un plan con **dos hilos** y ejecutar a longitud **100.000** provoca un fallo de segmentación
+(18 de 25 ejecuciones con la biblioteca compilada localmente, 25 de 25 con la del runner).
+
+No es alcanzable desde `prdu_engine_correlate`: 108 llamadas a través de la ABI pública en esa
+longitud, con 1, 2 y 4 hilos y los cuatro modos, devolvieron los coeficientes correctos.
+
+Por eso el adaptador `prdu` ahora usa **la ABI pública**, que es lo que un integrador llama de
+verdad. El defecto de la API interna queda registrado aparte y no se mide aquí.

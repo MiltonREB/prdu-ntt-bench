@@ -98,7 +98,7 @@ def main():
     parser.add_argument("--oracle", default="",
                         help="libn05.so congelado; si falta, la referencia es el acuerdo entre adaptadores")
     parser.add_argument("--prdu", action="append", default=[],
-                        help="librería PRDU a comparar (puede repetirse)")
+                        help="librería PRDU y directorio nativo, como 'lib.so,dir' (puede repetirse)")
     parser.add_argument("--fftw", action="store_true")
     parser.add_argument("--acl", action="store_true")
     parser.add_argument("--lengths", default="4096,100000")
@@ -118,8 +118,11 @@ def main():
     work.mkdir(parents=True, exist_ok=True)
 
     adapters = []
-    for index, lib in enumerate(args.prdu):
-        adapters.append((f"prdu[{index}]", [str(BUILD / "prdu_adapter"), lib]))
+    for index, item in enumerate(args.prdu):
+        lib, _, native = item.partition(",")
+        if not native:
+            raise SystemExit("--prdu necesita 'librería,directorio_nativo'")
+        adapters.append((f"prdu[{index}]", [str(BUILD / "prdu_adapter"), lib, native]))
     if args.fftw:
         adapters.append(("fftw", [str(BUILD / "fftw_adapter")]))
     if args.acl:
@@ -143,13 +146,17 @@ def main():
                 last_output = None
                 for _ in range(args.rounds):
                     out_file = Path(args.out) / f"out-{name.replace('[', '-').replace(']', '')}-{length}-{threads}.bin"
-                    extra = []
-                    if name == "fftw":
+                    tail = [str(path), str(out_file), str(length), str(threads), str(repeats)]
+                    if name.startswith("prdu"):
+                        # la ABI del producto fija el modo y el presupuesto: sin extras
+                        full = command + tail
+                    elif name == "fftw":
                         # El plan de PRDU está preparado de antemano; en tamaños donde
                         # FFTW_MEASURE tarda minutos se usa ESTIMATE y se declara.
-                        extra = ["1" if length <= 100000 else "0"]
-                    full = command + [str(path), str(out_file), str(length), str(threads),
-                                      str(repeats), "1" if args.recreate_plan else "0"] + extra
+                        measure = "1" if length <= 100000 else "0"
+                        full = command + tail + ["1" if args.recreate_plan else "0", measure]
+                    else:
+                        full = command + tail + ["1" if args.recreate_plan else "0"]
                     completed = subprocess.run(full, capture_output=True, text=True, timeout=3600)
                     if completed.returncode != 0:
                         failures.append({"adapter": name, "length": length, "threads": threads,
