@@ -1,2 +1,2 @@
 Disparador del workflow bench-with-engine. Cambiar este fichero lo lanza.
-Revisión 2: subida de resultados con always() y fallos impresos en stdout.
+Revisión 3: adaptador enlazado con -fopenmp; tabla definitiva.
