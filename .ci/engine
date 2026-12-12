@@ -1,2 +1,2 @@
-Este fichero existe solo para disparar la comparación con el motor compilado
-desde el espejo público. Cambiarlo lanza el workflow bench-with-engine.
+Disparador del workflow bench-with-engine. Cambiar este fichero lo lanza.
+Revisión 2: subida de resultados con always() y fallos impresos en stdout.
