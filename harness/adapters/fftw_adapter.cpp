@@ -1,6 +1,7 @@
 // Adaptador FFTW: FFT real, espectro de potencia, inversa y redondeo.
 // Usa la API pública de FFTW con planes; no hay variante a medida.
 #include <chrono>
+#include <algorithm>
 #include <cmath>
 #include <cstdint>
 #include <cstdio>
@@ -100,8 +101,8 @@ int main(int argc, char** argv) {
         call_once();
     }
 
-    const auto start = std::chrono::steady_clock::now();
-    for (int i = 0; i < repeats; ++i) {
+    // Enmienda de muestreo: tres llamadas de calentamiento sin cronometrar.
+    for (int i = 0; i < 3; ++i) {
         if (recreate_plan) {
             fftw_destroy_plan(forward);
             fftw_destroy_plan(backward);
@@ -116,8 +117,28 @@ int main(int argc, char** argv) {
         }
         call_once();
     }
-    const auto stop = std::chrono::steady_clock::now();
-    const double ns = std::chrono::duration<double, std::nano>(stop - start).count() / repeats;
+    std::vector<double> samples;
+    samples.reserve(static_cast<std::size_t>(repeats));
+    for (int i = 0; i < repeats; ++i) {
+        const auto start = std::chrono::steady_clock::now();
+        if (recreate_plan) {
+            fftw_destroy_plan(forward);
+            fftw_destroy_plan(backward);
+            forward = fftw_plan_dft_r2c_1d(static_cast<int>(n), padded.data(),
+                                           spectrum.data(), plan_flags);
+            backward = fftw_plan_dft_c2r_1d(static_cast<int>(n), spectrum.data(),
+                                            inverse, plan_flags);
+            if (!forward || !backward) {
+                std::fprintf(stderr, "fftw_plan falló en la repetición\n");
+                return 7;
+            }
+        }
+        call_once();
+        const auto stop = std::chrono::steady_clock::now();
+        samples.push_back(std::chrono::duration<double, std::nano>(stop - start).count());
+    }
+    std::sort(samples.begin(), samples.end());
+    const double ns = samples[samples.size() / 2];
 
     std::FILE* out = std::fopen(output_path, "wb");
     if (!out) {

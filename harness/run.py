@@ -29,6 +29,16 @@ def transform_size(length):
     return n
 
 
+BATCH_BY_LENGTH = {4096: 50, 100000: 20, 500000: 5, 4194304: 5}
+
+
+def batch_for(length):
+    """Lote por muestra de la enmienda de muestreo aprobada el 2026-12-12."""
+    if length in BATCH_BY_LENGTH:
+        return BATCH_BY_LENGTH[length]
+    return 8 if length > 100000 else 20
+
+
 def balanced(length, seed):
     rng = random.Random(seed)
     bits = bytearray([0] * (length // 2) + [1] * (length // 2))
@@ -104,8 +114,10 @@ def main():
     parser.add_argument("--lengths", default="4096,100000")
     parser.add_argument("--threads", default="1,4")
     parser.add_argument("--rounds", type=int, default=7)
+    parser.add_argument("--warmup", type=int, default=3,
+                        help="llamadas de calentamiento antes de cronometrar")
     parser.add_argument("--repeats", type=int, default=0,
-                        help="llamadas por ronda; 0 elige según la longitud")
+                        help="llamadas por ronda; 0 usa el lote de la enmienda: 50, 20, 5 y 5")
     parser.add_argument("--recreate-plan", action="store_true")
     parser.add_argument("--out", default="results")
     args = parser.parse_args()
@@ -139,7 +151,7 @@ def main():
         path.write_bytes(bits)
         expected = oracle.run(bits) if oracle is not None else None
         digest = hashlib.sha256(bits).hexdigest()
-        repeats = args.repeats or (400 if length <= 4096 else 40 if length <= 100000 else 8)
+        repeats = args.repeats or batch_for(length)
         for threads in [int(item) for item in args.threads.split(",")]:
             for name, command in adapters:
                 samples = []

@@ -3,6 +3,7 @@
 // coeficiente L-1+d es la correlación lineal en el desplazamiento d, que en una
 // entrada con relleno de ceros coincide con la autocorrelación del contrato.
 #include <chrono>
+#include <algorithm>
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
@@ -67,12 +68,20 @@ int main(int argc, char** argv) {
         call_once();
     }
 
-    const auto start = std::chrono::steady_clock::now();
-    for (int i = 0; i < repeats; ++i) {
+    // Enmienda de muestreo: tres llamadas de calentamiento y mediana del lote.
+    for (int i = 0; i < 3; ++i) {
         call_once();
     }
-    const auto stop = std::chrono::steady_clock::now();
-    const double ns = std::chrono::duration<double, std::nano>(stop - start).count() / repeats;
+    std::vector<double> samples;
+    samples.reserve(static_cast<std::size_t>(repeats));
+    for (int i = 0; i < repeats; ++i) {
+        const auto start = std::chrono::steady_clock::now();
+        call_once();
+        const auto stop = std::chrono::steady_clock::now();
+        samples.push_back(std::chrono::duration<double, std::nano>(stop - start).count());
+    }
+    std::sort(samples.begin(), samples.end());
+    const double ns = samples[samples.size() / 2];
 
     std::FILE* out = std::fopen(output_path, "wb");
     if (!out) {

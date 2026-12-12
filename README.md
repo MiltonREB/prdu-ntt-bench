@@ -55,6 +55,16 @@ exactitud (acuerdo entre adaptadores, sin oráculo N05 en el CI público).
 Números de una máquina virtual compartida. No son una clasificación mundial; sirven para mostrar
 el método y para que cualquiera los repita.
 
+## Enmienda de muestreo (12 de diciembre de 2026)
+
+El banco aplica la misma enmienda que la campaña privada: **tres llamadas de calentamiento** sin
+cronometrar y un **lote por muestra de 50, 20, 5 y 5** llamadas para 4.096, 100.000, 500.000 y
+4.194.304. Se publica la **mediana** del lote, no el promedio.
+
+Motivo: medido el mismo código con tres métodos distintos el mismo día, el resultado va de 0,90 a
+1,09 según cómo se tome la muestra. La enmienda fija las condiciones para que dos ejecuciones sean
+comparables.
+
 ## Uso## Uso
 
 ```bash
