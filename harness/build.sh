@@ -19,4 +19,14 @@ fi
 echo "adaptador prdu: OK"
 
 "$CXX" $FLAGS -I vendor/acl adapters/acl_adapter.cpp -o build/acl_adapter
+if [ -n "${HEXL_DIR:-}" ] && [ -d "$HEXL_DIR" ]; then
+  echo "compilando adaptador hexl con $HEXL_DIR"
+  "$CXX" -std=c++17 -O2 -march=native -I"$HEXL_DIR/include" \
+      adapters/hexl_adapter.cpp "$(find "$HEXL_DIR" -name 'libhexl.a' | head -1)" \
+      -o build/hexl_adapter -pthread
+  echo "adaptador hexl: OK"
+else
+  echo "adaptador hexl: omitido (define HEXL_DIR para construirlo)"
+fi
+
 echo "adaptador acl: OK"
