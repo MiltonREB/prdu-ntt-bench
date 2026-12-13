@@ -65,6 +65,18 @@ Motivo: medido el mismo código con tres métodos distintos el mismo día, el re
 1,09 según cómo se tome la muestra. La enmienda fija las condiciones para que dos ejecuciones sean
 comparables.
 
+## Aviso: el comparador HEXL se retiró
+
+Un adaptador de Intel HEXL se añadió y se retiró el 13 de diciembre de 2026. La revisión del
+propietario encontró cuatro defectos: no hacía el producto espectral, así que medía la identidad
+NTT⁻¹(NTT(a)); escribía `uint64_t` donde el banco lee `uint32_t`; ignoraba el argumento de hilos; y
+con el módulo del producto (786433 = 3·2¹⁸+1) no admite las longitudes de 500.000 y 4.194.304,
+porque la transformada directa solo llega a 2¹⁸ puntos.
+
+La cifra de 62 µs a 4.096 y la de 214 ms a 4.194.304 quedan **retiradas**: no corresponden a la
+operación del banco. Se repondrá un comparador HEXL cuando resuelva la misma convolución y esté
+verificado contra los otros adaptadores.
+
 ## Uso## Uso
 
 ```bash
