@@ -29,11 +29,11 @@ jobs:
       - name: Dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends build-essential cmake libfftw3-dev libflint-dev libgmp-dev
+          sudo apt-get install -y --no-install-recommends build-essential cmake libfftw3-dev libflint-dev libgmp-dev libcpu-features-dev
           python -m pip install numpy==2.3.5 scipy==1.17.0 setuptools==80.9.0 wheel==0.45.1
           mkdir -p results/ib02
           lscpu > results/ib02/lscpu.txt
-          dpkg-query -W libfftw3-dev libflint-dev libgmp-dev > results/ib02/packages.txt
+          dpkg-query -W libfftw3-dev libflint-dev libgmp-dev libcpu-features-dev > results/ib02/packages.txt
           g++ --version > results/ib02/compiler.txt
       - name: Rebuild candidate from public frozen sources
         working-directory: engine-source
@@ -51,7 +51,7 @@ jobs:
           git clone https://github.com/IntelLabs/hexl.git /tmp/hexl-src
           git -C /tmp/hexl-src checkout --detach 75a60b8cc908fb4c166315dd8b55b2e1ee7faea7
           test "$(git -C /tmp/hexl-src rev-parse HEAD)" = 75a60b8cc908fb4c166315dd8b55b2e1ee7faea7
-          cmake -S /tmp/hexl-src -B /tmp/hexl-build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/tmp/hexl -DHEXL_SHARED_LIB=ON -DHEXL_TESTING=OFF -DHEXL_BENCHMARK=OFF
+          cmake -S /tmp/hexl-src -B /tmp/hexl-build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/tmp/hexl -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_INSTALL_LIBDIR=lib -DHEXL_SHARED_LIB=ON -DHEXL_TESTING=OFF -DHEXL_BENCHMARK=OFF
           cmake --build /tmp/hexl-build -j2
           cmake --install /tmp/hexl-build
       - name: Compile neutral adapters
