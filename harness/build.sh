@@ -19,4 +19,14 @@ fi
 echo "adaptador prdu: OK"
 
 "$CXX" $FLAGS -I vendor/acl adapters/acl_adapter.cpp -o build/acl_adapter
+if [ -n "${HEXL_DIR:-}" ] && [ -d "$HEXL_DIR" ]; then
+  HEXL_LIB=$(find "$HEXL_DIR" -name 'libhexl.a' | head -1)
+  # -fopenmp: sin enlazar OpenMP, la primera región paralela puede fallar tras dlopen.
+  "$CXX" $FLAGS -fopenmp -march=native -I"$HEXL_DIR/include" -Iinclude \
+      adapters/hexl_adapter.cpp "$HEXL_LIB" -o build/hexl_adapter -pthread
+  echo "adaptador hexl: OK"
+else
+  echo "adaptador hexl: omitido (define HEXL_DIR con un árbol de HEXL compilado)"
+fi
+
 echo "adaptador acl: OK"

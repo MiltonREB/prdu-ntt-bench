@@ -65,17 +65,21 @@ Motivo: medido el mismo código con tres métodos distintos el mismo día, el re
 1,09 según cómo se tome la muestra. La enmienda fija las condiciones para que dos ejecuciones sean
 comparables.
 
-## Aviso: el comparador HEXL se retiró
+## Comparador HEXL: repuesto y verificado
 
-Un adaptador de Intel HEXL se añadió y se retiró el 13 de diciembre de 2026. La revisión del
-propietario encontró cuatro defectos: no hacía el producto espectral, así que medía la identidad
-NTT⁻¹(NTT(a)); escribía `uint64_t` donde el banco lee `uint32_t`; ignoraba el argumento de hilos; y
-con el módulo del producto (786433 = 3·2¹⁸+1) no admite las longitudes de 500.000 y 4.194.304,
-porque la transformada directa solo llega a 2¹⁸ puntos.
+El adaptador de Intel HEXL se retiró el 13 de diciembre por cuatro defectos: no hacía el producto
+espectral, escribía `uint64_t`, ignoraba los hilos y usaba un módulo incompatible con las
+longitudes mayores. Se repuso con la secuencia contrastada en la campaña ME03.3J: dos transformadas
+directas, producto espectral con `EltwiseMultMod`, inversa sin permutación manual, extracción desde
+`L-1` y la corrección contractual compartida.
 
-La cifra de 62 µs a 4.096 y la de 214 ms a 4.194.304 quedan **retiradas**: no corresponden a la
-operación del banco. Se repondrá un comparador HEXL cuando resuelva la misma convolución y esté
-verificado contra los otros adaptadores.
+**Verificación:** el caso mínimo `a = [1,1,0,0]` produce `[1,2,1,0,0,0,0]`, y la corrección
+compartida acepta las longitudes de 4.096, 100.000 y 500.000.
+
+**Límite declarado:** HEXL trabaja en `X^N+1`, así que exige `2N` dividiendo a `p-1`. Con
+`p = 998244353 = 119·2^23+1` el alcance llega a `N = 2^22`, o sea entradas de hasta 2.097.152. La
+longitud de 4.194.304 necesita 8.388.608 puntos y **el adaptador la rechaza en voz alta**. Compararla
+exigiría la misma descomposición por solapamiento que usa el producto, en los dos lados.
 
 ## Uso## Uso
 
