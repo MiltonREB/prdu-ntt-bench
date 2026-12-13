@@ -111,7 +111,6 @@ def main():
                         help="librería PRDU y directorio nativo, como 'lib.so,dir' (puede repetirse)")
     parser.add_argument("--fftw", action="store_true")
     parser.add_argument("--acl", action="store_true")
-    parser.add_argument("--hexl", action="store_true")
     parser.add_argument("--lengths", default="4096,100000")
     parser.add_argument("--threads", default="1,4")
     parser.add_argument("--rounds", type=int, default=7)
@@ -140,8 +139,6 @@ def main():
         adapters.append(("fftw", [str(BUILD / "fftw_adapter")]))
     if args.acl:
         adapters.append(("acl", [str(BUILD / "acl_adapter")]))
-    if args.hexl:
-        adapters.append(("hexl", [str(BUILD / "hexl_adapter")]))
     if not adapters:
         raise SystemExit("no hay adaptadores que comparar")
 
