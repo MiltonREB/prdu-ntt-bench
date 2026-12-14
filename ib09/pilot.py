@@ -125,10 +125,12 @@ def campaign(a):
  arms=tuple(a.arms.split(',')) if a.arms else PUBLIC
  if library(libs,'ibm_ifma').is_file() and 'ibm_ifma' not in arms:arms+=('ibm_ifma',)
  if any(not library(libs,k).is_file() for k in arms):raise RuntimeError('missing required library')
- def active(op):return [k for k in arms if (k!='ibm_ifma' or op=='forward') and (k!='scalar' or op=='product')]
- expected={(n,op,k):reps*replicas for n in sizes for op in OPS for k in active(op)}
+ def active(n,op):return [k for k in arms if (k!='ibm_ifma' or op=='forward') and (k!='scalar' or op=='product') and (k not in ('ibm_scalar','ibm_ifma') or n<=131072)]
+ expected={(n,op,k):reps*replicas for n in sizes for op in OPS for k in active(n,op)}
  (out/'environment.json').write_text(json.dumps(dict(profile=a.profile,p=P,arms=arms,sizes=sizes,reps=reps,replicas=replicas,warmups=warmups,affinity=[cpu],platform=platform.platform(),numpy=np.__version__,libraries={k:digest(library(libs,k)) for k in arms},scope='synthetic arithmetic, one CPU; composite product includes common NumPy pointwise multiplication; scalar native product only; RSS whole process'),indent=2))
  (out/'host.txt').write_text(subprocess.getoutput('lscpu; cat /sys/fs/cgroup/cpu.max 2>/dev/null'))
+ exclusions=[dict(n=n,op=op,arm=k,reason='pinned IBM adapter supports n<=131072' if k in ('ibm_scalar','ibm_ifma') and n>131072 else 'operation not supported by adapter') for n in sizes for op in OPS for k in arms if k not in active(n,op)]
+ (out/'exclusions.json').write_text(json.dumps(exclusions,indent=2))
  rows=[]
  with (out/'raw.jsonl').open('w') as log:
   for n in sizes:
@@ -137,7 +139,7 @@ def campaign(a):
     for rep in range(replicas):
      s=dict(n=n,root=r,op=op,replica=rep,cpu=cpu,warmups=warmups,reps=reps,oracle={str(c):reference(*operands(n,op,rep,c),r,op) for c in range(3)})
      p=out/f'spec_{n}_{op}_{rep}.json';p.write_text(json.dumps(s))
-     order=active(op);random.Random(seed(n,op,rep,9)).shuffle(order)
+     order=active(n,op);random.Random(seed(n,op,rep,9)).shuffle(order)
      for k in order:
       z=subprocess.run([sys.executable,__file__,'--worker','--spec',str(p),'--libs',str(libs),'--arm',k],capture_output=True,text=True)
       for line in z.stdout.splitlines():rows.append(json.loads(line));log.write(line+'\n');log.flush()
