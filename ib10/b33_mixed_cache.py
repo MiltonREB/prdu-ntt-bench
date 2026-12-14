@@ -43,35 +43,36 @@ def worker(libs,pp,s,arm):
             row=policy['plans'][f'{n}:{op}'];assert row['root']==r
             k='opt' if arm.startswith('opt') else row['root_hot'] if arm.startswith('adaptive') else 'root_io'
             key=(k,n,r,op)
-            hit=key in cache;keep=False;size=0
+            hit=key in cache
             if hit:
-                plan,size=cache.pop(key);cache[key]=(plan,size);keep=True;hits+=1
+                plan,old_size=cache.pop(key);resident-=old_size;hits+=1
             else:
                 misses+=1
-                while cap and len(cache)>=cap:evict()
                 plan=session.plan(n,r,op,k)
-                try:
-                    query=plan.lib.d_bridge_bytes
-                    query.argtypes=[C.c_void_p];query.restype=C.c_uint64
-                    size=int(query(plan.h));assert size>0
-                    if cap and size<=budget:
-                        while cache and resident+size>budget:evict()
-                        cache[key]=(plan,size);resident+=size;keep=True
-                    else:bypasses+=1
-                except BaseException:
-                    plan.close();raise
-            assert resident==sum(v[1] for v in cache.values())
-            assert len(cache)<=cap and resident<=budget
-            max_resident=max(max_resident,resident);max_entries=max(max_entries,len(cache))
-            acquire=time.perf_counter_ns()-t
+                old_size=0
+            keep=False
             try:
+                query=plan.lib.d_bridge_bytes
+                query.argtypes=[C.c_void_p];query.restype=C.c_uint64
+                before=int(query(plan.h))
+                if hit:assert before==old_size
+                acquire=time.perf_counter_ns()-t
                 t=time.perf_counter_ns();z=plan.run(a,b,op);run=time.perf_counter_ns()-t
                 h=sha(z);assert h==d['oracle']
-            finally:
                 t=time.perf_counter_ns()
+                # Lazy buffers become materialized inside run(), not d_create().
+                size=int(query(plan.h));assert size>0
+                if cap and size<=budget:
+                    while cache and (len(cache)>=cap or resident+size>budget):evict()
+                    cache[key]=(plan,size);resident+=size;keep=True
+                else:bypasses+=1
+                assert resident==sum(v[1] for v in cache.values())
+                assert len(cache)<=cap and resident<=budget
+                max_resident=max(max_resident,resident);max_entries=max(max_entries,len(cache))
+            finally:
                 if not keep:plan.close()
-                close=time.perf_counter_ns()-t
-            rows.append(dict(i=i,n=n,op=op,backend=k,hit=hit,bridge_bytes=size,resident_bridge_bytes=resident,entries=len(cache),input=ih,second=jh,output=h,oracle=d['oracle'],acquire_ns=acquire,run_ns=run,close_ns=close))
+            close=time.perf_counter_ns()-t
+            rows.append(dict(i=i,n=n,op=op,backend=k,hit=hit,bridge_bytes_before=before,bridge_bytes=size,resident_bridge_bytes=resident,entries=len(cache),input=ih,second=jh,output=h,oracle=d['oracle'],acquire_ns=acquire,run_ns=run,close_ns=close))
     finally:
         t=time.perf_counter_ns()
         for q,_ in cache.values():q.close()
@@ -108,7 +109,7 @@ def campaign(libs,train,out):
     assert len(pairs)==len(TRACES)*REPS and calls==len(pairs)*STEPS*len(ARMS)
     assert digest(pp)==ph
     assert all(digest(libs/('libd_'+k+'.so'))==p['libraries'][k] for k in prev.ARMS)
-    summary=dict(status='PASS_EXACTNESS',calls=calls,positions=positions,pairs=len(pairs),policy_sha256=ph,groups={},memory_scope='resident bridge buffers only, excludes native core tables, allocator and transient creation; RSS measured separately')
+    summary=dict(status='PASS_EXACTNESS',calls=calls,positions=positions,pairs=len(pairs),policy_sha256=ph,groups={},memory_scope='retained bridge buffers after each completed operation only; excludes native core tables, allocator and transient active plan; RSS measured separately')
     comps=[('root_lru2','root_recreate'),('root_lru8','root_recreate'),('root_lru8','root_lru2'),('adaptive_lru8','root_lru8'),('opt_lru8','root_lru8')]
     for kind in ('all',*TRACES):
         rr=[v for v in pairs if kind=='all' or v['kind']==kind]
