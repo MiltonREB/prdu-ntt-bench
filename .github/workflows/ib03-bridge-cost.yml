@@ -1,0 +1,58 @@
+name: IB03-C bridge overhead and lazy initialization pilot
+on:
+  push:
+    branches: ['ci/ib03-bridge-cost']
+    paths: ['ib03/**','.github/workflows/ib03-bridge-cost.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ib03-bridge-cost
+  cancel-in-progress: false
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential patch unzip
+          python -m pip install numpy==2.3.5
+      - name: Rebuild and qualify unchanged reference
+        run: bash ib03/run.sh F1 "$RUNNER_TEMP/ib03-cost/F1"
+      - name: Build independent bridge variants
+        run: |
+          set -euo pipefail
+          w="$RUNNER_TEMP/ib03-cost/F1"
+          deps="$w/fwork/ME032B/deps"
+          for name in profile_ref lazy opt; do
+            case "$name" in profile_ref) k=0;; lazy) k=1;; opt) k=2;; esac
+            g++ -std=c++17 -O3 -fopenmp -mavx2 -fPIC -shared -DIB_VARIANT="$k" -I"$deps" ib03/adapters/f_bridge_variants.cpp -o "$w/adapters/libd_$name.so"
+            python ib03/qualify.py --lib "$w/adapters/libd_$name.so" --name "$name" --out "$w/$name-results"
+          done
+          sha256sum "$w/adapters/"*.so > "$w/variants.sha256"
+      - name: Measure overhead and paired improvements
+        run: python ib03/bridge_cost/measure.py "$RUNNER_TEMP/ib03-cost/F1/adapters" "$RUNNER_TEMP/ib03-cost/measurements"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ib03-bridge-cost-evidence
+          path: |
+            ${{ runner.temp }}/ib03-cost/F1/*.log
+            ${{ runner.temp }}/ib03-cost/F1/*.txt
+            ${{ runner.temp }}/ib03-cost/F1/*.sha256
+            ${{ runner.temp }}/ib03-cost/F1/*-results/
+            ${{ runner.temp }}/ib03-cost/measurements/
+          if-no-files-found: warn
+          retention-days: 90
