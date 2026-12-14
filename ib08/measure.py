@@ -4,7 +4,7 @@ aff=sorted(os.sched_getaffinity(0));os.sched_setaffinity(0,{aff[0]})
 import sys,ctypes as C,hashlib,json,random,statistics,time
 from pathlib import Path
 import numpy as np
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'ib03'))
 from qualify import P,root,ref,direct_checks,sha
 from bridge_cost.measure import Engine
 def main():
