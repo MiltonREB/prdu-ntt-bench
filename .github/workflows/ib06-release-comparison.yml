@@ -1,0 +1,72 @@
+name: IB06 same-host release comparison
+on:
+  push:
+    branches: ['ci/ib06-release-comparison']
+    paths: ['ib06/**','.github/workflows/ib06-release-comparison.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ib06-release-comparison
+  cancel-in-progress: false
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: MiltonREB/prdu-ntt-ci
+          ref: 8f480d3c0359d03f627bd6a8bfe62c288ff9207e
+          path: source-v100
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: MiltonREB/prdu-ntt-ci
+          ref: 7a76f3122c6fd054276ef4745d213a97186a0c6a
+          path: source-v110
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Dependencies and host
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential
+          python -m pip install numpy==2.3.5 setuptools==80.9.0 wheel==0.45.1
+          mkdir -p results/ib06
+          lscpu > results/ib06/lscpu.txt
+          g++ --version > results/ib06/compiler.txt
+      - name: Build pinned SDKs without changing source
+        run: |
+          set -euo pipefail
+          for s in source-v100 source-v110; do
+            (
+              cd "$s"
+              git bundle verify archive/prdu-ntt-n094-history.bundle
+              git clone -c core.autocrlf=false -b ci/replay-all-ntt archive/prdu-ntt-n094-history.bundle "/tmp/ib06-$s"
+              test "$(git -C "/tmp/ib06-$s" rev-parse HEAD)" = 02f54e6bb4aa5805b11120a7052f0130fc25af27
+              python sdk/build.py --source "/tmp/ib06-$s" --destination sdk/python/prdu_ntt/_native
+              cp sdk/python/prdu_ntt/_native/build-manifest.json "../results/ib06/$s-build.json"
+              cd sdk/python
+              python setup.py build_ext --inplace
+              python -c 'from prdu_ntt import _fast; print(_fast.__file__)'
+              sha256sum prdu_ntt/_native/*.so prdu_ntt/_fast*.so > "../../..//results/ib06/$s.sha256"
+            )
+          done
+      - name: Run paired release comparison
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: python ib06/run.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ib06-release-comparison
+          path: results/ib06/
+          if-no-files-found: warn
+          retention-days: 90
