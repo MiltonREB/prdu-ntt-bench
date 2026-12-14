@@ -16,7 +16,7 @@ D.mkdir(parents=True,exist_ok=True)
 B=Path('harness/build').resolve()
 NATIVE=Path('/tmp/native')
 oracle=Oracle('/tmp/ntt-source/experimental/libn05.so')
-lengths=(4096,32768,131072)
+lengths=(524288,1048576,2097152)
 seeds=(480031,480032,480033,480034,480035)
 engines=('prdu','fftw','acl','hexl','scipy','flint')
 def digest(x):return hashlib.sha256(x).hexdigest()
@@ -37,7 +37,7 @@ def scipy_worker(path,out):
 if len(sys.argv)>1 and sys.argv[1]=='scipy-worker':
  scipy_worker(sys.argv[2],sys.argv[3]);sys.exit(0)
 rows=[]; errors=[]
-meta={'schema':'ib02-balanced-pilot-v1','candidate_ci_sha':'7a76f3122c6fd054276ef4745d213a97186a0c6a','bench_commit':os.environ.get('GITHUB_SHA'),'cpu_affinity':list(os.sched_getaffinity(0)),'original_affinity':allowed,'platform':platform.platform(),'python':sys.version,'numpy':np.__version__,'scipy':scipy_version,'lengths':lengths,'seeds':seeds,'engines':engines,'operation':'balanced','requested_threads':1,'fftw_plan':'ESTIMATE','warmups':{'prdu':3,'hexl':3,'fftw':6,'acl':6,'flint':6,'scipy':6},'timing':'steady operation only; plan setup and process launch excluded; ACL includes allocations per call; SciPy worker uses the same CPU affinity','exactness':'frozen N05 full output; one timed result per process'}
+meta={'schema':'ib02-balanced-pilot-v1','stage':'IB02-B-large','candidate_ci_sha':'7a76f3122c6fd054276ef4745d213a97186a0c6a','bench_commit':os.environ.get('GITHUB_SHA'),'cpu_affinity':list(os.sched_getaffinity(0)),'original_affinity':allowed,'platform':platform.platform(),'python':sys.version,'numpy':np.__version__,'scipy':scipy_version,'lengths':lengths,'seeds':seeds,'engines':engines,'operation':'balanced','requested_threads':1,'fftw_plan':'ESTIMATE','warmups':{'prdu':3,'hexl':3,'fftw':6,'acl':6,'flint':6,'scipy':6},'timing':'steady operation only; plan setup and process launch excluded; ACL includes allocations per call; SciPy worker uses the same CPU affinity','exactness':'frozen N05 full output; one timed result per process'}
 (D/'environment.json').write_text(json.dumps(meta,indent=2)+'\n')
 def save():
  report={**meta,'rows':rows,'errors':errors,'expected':len(lengths)*len(seeds)*len(engines),'status':'PASS_PILOT' if len(rows)==len(lengths)*len(seeds)*len(engines) and not errors else 'INCOMPLETE_OR_FAIL'}
