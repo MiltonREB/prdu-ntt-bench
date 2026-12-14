@@ -1,0 +1,5 @@
+IBM https://github.com/IBM/optimized-number-theoretic-transform-implementations.git e6dbab6dcc0ff2220613f06ef3e47ebaff7758aa
+SEAL https://github.com/microsoft/SEAL.git 119dc32e135cb89c1062076a69310d4413ebc824
+HEXL https://github.com/IntelLabs/hexl.git 75a60b8cc908fb4c166315dd8b55b2e1ee7faea7
+OpenFHE https://github.com/openfheorg/openfhe-development.git 32362085fcfa8133f86a4e81d4440734c984b16d
+F1 https://github.com/MiltonREB/prdu-ntt-ci.git 96010ea60ec52ffbc8664c69752a7f5bd48bc433

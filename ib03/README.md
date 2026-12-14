@@ -1,0 +1,2 @@
+# IB03-A
+Real F1 from pinned historical public source, IBM Harvey/IFMA, HEXL, SEAL, OpenFHE. Same negacyclic arithmetic contract p=998244353, minimum primitive 2N root, natural coefficients and bit-reversed spectrum, uint64 canonical residues. Qualification only, separate runner jobs not a speed ranking. No fixture substitution.

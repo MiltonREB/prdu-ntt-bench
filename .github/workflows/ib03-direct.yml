@@ -1,0 +1,45 @@
+name: IB03-A real direct NTT homologation
+on:
+  push:
+    branches: ['ci/ib03-direct-homologation']
+    paths: ['ib03/**','.github/workflows/ib03-direct.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ib03-direct-homologation
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        engine: [F1, IBM, HEXL, SEAL, OpenFHE]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential cmake libcpu-features-dev libgmp-dev patch unzip
+          python -m pip install numpy==2.3.5
+      - name: Qualify pinned backend
+        run: bash ib03/run.sh '${{ matrix.engine }}' "$RUNNER_TEMP/ib03-${{ matrix.engine }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ib03-${{ matrix.engine }}
+          path: |
+            ${{ runner.temp }}/ib03-${{ matrix.engine }}/*.log
+            ${{ runner.temp }}/ib03-${{ matrix.engine }}/*.txt
+            ${{ runner.temp }}/ib03-${{ matrix.engine }}/*.sha256
+            ${{ runner.temp }}/ib03-${{ matrix.engine }}/*-results/
+          if-no-files-found: warn
+          retention-days: 90
