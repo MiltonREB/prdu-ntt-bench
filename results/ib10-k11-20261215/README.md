@@ -1,0 +1,54 @@
+# IB10 K11 — fast-path ablations (input check, inverse block16 prefix)
+
+**Date:** 2026-12-15
+**Run:** [49628360695](https://github.com/MiltonREB/prdu-ntt-bench/actions/runs/49628360695) — `completed/success`
+**Commit:** `70a7d41` (`ci/ib10-k11-fastpath`)
+**Host:** AMD EPYC 7763 64-Core Processor, 4 vCPU — **no AVX-512**
+**Status:** `PASS_EXACTNESS`; 135 rows; paired native A/B, 9 pairs per n/op/case.
+
+## Arms
+
+| Arm | Change |
+|---|---|
+| `k5_shared_radix2` | baseline (K4 radix-2 + K5 shared tables) |
+| `k11_nocheck` | skip input8 bounds check (caller guarantees inputs < P) |
+| `k11_noblock16` | skip AVX-512 `block16` prefix in inverse DIT, start at h=1 |
+| `k11_both` | both changes |
+| `hexl` / `hexl_shared` | Intel HEXL per-worker / shared |
+
+## Result (candidate vs baseline; positive = candidate faster)
+
+| Pair | n | forward | inverse | product |
+|---|---:|---:|---:|---:|
+| `k11_noblock16` | 4,096 | −0.77% | +0.94% | −0.37% |
+| | 131,072 | +0.44% | +0.98% | +0.38% |
+| | 1,048,576 | −0.35% | +0.29% | −0.76% |
+| `k11_nocheck` | 4,096 | +0.49% | −1.14% | +0.62% |
+| | 131,072 | **−23.04%** | **−11.18%** | **−20.59%** |
+| | 1,048,576 | **−22.73%** | **−17.95%** | **−19.74%** |
+| `k11_both` | 4,096 | +0.71% | −0.07% | +0.15% |
+| | 131,072 | +2.14% | +0.84% | +1.32% |
+| | 1,048,576 | −0.99% | −0.04% | −0.45% |
+
+- `k11_noblock16` is a **no-op on this host** (AVX-512 block16 is not used when
+  the CPU lacks AVX-512); differences are ±1% noise. It still needs a test on an
+  AVX-512 runner.
+- `k11_nocheck` **regressed badly** at 131k/1M (−20% product; 0/27 wins).
+  The direct work removed is tiny relative to 1M, so the effect is likely code
+  layout/alignment or measurement interaction; in any case it is not a win and
+  is not adopted. Keeping the input check is the safe choice.
+- `k11_both` is within noise; no gain.
+
+## PRDU vs HEXL on this AVX2-only host (repeat of K10)
+
+`k5_shared_radix2` vs `hexl`: product +55.6% / +65.4% / +65.4% at 4096 / 131k /
+1M (27/27 wins); forward +53.3% to +63.6%, inverse +62.4% to +72.0%. This
+confirms K10: on AVX2-only hosts PRDU's AVX2 path dominates the pinned HEXL
+fallback. On the AVX-512 host of K8 the comparison was much closer.
+
+## Conclusion
+
+No fast-path winner from K11; `k11_nocheck` is rejected, `k11_noblock16` remains
+untested on AVX-512, `k11_both` is noise. The next meaningful optimization
+target is still the inverse kernel itself (and, on AVX-512, a dedicated stage
+profile of the DIT prefix), not removing safety checks.
