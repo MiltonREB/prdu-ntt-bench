@@ -62,3 +62,25 @@ conclusion: `k11_nocheck` regressed product by −14.5% (131k) and −21.6% (1M)
 PRDU beat HEXL by +54.8% / +65.6% / +66.2% product at 4096/131k/1M (27/27).
 The regression of the reduced-check arm is therefore reproducible on this host,
 not a one-off; the AVX-512 `block16` question still needs an AVX-512 runner.
+
+## Third run on an AVX-512 host (closes the block16 question)
+
+Run [49635630609](https://github.com/MiltonREB/prdu-ntt-bench/actions/runs/49635630609)
+landed on an **AVX-512** AMD EPYC 9V45. The `block16` prefix is now measured:
+
+| Pair | 4,096 product | 131k product | 1M product |
+|---|---:|---:|---:|
+| `k11_noblock16` vs baseline | **−13.06%** | **−8.41%** | **−7.15%** |
+| `k11_nocheck` vs baseline | +2.25% | −1.96% | −0.14% |
+| `k11_both` vs baseline | −10.48% | −7.26% | −4.09% |
+
+Inverse is hit much harder by removing `block16`: −39.4% / −25.5% / −20.5% at
+4096 / 131k / 1M (0/27 wins). Forward is ±1–2%. So **`block16` is essential on
+AVX-512**; the K12 profile shows it is the largest single component, but a
+per-stage replacement (h=1..8) is far slower. The right optimization is a
+faster fused small-stage prefix or a direct inverse kernel, not removing it.
+
+On this AVX-512 host, PRDU baseline vs HEXL: 4096 product −37.7% (HEXL faster),
+131k product +4.46% (forward +24.7%, inverse −6.0%), 1M product +7.61%
+(forward +16.4%, inverse −4.7%). This matches K8 and contrasts with the
+AVX2-only hosts (K10/K11), where PRDU wins by 55–72%.
