@@ -1,7 +1,7 @@
-name: PRDU ALGLIB 01 - public negacyclic pilot
+name: PRDU ALGLIB 03 - stronger ALGLIB baseline
 on:
   push:
-    branches: ['ci/alglib-public-01-20261215']
+    branches: ['ci/alglib-public-03-20261215']
   workflow_dispatch:
 permissions:
   contents: read
@@ -83,6 +83,48 @@ jobs:
                   return *residual>0.25?3:0;
               } catch(...) {return 2;}
           }
+          // Alternative exact reconstruction: L diagonal convolutions and
+          // L*(L-1)/2 pair-sum convolutions. L=2 (15-bit) or 3 (10-bit).
+          extern "C" int alglib_ring_symmetric(size_t n,const uint32_t* a,const uint32_t* b,uint32_t* out,int bits,double* residual) {
+              try {
+                  if(bits!=10 && bits!=15)return 5;
+                  const int L=(30+bits-1)/bits;
+                  const uint32_t mask=(1u<<bits)-1;
+                  *residual=0;
+                  std::vector<std::vector<int64_t>> diag(L,std::vector<int64_t>(n));
+                  std::vector<uint64_t> accum(n,0), factors(2*L-1,1);
+                  for(size_t i=1;i<factors.size();++i)factors[i]=factors[i-1]*(1u<<bits)%P;
+                  auto conv=[&](int i,int j,std::vector<int64_t>& dst) {
+                      alglib::real_1d_array x,y,z;
+                      x.setlength(n);y.setlength(n);
+                      for(size_t k=0;k<n;++k) {
+                          x[k]=(a[k]>>(bits*i))&mask;
+                          y[k]=(b[k]>>(bits*i))&mask;
+                          if(i!=j){x[k]+=((a[k]>>(bits*j))&mask);y[k]+=((b[k]>>(bits*j))&mask);}
+                      }
+                      alglib::convr1d(x,n,y,n,z);
+                      if(z.length()!=static_cast<alglib::ae_int_t>(2*n-1))throw 4;
+                      auto round_checked=[&](double v)->int64_t{
+                          if(!std::isfinite(v)||std::abs(v)>4503599627370496.0)throw 1;
+                          double r=std::round(v);*residual=std::max(*residual,std::abs(v-r));
+                          return static_cast<int64_t>(r);
+                      };
+                      for(size_t k=0;k<n;++k)dst[k]=round_checked(z[k])-(k+n<2*n-1?round_checked(z[k+n]):0);
+                  };
+                  auto add=[&](size_t k,int64_t v,uint64_t f){
+                      v%=static_cast<int64_t>(P);if(v<0)v+=P;
+                      accum[k]=(accum[k]+uint64_t(v)*f)%P;
+                  };
+                  for(int i=0;i<L;++i){conv(i,i,diag[i]);for(size_t k=0;k<n;++k)add(k,diag[i][k],factors[2*i]);}
+                  std::vector<int64_t> cross(n);
+                  for(int i=0;i<L;++i)for(int j=i+1;j<L;++j){
+                      conv(i,j,cross);
+                      for(size_t k=0;k<n;++k)add(k,cross[k]-diag[i][k]-diag[j][k],factors[i+j]);
+                  }
+                  for(size_t k=0;k<n;++k)out[k]=static_cast<uint32_t>(accum[k]);
+                  return *residual>0.25?3:0;
+              }catch(...){return 2;}
+          }
           CPP
           g++ -O3 -std=c++17 -shared -fPIC -I/usr/include/libalglib /tmp/prdu-alglib/adapter.cpp -lalglib -o /tmp/prdu-alglib/alglib.so
           sha256sum /tmp/prdu-alglib/*.so /tmp/prdu-alglib/adapter.cpp > results-alglib/build-sha256.txt
@@ -97,90 +139,109 @@ jobs:
           P=998244353
           ptr=C.POINTER(C.c_uint32)
           def pointer(x): return x.ctypes.data_as(ptr)
-          def exact(a,b,d):
+          def exact(a,b):
               n=len(a)
               w=max(1,((n*int(a.max())*int(b.max())).bit_length()+7)//8)
               pack=lambda x:int.from_bytes(b''.join(int(v).to_bytes(w,'little') for v in x),'little')
               z=(pack(a)*pack(b)).to_bytes((2*n-1)*w,'little')
-              coeff=[int.from_bytes(z[k*w:(k+1)*w],'little') for k in range(2*n-1)]
-              return np.array([(coeff[k]+(-1 if d else 1)*(coeff[k+n] if k+n<len(coeff) else 0))%P for k in range(n)],dtype=np.uint32)
+              return np.array([(int.from_bytes(z[k*w:(k+1)*w],'little')-int.from_bytes(z[(k+n)*w:(k+n+1)*w],'little'))%P for k in range(n)],dtype=np.uint32)
           path=Path('/tmp/prdu-alglib')
-          libs={k:C.CDLL(str(path/f'{k}.so')) for k in ['prdu_root_io','prdu_f1','alglib']}
-          for k,l in libs.items():
-              if k.startswith('prdu'):
-                  l.d_create.argtypes=[C.c_uint64]*3
-                  l.d_create.restype=C.c_void_p
-                  l.d_run.argtypes=[C.c_void_p,C.c_void_p,C.c_int]
-                  l.d_run.restype=C.c_int
-                  l.d_destroy.argtypes=[C.c_void_p]
-                  l.d_destroy.restype=None
-              else:
-                  l.alglib_ring.argtypes=[C.c_int,C.c_size_t,ptr,ptr,ptr,C.c_int,C.POINTER(C.c_double)]
-                  l.alglib_ring.restype=C.c_int
-          rows=[]; failures=[]
-          for n in [64,256,1024,4096,8192,16384]:
-              for d in [1]:
-                  for seed in [480031,480032,480033]:
+          prdu={k:C.CDLL(str(path/f'{k}.so')) for k in ['prdu_root_io','prdu_f1']}
+          for l in prdu.values():
+              l.d_create.argtypes=[C.c_uint64]*3;l.d_create.restype=C.c_void_p
+              l.d_run.argtypes=[C.c_void_p,C.c_void_p,C.c_int];l.d_run.restype=C.c_int
+              l.d_destroy.argtypes=[C.c_void_p];l.d_destroy.restype=None
+          al=C.CDLL(str(path/'alglib.so'))
+          al.alglib_ring.argtypes=[C.c_int,C.c_size_t,ptr,ptr,ptr,C.c_int,C.POINTER(C.c_double)]
+          al.alglib_ring.restype=C.c_int
+          al.alglib_ring_symmetric.argtypes=[C.c_size_t,ptr,ptr,ptr,C.c_int,C.POINTER(C.c_double)]
+          al.alglib_ring_symmetric.restype=C.c_int
+          sizes=[64,256,1024,4096,8192,16384,32768,65536]
+          seeds=[480041,480042,480043]
+          rows=[]; failures=[]; expected=set()
+          outdir=Path('results-alglib')
+          with (outdir/'raw.jsonl').open('w') as log:
+              for n in sizes:
+                  for seed in seeds:
                       for bound in [1,255,P-1]:
                           rng=np.random.default_rng(seed)
                           a=rng.integers(0,bound+1,n,dtype=np.uint32)
                           b=rng.integers(0,bound+1,n,dtype=np.uint32)
-                          ref=exact(a,b,d)
-                          order=list(libs); random.Random(seed+n+d+bound).shuffle(order)
+                          ref=exact(a,b)
+                          if n==64:
+                              direct=[0]*n
+                              for i,u in enumerate(a):
+                                  for j,v in enumerate(b): direct[(i+j)%n]=(direct[(i+j)%n]+int(u)*int(v)*(1 if i+j<n else -1))%P
+                              assert np.array_equal(ref,direct)
+                          order=list(prdu)+(['alglib_9','alglib_6','alglib_3'] if bound==P-1 else ['alglib_direct'])
+                          random.Random(seed+n+bound).shuffle(order)
                           for k in order:
-                              l=libs[k]; plan=C.c_void_p(); out=np.empty(n,dtype=np.uint32); residual=C.c_double()
+                              expected.add((n,seed,bound,k))
+                              plan=None; dest=np.empty(n,dtype=np.uint32); residual=C.c_double()
                               try:
                                   t=time.perf_counter_ns()
-                                  if k.startswith('prdu'):
-                                      plan=l.d_create(n,P,pow(3,(P-1)//(2*n),P))
-                                      if not plan: raise RuntimeError('plan create failed')
+                                  if k in prdu:
+                                      l=prdu[k];plan=l.d_create(n,P,pow(3,(P-1)//(2*n),P))
+                                      if not plan:raise RuntimeError('plan create failed')
                                   setup=time.perf_counter_ns()-t
-                                  samples=[]; worst=0.
+                                  samples=[];worst=0.;first=0
                                   for rep in range(8):
                                       t=time.perf_counter_ns()
-                                      if k.startswith('prdu'):
-                                          x=a.astype(np.uint64); y=b.astype(np.uint64)
+                                      if k in prdu:
+                                          x=a.astype(np.uint64);y=b.astype(np.uint64)
                                           rc=l.d_run(plan,x.ctypes.data,0)
-                                          if not rc: rc=l.d_run(plan,y.ctypes.data,0)
+                                          if not rc:rc=l.d_run(plan,y.ctypes.data,0)
                                           if not rc:
-                                              np.multiply(x,y,out=x); np.remainder(x,P,out=x)
+                                              np.multiply(x,y,out=x);np.remainder(x,P,out=x)
                                               rc=l.d_run(plan,x.ctypes.data,1)
-                                          out[:]=x
+                                          dest[:]=x
+                                      elif k in ['alglib_direct','alglib_9']:
+                                          rc=al.alglib_ring(1,n,pointer(a),pointer(b),pointer(dest),int(bound==P-1),C.byref(residual))
                                       else:
-                                          rc=l.alglib_ring(d,n,pointer(a),pointer(b),pointer(out),int(bound==P-1),C.byref(residual))
+                                          rc=al.alglib_ring_symmetric(n,pointer(a),pointer(b),pointer(dest),15 if k=='alglib_3' else 10,C.byref(residual))
                                       dt=time.perf_counter_ns()-t
-                                      if rc or not np.array_equal(out,ref): raise RuntimeError(f'call {rc}, mismatch={np.count_nonzero(out!=ref)}')
+                                      mismatch=int(np.count_nonzero(dest!=ref)) if rc in (0,3) else None
+                                      if rc or mismatch:raise RuntimeError(f'call {rc}, mismatch={mismatch}, residual={residual.value}')
                                       worst=max(worst,residual.value)
+                                      if rep==0:first=dt
                                       if rep>=3:samples.append(dt)
-                                  rows.append(dict(engine=k,n=n,domain=d,seed=seed,bound=bound,median_ns=statistics.median(samples),setup_ns=setup,checked_coefficients=8*n,residual=worst,input_sha256=hashlib.sha256(a.tobytes()+b.tobytes()).hexdigest(),output_sha256=hashlib.sha256(out.tobytes()).hexdigest()))
-                              except Exception as e: failures.append(dict(engine=k,n=n,domain=d,seed=seed,bound=bound,error=str(e)))
+                                  row=dict(engine=k,n=n,seed=seed,bound=bound,median_ns=statistics.median(samples),samples_ns=samples,setup_ns=setup,first_ns=first,checked_coefficients=8*n,residual=worst,input_sha256=hashlib.sha256(a.tobytes()+b.tobytes()).hexdigest(),output_sha256=hashlib.sha256(dest.tobytes()).hexdigest())
+                                  rows.append(row);log.write(json.dumps(row)+'\n');log.flush()
+                              except Exception as e:failures.append(dict(engine=k,n=n,seed=seed,bound=bound,error=str(e)))
                               finally:
-                                  if plan:l.d_destroy(plan)
+                                  if plan:prdu[k].d_destroy(plan)
+                      print(f'finished n={n}, seed={seed}',flush=True)
           groups={}
-          for r in rows:
-              groups.setdefault(tuple(r[k] for k in ['n','domain','seed','bound']),{})[r['engine']]=r
+          for r in rows:groups.setdefault(tuple(r[k] for k in ['n','seed','bound']),{})[r['engine']]=r
           pairs=[]
           for key,g in groups.items():
-              if 'alglib' not in g:continue
-              for k in ['prdu_root_io','prdu_f1']:
+              rivals=[r for r in g if r.startswith('alglib')]
+              for k in prdu:
                   if k not in g:continue
-                  x,y=g[k],g['alglib']
-                  if x['output_sha256']!=y['output_sha256']:raise RuntimeError('hash mismatch')
-                  pairs.append(dict(n=key[0],domain=key[1],seed=key[2],bound=key[3],engine=k,speedup=y['median_ns']/x['median_ns'],prdu_ns=x['median_ns'],alglib_ns=y['median_ns']))
-          out=Path('results-alglib')
+                  for rival in rivals+(['alglib_best_valid'] if rivals else []):
+                      y=g[min(rivals,key=lambda v:g[v]['median_ns'])] if rival=='alglib_best_valid' else g[rival]
+                      x=g[k]
+                      assert x['output_sha256']==y['output_sha256'] and x['input_sha256']==y['input_sha256']
+                      pairs.append(dict(n=key[0],seed=key[1],bound=key[2],engine=k,rival=rival,actual_rival=y['engine'],speedup=y['median_ns']/x['median_ns'],prdu_ns=x['median_ns'],alglib_ns=y['median_ns']))
           for name,data in [('rows',rows),('pairs',pairs)]:
               if data:
-                  with (out/(name+'.csv')).open('w',newline='') as f:
+                  with (outdir/(name+'.csv')).open('w',newline='') as f:
                       w=csv.DictWriter(f,fieldnames=list(data[0]));w.writeheader();w.writerows(data)
-          summary=dict(status='PASS' if len(rows)==162 and len(pairs)==108 and not failures else 'FAIL',rows=len(rows),pairs=len(pairs),checked_coefficients=sum(r['checked_coefficients'] for r in rows),failures=failures,affinity=sorted(os.sched_getaffinity(0)),groups=[])
-          for k in ['prdu_root_io','prdu_f1']:
-              for d in [1]:
-                  for b in [1,255,P-1]:
-                      a=[r['speedup'] for r in pairs if r['engine']==k and r['domain']==d and r['bound']==b]
-                      if a:summary['groups'].append(dict(engine=k,domain=d,bound=b,pairs=len(a),wins=sum(v>1 for v in a),median_speedup=statistics.median(a)))
-          (out/'summary.json').write_text(json.dumps(summary,indent=2))
+          required={k for k in expected if k[3]!='alglib_3'}
+          actual={(r['n'],r['seed'],r['bound'],r['engine']) for r in rows}
+          fatal=[f for f in failures if f['engine']!='alglib_3']
+          summary=dict(status='PASS_ALL' if actual==expected and not failures else 'PASS_REQUIRED_WITH_OPTIONAL_FAILURES' if required<=actual and not fatal else 'FAIL',rows=len(rows),expected_rows=len(expected),pairs=len(pairs),checked_coefficients=sum(r['checked_coefficients'] for r in rows),failures=failures,affinity=sorted(os.sched_getaffinity(0)),groups=[],largest=[])
+          for k in prdu:
+              for b in [1,255,P-1]:
+                  for rival in sorted({r['rival'] for r in pairs}):
+                      aa=[r['speedup'] for r in pairs if r['engine']==k and r['bound']==b and r['rival']==rival]
+                      if aa:summary['groups'].append(dict(engine=k,bound=b,rival=rival,pairs=len(aa),wins=sum(v>1 for v in aa),median_speedup=statistics.median(aa)))
+              for b in [1,255,P-1]:
+                  rr=[r for r in pairs if r['engine']==k and r['bound']==b and r['rival']=='alglib_best_valid' and r['n']==max(sizes)]
+                  if rr:summary['largest'].append(dict(engine=k,bound=b,n=max(sizes),median_prdu_ms=statistics.median(r['prdu_ns'] for r in rr)/1e6,median_alglib_ms=statistics.median(r['alglib_ns'] for r in rr)/1e6,median_speedup=statistics.median(r['speedup'] for r in rr)))
+          (outdir/'summary.json').write_text(json.dumps(summary,indent=2))
           print(json.dumps(summary,indent=2))
-          raise SystemExit(summary['status']!='PASS')
+          raise SystemExit(summary['status']=='FAIL')
           PY
           CPU=$(python -c 'import os; print(min(os.sched_getaffinity(0)))')
           taskset -c "$CPU" "$(command -v python)" /tmp/prdu-alglib/run.py | tee results-alglib/summary.log
@@ -188,6 +249,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: prdu-alglib-01
+          name: prdu-alglib-03
           path: results-alglib/
           retention-days: 14
