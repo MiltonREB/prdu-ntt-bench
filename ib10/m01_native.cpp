@@ -48,7 +48,8 @@ template<class W> int bench(const char* libs,const char* oraclepath,const std::s
   }
  }
  long rss_plan=peak();uint64_t bytes=0;if(bridge)for(auto h:hs)bytes+=bridge(h);
- // Reusable verification buffer: no allocations in timed region.
+ // Verification converts to canonical uint64_t representation outside timed region.
+ // Peak RSS includes that temporary buffer and input generation.
  Gate gate(T);std::atomic<bool> bad{false};
  std::vector<std::vector<long long>> times(T);
  std::vector<long long> wall(T);
