@@ -1,0 +1,70 @@
+name: IB10-K9 redundant export reductions (native)
+on:
+  push:
+    branches: ['ci/ib10-k9-redundant']
+    paths: ['ib10/**', '.github/workflows/ib10-k9-redundant.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'FALSE'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential cmake patch unzip
+          python -m pip install numpy==2.3.5
+      - name: Build rooted, K5/K9 arms and pinned HEXL
+        run: |
+          set -euo pipefail
+          w="$RUNNER_TEMP/k9"
+          mkdir -p "$w"
+          git rev-parse HEAD > "$w/commit.txt"
+          lscpu > "$w/host.txt"
+          bash ib10/build-rooted.sh "$w/build" > "$w/root-build.log" 2>&1
+          bash ib03/run.sh HEXL "$w/build/HEXL" > "$w/HEXL-build.log" 2>&1
+          ln -s "$w/build/HEXL/adapters/libd_hexl.so" "$w/build/libs/libd_hexl.so"
+          deps="$w/build/F1/fwork/ME032B/deps"
+          python ib10/k4_patch.py ib10/rooted.cpp "$w/k4.cpp"
+          python ib10/k5_patch.py "$w/k4.cpp" "$w/k5r.cpp"
+          python ib10/k9_patch.py "$w/k5r.cpp" "$w/k9r.cpp"
+          g++ -std=c++17 -O3 -fopenmp -mavx2 -fPIC -shared -DK5_SHARED=1 -DK4_MODE=2 -DN03_FUSED=1 -DN03_VEC_SEPARATE=0 -DN10_VECTOR_IO=1 -I"$deps" -Iib03/adapters "$w/k5r.cpp" -o "$w/build/libs/libd_k5_shared_radix2.so"
+          g++ -std=c++17 -O3 -fopenmp -mavx2 -fPIC -shared -DK5_SHARED=1 -DK4_MODE=2 -DK9_EXPORT_MODE=1 -DN03_FUSED=1 -DN03_VEC_SEPARATE=0 -DN10_VECTOR_IO=1 -I"$deps" -Iib03/adapters "$w/k9r.cpp" -o "$w/build/libs/libd_k9_export1.so"
+          g++ -std=c++17 -O3 -fopenmp -mavx2 -fPIC -shared -DK5_SHARED=1 -DK4_MODE=2 -DK9_EXPORT_MODE=2 -DN03_FUSED=1 -DN03_VEC_SEPARATE=0 -DN10_VECTOR_IO=1 -I"$deps" -Iib03/adapters "$w/k9r.cpp" -o "$w/build/libs/libd_k9_nocanon.so"
+          sha256sum ib10/rooted.cpp "$w/k4.cpp" "$w/k5r.cpp" "$w/k9r.cpp" > "$w/k9-sources.sha256"
+          (cd "$w/build/libs"; sha256sum *.so) > "$w/libraries.sha256"
+      - name: Native K9 campaign
+        run: |
+          set -euo pipefail
+          w="$RUNNER_TEMP/k9"
+          g++ -std=c++17 -O2 -pthread ib10/k8_native.cpp -ldl -o "$w/k8_native"
+          "$w/k8_native" --campaign --libs "$w/build/libs" --oracle ib10/k8_oracle.txt --arms "k5_shared_radix2,k9_export1,k9_nocanon,hexl,hexl_shared" --out-dir "$w/rows" --out "$w/results/summary.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ib10-k9-redundant-evidence
+          path: |
+            ${{ runner.temp }}/k9/*.log
+            ${{ runner.temp }}/k9/*.txt
+            ${{ runner.temp }}/k9/*.sha256
+            ${{ runner.temp }}/k9/build/*/*.log
+            ${{ runner.temp }}/k9/build/*/*.txt
+            ${{ runner.temp }}/k9/build/*/*-results/
+            ${{ runner.temp }}/k9/build/*-results/
+            ${{ runner.temp }}/k9/results/
+            ${{ runner.temp }}/k9/rows/
+          if-no-files-found: warn

@@ -199,6 +199,7 @@ struct Args {
   bool worker = false;
   bool campaign = false;
   std::string libs, oracle, out, outdir, arm;
+  std::vector<std::string> arms;
   int n = 0, threads = 0;
 };
 
@@ -217,6 +218,14 @@ static Args parse_args(int argc, char** argv) {
     else if (k == "--out") a.out = need("--out");
     else if (k == "--out-dir") a.outdir = need("--out-dir");
     else if (k == "--arm") a.arm = need("--arm");
+    else if (k == "--arms") {
+      std::string s = need("--arms");
+      std::stringstream ss(s);
+      std::string item;
+      while (std::getline(ss, item, ',')) {
+        if (!item.empty()) a.arms.push_back(item);
+      }
+    }
     else if (k == "--n") a.n = std::atoi(need("--n").c_str());
     else if (k == "--threads") a.threads = std::atoi(need("--threads").c_str());
     else { std::cerr << "unknown argument " << k << "\n"; std::exit(2); }
@@ -440,11 +449,14 @@ static int campaign_main(const Args& a) {
   std::ostringstream arms_json;
   arms_json << "{";
   bool first_arm = true;
+  auto campaign_arms = [&](int n) {
+    return a.arms.empty() ? arms_for(n) : a.arms;
+  };
   for (int n : SIZES) {
     if (!first_arm) arms_json << ",";
     first_arm = false;
     arms_json << "\"" << n << "\":[";
-    auto arms = arms_for(n);
+    auto arms = campaign_arms(n);
     for (size_t i = 0; i < arms.size(); ++i) {
       if (i) arms_json << ",";
       arms_json << "\"" << arms[i] << "\"";
@@ -454,7 +466,7 @@ static int campaign_main(const Args& a) {
   arms_json << "}";
   for (int n : SIZES) {
     for (int T : THREADS) {
-      auto arms = arms_for(n);
+      auto arms = campaign_arms(n);
       std::mt19937 rng(uint32_t(0x9E3779B9u ^ uint32_t(n) ^ uint32_t(T)));
       std::shuffle(arms.begin(), arms.end(), rng);
       for (const auto& arm : arms) {
