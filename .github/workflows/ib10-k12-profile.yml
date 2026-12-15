@@ -50,5 +50,5 @@ jobs:
           path: |
             ${{ runner.temp }}/k12/*.log
             ${{ runner.temp }}/k12/*.txt
-            ${{ runner.temp }}/k12/results/
+            ${{ runner.temp }}/k12/results/summary.json
           if-no-files-found: warn
