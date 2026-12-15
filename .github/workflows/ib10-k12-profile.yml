@@ -42,6 +42,7 @@ jobs:
           python ib10/k12_patch.py "$w/k5r.cpp" "$w/k12r.cpp"
           g++ -std=c++17 -O3 -fopenmp -mavx2 -fPIC -shared -DK4_MODE=2 -DK5_SHARED=0 -DN03_FUSED=1 -DN03_VEC_SEPARATE=0 -DN10_VECTOR_IO=1 -I"$deps" -Iib03/adapters "$w/k12r.cpp" -o "$w/libd_prof.so"
           g++ -std=c++17 -O2 -pthread ib10/k12_profile.cpp -ldl -o "$w/k12_profile"
+          mkdir -p "$w/results"
           "$w/k12_profile" --libs "$w" --oracle ib10/k8_oracle.txt --reps 5 --out "$w/results/summary.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
