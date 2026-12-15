@@ -1,0 +1,92 @@
+name: IB10-K9 native DIT stage profile and controls
+on:
+  push:
+    branches: ['ci/ib10-k9-native-dit-profile']
+    paths: ['ib10/**', '.github/workflows/ib10-k9-native-dit-profile.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'FALSE'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Build dependencies for pinned engines
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential cmake patch unzip
+          python -m pip install numpy==2.3.5
+      - name: Rebuild rooted/PRDU, K5 shared arms and pinned public engines
+        run: |
+          set -euo pipefail
+          w="$RUNNER_TEMP/k9"
+          mkdir -p "$w"
+          git rev-parse HEAD > "$w/commit.txt"
+          lscpu > "$w/host.txt"
+          bash ib10/build-rooted.sh "$w/build" 2>&1 | tee "$w/root-build.log"
+          for pair in HEXL:hexl; do
+            engine=${pair%:*}; name=${pair#*:}
+            bash ib03/run.sh "$engine" "$w/build/$engine" 2>&1 | tee "$w/$engine-build.log"
+            ln -s "$w/build/$engine/adapters/libd_$name.so" "$w/build/libs/libd_$name.so"
+          done
+          deps="$w/build/F1/fwork/ME032B/deps"
+          python ib10/k5_patch.py ib10/rooted.cpp "$w/k5.cpp"
+          g++ -std=c++17 -O3 -fopenmp -mavx2 -fPIC -shared -DK5_SHARED=1 -DN03_FUSED=1 -DN03_VEC_SEPARATE=0 -DN10_VECTOR_IO=1 -I"$deps" -Iib03/adapters "$w/k5.cpp" -o "$w/build/libs/libd_k5_shared.so"
+          python ib03/qualify.py --lib "$w/build/libs/libd_k5_shared.so" --name k5_shared --out "$w/build/k5_shared-results"
+          python ib10/k4_patch.py ib10/rooted.cpp "$w/k4.cpp"
+          python ib10/k5_patch.py "$w/k4.cpp" "$w/k5r.cpp"
+          g++ -std=c++17 -O3 -fopenmp -mavx2 -fPIC -shared -DK5_SHARED=1 -DK4_MODE=2 -DN03_FUSED=1 -DN03_VEC_SEPARATE=0 -DN10_VECTOR_IO=1 -I"$deps" -Iib03/adapters "$w/k5r.cpp" -o "$w/build/libs/libd_k5_shared_radix2.so"
+          python ib03/qualify.py --lib "$w/build/libs/libd_k5_shared_radix2.so" --name k5_shared_radix2 --out "$w/build/k5_shared_radix2-results"
+          g++ -std=c++17 -O3 -fopenmp -mavx2 -fPIC -shared -DK5_SHARED=1 -DK4_MODE=1 -DN03_FUSED=1 -DN03_VEC_SEPARATE=0 -DN10_VECTOR_IO=1 -I"$deps" -Iib03/adapters "$w/k5r.cpp" -o "$w/build/libs/libd_k9_true_radix2.so"
+          python ib03/qualify.py --lib "$w/build/libs/libd_k9_true_radix2.so" --name k9_true_radix2 --out "$w/build/k9_true_radix2-results"
+          python ib10/k9_stage_patch.py "$w/k5r.cpp" "$w/k9profile.cpp"
+          for pair in profile_original:0 profile_shifted:2 profile_radix2:1; do
+            arm=${pair%:*}; mode=${pair#*:}
+            g++ -std=c++17 -O3 -fopenmp -mavx2 -fPIC -shared -DK5_SHARED=1 -DK4_MODE="$mode" -DN03_FUSED=1 -DN03_VEC_SEPARATE=0 -DN10_VECTOR_IO=1 -I"$deps" -Iib03/adapters "$w/k9profile.cpp" -o "$w/build/libs/libd_$arm.so"
+            python ib03/qualify.py --lib "$w/build/libs/libd_$arm.so" --name "$arm" --out "$w/build/$arm-results"
+          done
+          sha256sum ib10/rooted.cpp "$w/k4.cpp" "$w/k5.cpp" "$w/k5r.cpp" "$w/k9profile.cpp" > "$w/k9-sources.sha256"
+          (cd "$w/build/libs"; sha256sum *.so) > "$w/libraries.sha256"
+      - name: Native stage profile and independent matched control repetitions
+        run: |
+          set -euo pipefail
+          w="$RUNNER_TEMP/k9"
+          g++ -std=c++17 -O2 -pthread ib10/k9_native_control.cpp -ldl -o "$w/k9_native"
+          g++ -std=c++17 -O2 -pthread ib10/k9_profile.cpp -ldl -o "$w/k9_profile"
+          mkdir -p "$w/results"
+          for rep in 0 1 2; do
+            "$w/k9_native" --campaign --libs "$w/build/libs" --oracle ib10/k8_oracle.txt --out-dir "$w/rows/$rep" --out "$w/results/native_$rep.json"
+            for n in 4096 131072 1048576; do
+              for arm in profile_original profile_shifted profile_radix2; do
+                "$w/k9_profile" "$w/build/libs" ib10/k8_oracle.txt "$arm" "$n" >> "$w/results/profile_$rep.jsonl"
+              done
+            done
+          done
+          python ib10/k9_summarize.py "$w/results"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ib10-k9-native-dit-profile-evidence
+          path: |
+            ${{ runner.temp }}/k9/*.log
+            ${{ runner.temp }}/k9/*.txt
+            ${{ runner.temp }}/k9/*.sha256
+            ${{ runner.temp }}/k9/build/*/*.log
+            ${{ runner.temp }}/k9/build/*/*.txt
+            ${{ runner.temp }}/k9/build/*/*-results/
+            ${{ runner.temp }}/k9/build/*-results/
+            ${{ runner.temp }}/k9/results/
+            ${{ runner.temp }}/k9/rows/
+          if-no-files-found: warn
