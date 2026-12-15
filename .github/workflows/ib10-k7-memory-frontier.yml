@@ -1,0 +1,73 @@
+name: IB10-K7 replicated same-host memory frontier
+on:
+  push:
+    branches: ['ci/ib10-k7-memory-frontier']
+    paths: ['ib10/**', '.github/workflows/ib10-k7-memory-frontier.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'FALSE'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential cmake patch unzip
+          python -m pip install numpy==2.3.5
+      - name: Rebuild rooted/PRDU, K5 shared arms and pinned public engines
+        run: |
+          set -euo pipefail
+          w="$RUNNER_TEMP/k7"
+          mkdir -p "$w"
+          git rev-parse HEAD > "$w/commit.txt"
+          lscpu > "$w/host.txt"
+          bash ib10/build-rooted.sh "$w/build" 2>&1 | tee "$w/root-build.log"
+          for pair in HEXL:hexl SEAL:seal OpenFHE:openfhe IBM:ibm_scalar; do
+            engine=${pair%:*}; name=${pair#*:}
+            bash ib03/run.sh "$engine" "$w/build/$engine" 2>&1 | tee "$w/$engine-build.log"
+            ln -s "$w/build/$engine/adapters/libd_$name.so" "$w/build/libs/libd_$name.so"
+          done
+          deps="$w/build/F1/fwork/ME032B/deps"
+          python ib10/k5_patch.py ib10/rooted.cpp "$w/k5.cpp"
+          g++ -std=c++17 -O3 -fopenmp -mavx2 -fPIC -shared -DK5_SHARED=1 -DN03_FUSED=1 -DN03_VEC_SEPARATE=0 -DN10_VECTOR_IO=1 -I"$deps" -Iib03/adapters "$w/k5.cpp" -o "$w/build/libs/libd_k5_shared.so"
+          python ib03/qualify.py --lib "$w/build/libs/libd_k5_shared.so" --name k5_shared --out "$w/build/k5_shared-results"
+          python ib10/k4_patch.py ib10/rooted.cpp "$w/k4.cpp"
+          python ib10/k5_patch.py "$w/k4.cpp" "$w/k5r.cpp"
+          g++ -std=c++17 -O3 -fopenmp -mavx2 -fPIC -shared -DK5_SHARED=1 -DK4_MODE=2 -DN03_FUSED=1 -DN03_VEC_SEPARATE=0 -DN10_VECTOR_IO=1 -I"$deps" -Iib03/adapters "$w/k5r.cpp" -o "$w/build/libs/libd_k5_shared_radix2.so"
+          python ib03/qualify.py --lib "$w/build/libs/libd_k5_shared_radix2.so" --name k5_shared_radix2 --out "$w/build/k5_shared_radix2-results"
+          # K6's historical shared_radix2 name actually uses K4_MODE=2 (shifted).
+          # Include a genuine all-radix-2 interior candidate as a separate arm.
+          g++ -std=c++17 -O3 -fopenmp -mavx2 -fPIC -shared -DK5_SHARED=1 -DK4_MODE=1 -DN03_FUSED=1 -DN03_VEC_SEPARATE=0 -DN10_VECTOR_IO=1 -I"$deps" -Iib03/adapters "$w/k5r.cpp" -o "$w/build/libs/libd_k7_shared_radix2.so"
+          python ib03/qualify.py --lib "$w/build/libs/libd_k7_shared_radix2.so" --name k7_shared_radix2 --out "$w/build/k7_shared_radix2-results"
+          sha256sum ib10/rooted.cpp "$w/k4.cpp" "$w/k5.cpp" "$w/k5r.cpp" > "$w/k7-sources.sha256"
+          (cd "$w/build/libs"; sha256sum *.so) > "$w/libraries.sha256"
+      - name: Replicated same-host memory frontier
+        run: python ib10/k7_memory_frontier.py campaign "$RUNNER_TEMP/k7/build/libs" "$RUNNER_TEMP/k7/results"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ib10-k7-memory-frontier-evidence
+          path: |
+            ${{ runner.temp }}/k7/*.log
+            ${{ runner.temp }}/k7/*.txt
+            ${{ runner.temp }}/k7/*.sha256
+            ${{ runner.temp }}/k7/build/*/*.log
+            ${{ runner.temp }}/k7/build/*/*.txt
+            ${{ runner.temp }}/k7/build/*/*-results/
+            ${{ runner.temp }}/k7/build/*-results/
+            ${{ runner.temp }}/k7/results/
+          if-no-files-found: warn
