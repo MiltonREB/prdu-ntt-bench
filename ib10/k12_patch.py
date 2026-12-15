@@ -38,7 +38,7 @@ extern "C" int d_profile_stages(void* hh, uint64_t* a, int inv, uint64_t* out, i
 #if AVX
    if (!force_avx2 && z.n >= 32 && p.simd && __builtin_cpu_supports("avx512f")) {
     for (; len > 16; len /= 4) { t = now(); p.stage(z.buf, len / 4, true, true, 1); push(len / 4, elapsed(t, now())); }
-    if (len == 16) { t = now(); h512::block16<true>(z.buf.data(), z.n, p.roots.get(), p.quot.get()); push(-5, elapsed(t, now())); }
+    if (len == 16) { t = now(); h512::block16<true>(z.buf.data(), z.n, p.roots.get(), p.quot.get()); push(-5, elapsed(t, now())); len = 0; }
    }
 #endif
    for (; len >= 4; len /= 4) { t = now(); p.stage(z.buf, len / 4, true, true, 1); push(len / 4, elapsed(t, now())); }
