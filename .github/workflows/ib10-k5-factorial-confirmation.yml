@@ -1,0 +1,73 @@
+name: IB10-K5 factorial confirmation
+on:
+  push:
+    branches: ['ci/ib10-k5-factorial-confirmation']
+    paths: ['ib10/**','.github/workflows/ib10-k5-factorial-confirmation.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'FALSE'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential cmake patch unzip
+          python -m pip install numpy==2.3.5
+      - name: Rebuild rooted kernels and qualify pinned public references
+        run: |
+          set -euo pipefail
+          w="$RUNNER_TEMP/k5"
+          mkdir -p "$w"
+          git rev-parse HEAD > "$w/commit.txt"
+          lscpu > "$w/host.txt"
+          bash ib10/build-rooted.sh "$w/build" 2>&1 | tee "$w/root-build.log"
+          for pair in HEXL:hexl; do
+            engine=${pair%:*}; name=${pair#*:}
+            bash ib03/run.sh "$engine" "$w/build/$engine" 2>&1 | tee "$w/$engine-build.log"
+            ln -s "$w/build/$engine/adapters/libd_$name.so" "$w/build/libs/libd_$name.so"
+          done
+          deps="$w/build/F1/fwork/ME032B/deps"
+          python ib10/k4_patch.py ib10/rooted.cpp "$w/schedule.cpp"
+          python ib10/k3_patch.py "$w/schedule.cpp" "$w/factorial.cpp"
+          for spec in k4_radix2:1:0 k3_avx512:0:1 k5_combined:1:1; do
+            IFS=: read -r arm schedule boundary <<< "$spec"
+            g++ -std=c++17 -O3 -fopenmp -mavx2 -fPIC -shared -DK4_MODE="$schedule" -DK3_MODE="$boundary" -DN03_FUSED=1 -DN03_VEC_SEPARATE=0 -DN10_VECTOR_IO=1 -I"$deps" -Iib03/adapters "$w/factorial.cpp" -o "$w/build/libs/libd_$arm.so"
+            python ib03/qualify.py --lib "$w/build/libs/libd_$arm.so" --name "$arm" --out "$w/build/$arm-results"
+          done
+          sha256sum ib10/rooted.cpp "$w/schedule.cpp" "$w/factorial.cpp" > "$w/k5-sources.sha256"
+          (cd "$w/build/libs"; sha256sum *.so) > "$w/libraries.sha256"
+      - name: Matched factorial confirmation through 2^22
+        run: python ib10/k5_factorial.py campaign "$RUNNER_TEMP/k5/build/libs" "$RUNNER_TEMP/k5/results"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ib10-k5-factorial-confirmation-evidence-${{ matrix.os }}
+          path: |
+            ${{ runner.temp }}/k5/*.log
+            ${{ runner.temp }}/k5/*.txt
+            ${{ runner.temp }}/k5/*.sha256
+            ${{ runner.temp }}/k5/build/*/*.log
+            ${{ runner.temp }}/k5/build/*/*.txt
+            ${{ runner.temp }}/k5/build/*/*-results/
+            ${{ runner.temp }}/k5/build/*-results/
+            ${{ runner.temp }}/k5/results/
+          if-no-files-found: warn
