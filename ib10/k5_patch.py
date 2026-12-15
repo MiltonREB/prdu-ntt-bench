@@ -53,6 +53,7 @@ rep('static void inverse_boundary(Bridge& z,uint64_t* a){',
 rep('dif_rest(z)', 'dif_rest(z,buf)')
 rep('dit_prefix(z)', 'dit_prefix(z,buf)')
 rep('forward_boundary(z,a)', 'forward_boundary(z,buf,a)')
+rep('forward_separate(z,a)', 'forward_separate(z,buf,a)')
 rep('export_spectrum(z,a)', 'export_spectrum(z,buf,a)')
 rep('import_spectrum(z,a)', 'import_spectrum(z,buf,a)')
 rep('inverse_boundary(z,a)', 'inverse_boundary(z,buf,a)')
