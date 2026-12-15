@@ -1,0 +1,46 @@
+name: IB10-M02 AVX2 cache-local DIT
+on:
+  push:
+    branches: ['ci/ib10-m02-cache-tiles']
+    paths: ['ib10/**', '.github/workflows/ib10-m02-cache-tiles.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential cmake patch unzip
+          python -m pip install numpy==2.3.5
+      - name: AVX2 cache tile comparison
+        run: bash ib10/run_m02.sh "$RUNNER_TEMP/m02"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ib10-m02-cache-evidence-${{ matrix.os }}
+          path: |
+            ${{ runner.temp }}/m02/*.log
+            ${{ runner.temp }}/m02/*.txt
+            ${{ runner.temp }}/m02/*.patch
+            ${{ runner.temp }}/m02/*.sha256
+            ${{ runner.temp }}/m02/*compile_commands.json
+            ${{ runner.temp }}/m02/results/
+            ${{ runner.temp }}/m02/*-results/
+            ${{ runner.temp }}/m02/build/HEXL/*-results/
+            ${{ runner.temp }}/m02/build/HEXL/*cache.txt
+            ${{ runner.temp }}/m02/build/HEXL/*configure.log
+          if-no-files-found: warn
