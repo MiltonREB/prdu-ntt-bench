@@ -43,7 +43,7 @@ jobs:
           done
           (cd "$w/build/libs"; sha256sum *.so) > "$w/libraries.sha256"
       - name: Steady international comparison through 2^22
-        run: python ib10/k2_international_shared.py campaign "$RUNNER_TEMP/k2/build/libs" "$RUNNER_TEMP/k2/results"
+        run: python ib10/k2_international_steady.py campaign "$RUNNER_TEMP/k2/build/libs" "$RUNNER_TEMP/k2/results"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
