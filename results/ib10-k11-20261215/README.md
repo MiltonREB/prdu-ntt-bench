@@ -52,3 +52,13 @@ No fast-path winner from K11; `k11_nocheck` is rejected, `k11_noblock16` remains
 untested on AVX-512, `k11_both` is noise. The next meaningful optimization
 target is still the inverse kernel itself (and, on AVX-512, a dedicated stage
 profile of the DIT prefix), not removing safety checks.
+
+## Rerun confirmation
+
+A second run of the same commit, [49630253367](https://github.com/MiltonREB/prdu-ntt-bench/actions/runs/49630253367),
+also landed on an AVX2-only AMD EPYC 7763 (no AVX-512). It reproduced the
+conclusion: `k11_nocheck` regressed product by −14.5% (131k) and −21.6% (1M),
+0/27 wins; `k11_noblock16` remained a no-op (±1%); `k11_both` was within noise;
+PRDU beat HEXL by +54.8% / +65.6% / +66.2% product at 4096/131k/1M (27/27).
+The regression of the reduced-check arm is therefore reproducible on this host,
+not a one-off; the AVX-512 `block16` question still needs an AVX-512 runner.
