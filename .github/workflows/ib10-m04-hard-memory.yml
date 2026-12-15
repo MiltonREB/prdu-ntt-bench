@@ -1,0 +1,42 @@
+name: IB10-M04 hard memory budgets
+on:
+  push:
+    branches: ['ci/ib10-m04-hard-memory']
+    paths: ['ib10/**', '.github/workflows/ib10-m04-hard-memory.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential cmake patch unzip
+          python -m pip install numpy==2.3.5
+      - name: Hard memory budget product matrix
+        run: bash ib10/run_m04.sh "$RUNNER_TEMP/m04"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ib10-m04-budget-evidence-${{ matrix.os }}
+          path: |
+            ${{ runner.temp }}/m04/*.log
+            ${{ runner.temp }}/m04/*.txt
+            ${{ runner.temp }}/m04/*.sha256
+            ${{ runner.temp }}/m04/results/
+            ${{ runner.temp }}/m04/*-results/
+            ${{ runner.temp }}/m04/build/HEXL/*-results/
+          if-no-files-found: warn
