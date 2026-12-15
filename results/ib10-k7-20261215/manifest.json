@@ -1,0 +1,24 @@
+{
+  "arms": [
+    "k5_shared",
+    "k5_shared_radix2",
+    "k7_avx2",
+    "k7_threshold",
+    "k7_threshold_radix2",
+    "hexl",
+    "hexl_shared"
+  ],
+  "host": "runnervm5g69j",
+  "mode": "AVX2 / threshold ablation of shared-table K5 bridge",
+  "reps": 3,
+  "seed": 17112000000,
+  "sizes": {
+    "4096": 120,
+    "131072": 24,
+    "1048576": 8
+  },
+  "threads": [
+    1,
+    4
+  ]
+}
