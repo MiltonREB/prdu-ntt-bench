@@ -183,7 +183,7 @@ jobs:
           raise SystemExit(summary['status']!='PASS')
           PY
           CPU=$(python -c 'import os; print(min(os.sched_getaffinity(0)))')
-          taskset -c "$CPU" /usr/bin/python3 /tmp/prdu-alglib/run.py | tee results-alglib/summary.log
+          taskset -c "$CPU" "$(command -v python)" /tmp/prdu-alglib/run.py | tee results-alglib/summary.log
       - name: Preserve results
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
