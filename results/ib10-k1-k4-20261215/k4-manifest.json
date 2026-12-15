@@ -1,0 +1,29 @@
+{
+  "fingerprint": {
+    "cpu": {
+      "cpu family": "25",
+      "flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid extd_apicid aperfmperf tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves user_shstk avx512_bf16 clzero xsaveerptr rdpru arat npt nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold v_vmsave_vmload avx512vbmi umip avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid fsrm",
+      "model": "17",
+      "model name": "AMD EPYC 9V74 80-Core Processor",
+      "stepping": "1",
+      "vendor_id": "AuthenticAMD"
+    },
+    "machine": "x86_64",
+    "numpy": "2.3.5",
+    "workers": 1
+  },
+  "libraries": {
+    "hexl": "ef55bff08f1555bd081cccae646730e6aed391e7a139fef0fab285ee28eb5035",
+    "k4_radix2": "bb0c1a2f0c056cc76968ba54c415932205c6e8cc42ea3be484bd1c02ba15ce55",
+    "k4_shifted": "cd845377076556c57045373aa4208c25699bfc7412b95326740e69119af048a0",
+    "root_io": "1e8b9283a0239b8976f9f22c79c08129dfb058fa53207d9e53fc6f793e118d7f"
+  },
+  "reps": 3,
+  "seed": 14981000000,
+  "sizes": {
+    "4096": 300,
+    "131072": 90,
+    "1048576": 36,
+    "4194304": 18
+  }
+}

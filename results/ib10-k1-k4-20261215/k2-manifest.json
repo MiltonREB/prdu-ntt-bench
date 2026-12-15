@@ -1,0 +1,32 @@
+{
+  "fingerprint": {
+    "cpu": {
+      "cpu family": "6",
+      "flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq monitor vmx ssse3 fma cx16 pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 wbnoinvd ida arat vnmi avx512vbmi umip pku ospke waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg tme avx512_vpopcntdq rdpid bus_lock_detect cldemote movdiri movdir64b md_clear serialize amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities",
+      "model": "173",
+      "model name": "Intel(R) Xeon(R) 6975P-C",
+      "stepping": "1",
+      "vendor_id": "GenuineIntel"
+    },
+    "machine": "x86_64",
+    "numpy": "2.3.5",
+    "workers": 1
+  },
+  "libraries": {
+    "hexl": "659793ab5f58a46a78555f2e3ee622726d7bca0d2c91927ea76ca3b15b2a455e",
+    "ibm_scalar": "641766b168f24864f19b98585eb7cfa84f1836ef9c27dfb3fc3fdd34689a122d",
+    "openfhe": "f6543a3646cb448e6fa4a6162a64b6abf27ddc462956ecee8fa3d96ea76faa4c",
+    "root_io": "1e8b9283a0239b8976f9f22c79c08129dfb058fa53207d9e53fc6f793e118d7f",
+    "seal": "95a6a05e981047bc4a3f82dcc1211bf0c760c68362143f4f5bf40ad1e8ca88d6"
+  },
+  "reps": 3,
+  "seed": 12761000000,
+  "sizes": {
+    "256": 1000,
+    "4096": 1000,
+    "131072": 100,
+    "262144": 96,
+    "1048576": 36,
+    "4194304": 12
+  }
+}
