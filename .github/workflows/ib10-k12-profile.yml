@@ -1,0 +1,54 @@
+name: IB10-K12 per-stage DIT/DIF profile
+on:
+  push:
+    branches: ['ci/ib10-k12-profile']
+    paths: ['ib10/**', '.github/workflows/ib10-k12-profile.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'FALSE'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential cmake patch unzip
+          python -m pip install numpy==2.3.5
+      - name: Build K12 profiling arm and driver
+        run: |
+          set -euo pipefail
+          w="$RUNNER_TEMP/k12"
+          mkdir -p "$w"
+          git rev-parse HEAD > "$w/commit.txt"
+          lscpu > "$w/host.txt"
+          bash ib10/build-rooted.sh "$w/build" > "$w/root-build.log" 2>&1
+          deps="$w/build/F1/fwork/ME032B/deps"
+          python ib10/k4_patch.py ib10/rooted.cpp "$w/k4.cpp"
+          python ib10/k5_patch.py "$w/k4.cpp" "$w/k5r.cpp"
+          python ib10/k12_patch.py "$w/k5r.cpp" "$w/k12r.cpp"
+          g++ -std=c++17 -O3 -fopenmp -mavx2 -fPIC -shared -DK4_MODE=2 -DK5_SHARED=0 -DN03_FUSED=1 -DN03_VEC_SEPARATE=0 -DN10_VECTOR_IO=1 -I"$deps" -Iib03/adapters "$w/k12r.cpp" -o "$w/libd_prof.so"
+          g++ -std=c++17 -O2 -pthread ib10/k12_profile.cpp -ldl -o "$w/k12_profile"
+          "$w/k12_profile" --libs "$w" --oracle ib10/k8_oracle.txt --reps 5 --out "$w/results/summary.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ib10-k12-profile-evidence
+          path: |
+            ${{ runner.temp }}/k12/*.log
+            ${{ runner.temp }}/k12/*.txt
+            ${{ runner.temp }}/k12/results/
+          if-no-files-found: warn
