@@ -1,0 +1,47 @@
+{
+  "arms": {
+    "1048576": [
+      "root_io",
+      "k5_shared",
+      "k5_shared_radix2",
+      "hexl",
+      "hexl_shared",
+      "seal",
+      "openfhe"
+    ],
+    "131072": [
+      "root_io",
+      "k5_shared",
+      "k5_shared_radix2",
+      "hexl",
+      "hexl_shared",
+      "seal",
+      "openfhe",
+      "ibm_scalar"
+    ],
+    "4096": [
+      "root_io",
+      "k5_shared",
+      "k5_shared_radix2",
+      "hexl",
+      "hexl_shared",
+      "seal",
+      "openfhe",
+      "ibm_scalar"
+    ]
+  },
+  "host": "runnervm5g69j",
+  "memory_budget_kib": 524288,
+  "mode": "international multi-thread under equal peak-RSS budget (product only)",
+  "reps": 3,
+  "seed": 16112000000,
+  "sizes": {
+    "4096": 120,
+    "131072": 24,
+    "1048576": 8
+  },
+  "threads": [
+    1,
+    4
+  ]
+}
