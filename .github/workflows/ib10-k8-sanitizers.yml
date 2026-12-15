@@ -1,0 +1,65 @@
+name: IB10-K8 concurrency sanitizers
+on:
+  push:
+    branches: ['ci/ib10-k8-sanitizers']
+    paths: ['ib10/**', '.github/workflows/ib10-k8-sanitizers.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sanitizers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'FALSE'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential cmake patch unzip
+      - name: Build F1 deps and sanitized K5 shared library
+        run: |
+          set -euo pipefail
+          w="$RUNNER_TEMP/san"
+          mkdir -p "$w"
+          git rev-parse HEAD > "$w/commit.txt"
+          lscpu > "$w/host.txt"
+          bash ib10/build-rooted.sh "$w/f1" > "$w/root-build.log" 2>&1
+          deps="$w/f1/F1/fwork/ME032B/deps"
+          python ib10/k5_patch.py ib10/rooted.cpp "$w/k5.cpp"
+          mkdir -p "$w/tsan_libs" "$w/asan_libs"
+          g++ -std=c++17 -O1 -g -fopenmp -mavx2 -fPIC -shared -fsanitize=thread -DK5_SHARED=1 -DN03_FUSED=1 -DN03_VEC_SEPARATE=0 -DN10_VECTOR_IO=1 -I"$deps" -Iib03/adapters "$w/k5.cpp" -o "$w/tsan_libs/libd_k5_shared.so"
+          g++ -std=c++17 -O1 -g -fopenmp -mavx2 -fPIC -shared -fsanitize=address,undefined -fno-omit-frame-pointer -DK5_SHARED=1 -DN03_FUSED=1 -DN03_VEC_SEPARATE=0 -DN10_VECTOR_IO=1 -I"$deps" -Iib03/adapters "$w/k5.cpp" -o "$w/asan_libs/libd_k5_shared.so"
+          g++ -std=c++17 -O1 -g -pthread -fsanitize=thread ib10/k8_native.cpp -ldl -o "$w/k8_tsan"
+          g++ -std=c++17 -O1 -g -pthread -fsanitize=address,undefined -fno-omit-frame-pointer ib10/k8_native.cpp -ldl -o "$w/k8_asan"
+          echo "sanitized builds done"
+      - name: ThreadSanitizer — shared handle, T=4
+        run: |
+          set -euo pipefail
+          w="$RUNNER_TEMP/san"
+          TSAN_OPTIONS="halt_on_error=1:second_deadlock_stack=1" "$w/k8_tsan" --worker --libs "$w/tsan_libs" --oracle ib10/k8_oracle.txt --n 131072 --threads 4 --arm k5_shared --out "$w/tsan_131k.json" 2>&1 | tee "$w/tsan_131k.log"
+          test -s "$w/tsan_131k.json"
+          echo "TSAN 131k T=4 OK"
+      - name: AddressSanitizer + UBSan — shared handle, T=4
+        run: |
+          set -euo pipefail
+          w="$RUNNER_TEMP/san"
+          ASAN_OPTIONS="detect_leaks=0:halt_on_error=1" UBSAN_OPTIONS="halt_on_error=1:print_stacktrace=1" "$w/k8_asan" --worker --libs "$w/asan_libs" --oracle ib10/k8_oracle.txt --n 131072 --threads 4 --arm k5_shared --out "$w/asan_131k.json" 2>&1 | tee "$w/asan_131k.log"
+          test -s "$w/asan_131k.json"
+          echo "ASAN/UBSAN 131k T=4 OK"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ib10-k8-sanitizers-evidence
+          path: |
+            ${{ runner.temp }}/san/*.log
+            ${{ runner.temp }}/san/*.json
+            ${{ runner.temp }}/san/*.txt
+          if-no-files-found: warn
