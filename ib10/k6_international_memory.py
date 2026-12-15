@@ -67,7 +67,8 @@ def product(lib, handle, a, b):
 
 
 def load_lib(libs, arm):
-    lib = C.CDLL(str(libs / ('libd_' + arm + '.so')))
+    lib_name = {'hexl_shared': 'hexl'}.get(arm, arm)
+    lib = C.CDLL(str(libs / ('libd_' + lib_name + '.so')))
     lib.d_create.argtypes = [C.c_uint64] * 3
     lib.d_create.restype = C.c_void_p
     lib.d_run.argtypes = [C.c_void_p, C.c_void_p, C.c_int]
