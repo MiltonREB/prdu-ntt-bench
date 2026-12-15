@@ -1,0 +1,193 @@
+name: PRDU ALGLIB 01 - public negacyclic pilot
+on:
+  push:
+    branches: ['ci/alglib-public-01-20261215']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Install distribution ALGLIB and NumPy
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libalglib-dev g++ cmake patch unzip
+          python -m pip install numpy==2.3.5
+      - name: Build isolated adapters
+        shell: bash
+        run: |
+          mkdir -p /tmp/prdu-alglib results-alglib
+          git rev-parse HEAD > results-alglib/commit.txt
+          g++ --version > results-alglib/compiler.txt
+          dpkg-query -W 'libalglib*' > results-alglib/alglib-version.txt
+          lscpu > results-alglib/cpu.txt
+          cp ib03/sources.lock results-alglib/public-sources.lock
+          bash ib03/run.sh F1 /tmp/prdu-alglib/F1 > results-alglib/f1-build.log 2>&1
+          cp /tmp/prdu-alglib/F1/adapters/libd_prdu_f1.so /tmp/prdu-alglib/prdu_f1.so
+          deps=/tmp/prdu-alglib/F1/fwork/ME032B/deps
+          python ib10/root_patch.py "$deps/n0921e.inc"
+          g++ -std=c++17 -O3 -fopenmp -mavx2 -fPIC -shared -DN03_FUSED=1 -DN03_VEC_SEPARATE=0 -DN10_VECTOR_IO=1 -I"$deps" -Iib03/adapters ib10/rooted.cpp -o /tmp/prdu-alglib/prdu_root_io.so
+          python ib03/qualify.py --lib /tmp/prdu-alglib/prdu_root_io.so --name root_io --out results-alglib/root-qualification > results-alglib/root-qualification.log
+          sha256sum ib10/rooted.cpp "$deps/n0921e.inc" "$deps/n0921root.inc" > results-alglib/source-sha256.txt
+          cat >/tmp/prdu-alglib/adapter.cpp <<'CPP'
+          #include <fasttransforms.h>
+          #include <cmath>
+          #include <cstdint>
+          #include <cstddef>
+          #include <vector>
+          #include <algorithm>
+          static constexpr uint64_t P=998244353;
+          extern "C" int alglib_ring(int domain, size_t n, const uint32_t* a, const uint32_t* b, uint32_t* out, int split, double* residual) {
+              try {
+                  int limbs=split?3:1;
+                  std::vector<uint64_t> accum(n,0);
+                  *residual=0;
+                  for(int i=0;i<limbs;++i) for(int j=0;j<limbs;++j) {
+                      alglib::real_1d_array x,y,z;
+                      x.setlength(n); y.setlength(n);
+                      for(size_t k=0;k<n;++k) {
+                          x[k]=split?((a[k]>>(10*i))&1023):a[k];
+                          y[k]=split?((b[k]>>(10*j))&1023):b[k];
+                      }
+                      if(domain==0) alglib::convr1dcircular(x,n,y,n,z);
+                      else alglib::convr1d(x,n,y,n,z);
+                      if(z.length()!=static_cast<alglib::ae_int_t>(domain?2*n-1:n)) return 4;
+                      uint64_t factor=1;
+                      for(int k=0;k<i+j;++k) factor=factor*1024%P;
+                      auto rounded=[&](double v)->int64_t {
+                          if(!std::isfinite(v)||std::abs(v)>4503599627370496.0) throw 1;
+                          double r=std::round(v);
+                          *residual=std::max(*residual,std::abs(v-r));
+                          return static_cast<int64_t>(r);
+                      };
+                      for(size_t k=0;k<n;++k) {
+                          int64_t c=rounded(z[k]);
+                          if(domain==1 && k+n<2*n-1) c-=rounded(z[k+n]);
+                          c%=static_cast<int64_t>(P);
+                          if(c<0)c+=P;
+                          accum[k]=(accum[k]+uint64_t(c)*factor)%P;
+                      }
+                  }
+                  for(size_t k=0;k<n;++k)out[k]=static_cast<uint32_t>(accum[k]);
+                  return *residual>0.25?3:0;
+              } catch(...) {return 2;}
+          }
+          CPP
+          g++ -O3 -std=c++17 -shared -fPIC -I/usr/include/libalglib /tmp/prdu-alglib/adapter.cpp -lalglib -o /tmp/prdu-alglib/alglib.so
+          sha256sum /tmp/prdu-alglib/*.so /tmp/prdu-alglib/adapter.cpp > results-alglib/build-sha256.txt
+          ldd /tmp/prdu-alglib/alglib.so > results-alglib/alglib-ldd.txt
+      - name: Run matched cases and exact integer oracle
+        shell: bash
+        run: |
+          cat >/tmp/prdu-alglib/run.py <<'PY'
+          import ctypes as C, csv, hashlib, json, os, statistics, time, random
+          from pathlib import Path
+          import numpy as np
+          P=998244353
+          ptr=C.POINTER(C.c_uint32)
+          def pointer(x): return x.ctypes.data_as(ptr)
+          def exact(a,b,d):
+              n=len(a)
+              w=max(1,((n*int(a.max())*int(b.max())).bit_length()+7)//8)
+              pack=lambda x:int.from_bytes(b''.join(int(v).to_bytes(w,'little') for v in x),'little')
+              z=(pack(a)*pack(b)).to_bytes((2*n-1)*w,'little')
+              coeff=[int.from_bytes(z[k*w:(k+1)*w],'little') for k in range(2*n-1)]
+              return np.array([(coeff[k]+(-1 if d else 1)*(coeff[k+n] if k+n<len(coeff) else 0))%P for k in range(n)],dtype=np.uint32)
+          path=Path('/tmp/prdu-alglib')
+          libs={k:C.CDLL(str(path/f'{k}.so')) for k in ['prdu_root_io','prdu_f1','alglib']}
+          for k,l in libs.items():
+              if k.startswith('prdu'):
+                  l.d_create.argtypes=[C.c_uint64]*3
+                  l.d_create.restype=C.c_void_p
+                  l.d_run.argtypes=[C.c_void_p,C.c_void_p,C.c_int]
+                  l.d_run.restype=C.c_int
+                  l.d_destroy.argtypes=[C.c_void_p]
+                  l.d_destroy.restype=None
+              else:
+                  l.alglib_ring.argtypes=[C.c_int,C.c_size_t,ptr,ptr,ptr,C.c_int,C.POINTER(C.c_double)]
+                  l.alglib_ring.restype=C.c_int
+          rows=[]; failures=[]
+          for n in [64,256,1024,4096,8192,16384]:
+              for d in [1]:
+                  for seed in [480031,480032,480033]:
+                      for bound in [1,255,P-1]:
+                          rng=np.random.default_rng(seed)
+                          a=rng.integers(0,bound+1,n,dtype=np.uint32)
+                          b=rng.integers(0,bound+1,n,dtype=np.uint32)
+                          ref=exact(a,b,d)
+                          order=list(libs); random.Random(seed+n+d+bound).shuffle(order)
+                          for k in order:
+                              l=libs[k]; plan=C.c_void_p(); out=np.empty(n,dtype=np.uint32); residual=C.c_double()
+                              try:
+                                  t=time.perf_counter_ns()
+                                  if k.startswith('prdu'):
+                                      plan=l.d_create(n,P,pow(3,(P-1)//(2*n),P))
+                                      if not plan: raise RuntimeError('plan create failed')
+                                  setup=time.perf_counter_ns()-t
+                                  samples=[]; worst=0.
+                                  for rep in range(8):
+                                      t=time.perf_counter_ns()
+                                      if k.startswith('prdu'):
+                                          x=a.astype(np.uint64); y=b.astype(np.uint64)
+                                          rc=l.d_run(plan,x.ctypes.data,0)
+                                          if not rc: rc=l.d_run(plan,y.ctypes.data,0)
+                                          if not rc:
+                                              np.multiply(x,y,out=x); np.remainder(x,P,out=x)
+                                              rc=l.d_run(plan,x.ctypes.data,1)
+                                          out[:]=x
+                                      else:
+                                          rc=l.alglib_ring(d,n,pointer(a),pointer(b),pointer(out),int(bound==P-1),C.byref(residual))
+                                      dt=time.perf_counter_ns()-t
+                                      if rc or not np.array_equal(out,ref): raise RuntimeError(f'call {rc}, mismatch={np.count_nonzero(out!=ref)}')
+                                      worst=max(worst,residual.value)
+                                      if rep>=3:samples.append(dt)
+                                  rows.append(dict(engine=k,n=n,domain=d,seed=seed,bound=bound,median_ns=statistics.median(samples),setup_ns=setup,checked_coefficients=8*n,residual=worst,input_sha256=hashlib.sha256(a.tobytes()+b.tobytes()).hexdigest(),output_sha256=hashlib.sha256(out.tobytes()).hexdigest()))
+                              except Exception as e: failures.append(dict(engine=k,n=n,domain=d,seed=seed,bound=bound,error=str(e)))
+                              finally:
+                                  if plan:l.d_destroy(plan)
+          groups={}
+          for r in rows:
+              groups.setdefault(tuple(r[k] for k in ['n','domain','seed','bound']),{})[r['engine']]=r
+          pairs=[]
+          for key,g in groups.items():
+              if 'alglib' not in g:continue
+              for k in ['prdu_root_io','prdu_f1']:
+                  if k not in g:continue
+                  x,y=g[k],g['alglib']
+                  if x['output_sha256']!=y['output_sha256']:raise RuntimeError('hash mismatch')
+                  pairs.append(dict(n=key[0],domain=key[1],seed=key[2],bound=key[3],engine=k,speedup=y['median_ns']/x['median_ns'],prdu_ns=x['median_ns'],alglib_ns=y['median_ns']))
+          out=Path('results-alglib')
+          for name,data in [('rows',rows),('pairs',pairs)]:
+              if data:
+                  with (out/(name+'.csv')).open('w',newline='') as f:
+                      w=csv.DictWriter(f,fieldnames=list(data[0]));w.writeheader();w.writerows(data)
+          summary=dict(status='PASS' if len(rows)==162 and len(pairs)==108 and not failures else 'FAIL',rows=len(rows),pairs=len(pairs),checked_coefficients=sum(r['checked_coefficients'] for r in rows),failures=failures,affinity=sorted(os.sched_getaffinity(0)),groups=[])
+          for k in ['prdu_root_io','prdu_f1']:
+              for d in [1]:
+                  for b in [1,255,P-1]:
+                      a=[r['speedup'] for r in pairs if r['engine']==k and r['domain']==d and r['bound']==b]
+                      if a:summary['groups'].append(dict(engine=k,domain=d,bound=b,pairs=len(a),wins=sum(v>1 for v in a),median_speedup=statistics.median(a)))
+          (out/'summary.json').write_text(json.dumps(summary,indent=2))
+          print(json.dumps(summary,indent=2))
+          raise SystemExit(summary['status']!='PASS')
+          PY
+          CPU=$(python -c 'import os; print(min(os.sched_getaffinity(0)))')
+          taskset -c "$CPU" /usr/bin/python3 /tmp/prdu-alglib/run.py | tee results-alglib/summary.log
+      - name: Preserve results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: prdu-alglib-01
+          path: results-alglib/
+          retention-days: 14
