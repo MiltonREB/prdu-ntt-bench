@@ -70,3 +70,18 @@ At 131,072 and 4 workers, shared HEXL is fastest (1,892.9 calls/s vs PRDU
 - Hosts vary between K5 (EPYC 9V74) and K6 (EPYC 9V45); only within-run paired
   numbers are used. The Python/NumPy baseline (~205 MiB) is common to all arms;
   memory differences below 1M are masked by that baseline.
+
+## Budget sweep (post-hoc on the same 1M/4-worker rows)
+
+The budget is applied by filtering each arm's measured peak RSS; no new timing
+run is involved.
+
+| Budget | Best arm within budget | PRDU `k5_shared` | `hexl_shared` | HEXL per-worker |
+|---:|---|---:|---:|---:|
+| 256 MiB | none (baseline alone ≈ 205 MiB; PRDU needs 294.6 MiB) | — | — | — |
+| 384 MiB | **PRDU `k5_shared`** 150.1/s | 150.1/s (294.6 MiB) | 146.3/s (370.5 MiB) | over (702.1 MiB) |
+| 512 MiB | **PRDU `k5_shared`** 150.1/s | 150.1/s | 146.3/s | over |
+| 768 MiB | HEXL per-worker 150.3/s | 150.1/s | 146.3/s | 150.3/s (702.1 MiB) |
+
+At 768 MiB the per-worker HEXL lead over PRDU is 0.1%, inside noise and at
+2.4× PRDU's memory; from 384 to 512 MiB PRDU is the fastest arm that fits.
