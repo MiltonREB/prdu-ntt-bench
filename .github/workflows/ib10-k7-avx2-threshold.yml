@@ -1,0 +1,74 @@
+name: IB10-K7 AVX2 and size-threshold ablation
+on:
+  push:
+    branches: ['ci/ib10-k7-avx2-threshold']
+    paths: ['ib10/**', '.github/workflows/ib10-k7-avx2-threshold.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'FALSE'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential cmake patch unzip
+          python -m pip install numpy==2.3.5
+      - name: Rebuild rooted kernels, K5/K7 arms and pinned HEXL
+        run: |
+          set -euo pipefail
+          w="$RUNNER_TEMP/k7"
+          mkdir -p "$w"
+          git rev-parse HEAD > "$w/commit.txt"
+          lscpu > "$w/host.txt"
+          bash ib10/build-rooted.sh "$w/build" 2>&1 | tee "$w/root-build.log"
+          bash ib03/run.sh HEXL "$w/build/HEXL" 2>&1 | tee "$w/HEXL-build.log"
+          ln -s "$w/build/HEXL/adapters/libd_hexl.so" "$w/build/libs/libd_hexl.so"
+          deps="$w/build/F1/fwork/ME032B/deps"
+          python ib10/k4_patch.py ib10/rooted.cpp "$w/k4.cpp"
+          python ib10/k5_patch.py ib10/rooted.cpp "$w/k5.cpp"
+          python ib10/k5_patch.py "$w/k4.cpp" "$w/k5r.cpp"
+          python ib10/k7_patch.py "$w/k5.cpp" "$w/k7.cpp"
+          python ib10/k7_patch.py "$w/k5r.cpp" "$w/k7r.cpp"
+          g++ -std=c++17 -O3 -fopenmp -mavx2 -fPIC -shared -DK5_SHARED=1 -DN03_FUSED=1 -DN03_VEC_SEPARATE=0 -DN10_VECTOR_IO=1 -I"$deps" -Iib03/adapters "$w/k5.cpp" -o "$w/build/libs/libd_k5_shared.so"
+          python ib03/qualify.py --lib "$w/build/libs/libd_k5_shared.so" --name k5_shared --out "$w/build/k5_shared-results"
+          g++ -std=c++17 -O3 -fopenmp -mavx2 -fPIC -shared -DK5_SHARED=1 -DK4_MODE=2 -DN03_FUSED=1 -DN03_VEC_SEPARATE=0 -DN10_VECTOR_IO=1 -I"$deps" -Iib03/adapters "$w/k5r.cpp" -o "$w/build/libs/libd_k5_shared_radix2.so"
+          python ib03/qualify.py --lib "$w/build/libs/libd_k5_shared_radix2.so" --name k5_shared_radix2 --out "$w/build/k5_shared_radix2-results"
+          g++ -std=c++17 -O3 -fopenmp -mavx2 -fPIC -shared -DK5_SHARED=1 -DK7_AVX2=1 -DN03_FUSED=1 -DN03_VEC_SEPARATE=0 -DN10_VECTOR_IO=1 -I"$deps" -Iib03/adapters "$w/k7.cpp" -o "$w/build/libs/libd_k7_avx2.so"
+          python ib03/qualify.py --lib "$w/build/libs/libd_k7_avx2.so" --name k7_avx2 --out "$w/build/k7_avx2-results"
+          g++ -std=c++17 -O3 -fopenmp -mavx2 -fPIC -shared -DK5_SHARED=1 -DK7_THRESHOLD=8192 -DN03_FUSED=1 -DN03_VEC_SEPARATE=0 -DN10_VECTOR_IO=1 -I"$deps" -Iib03/adapters "$w/k7.cpp" -o "$w/build/libs/libd_k7_threshold.so"
+          python ib03/qualify.py --lib "$w/build/libs/libd_k7_threshold.so" --name k7_threshold --out "$w/build/k7_threshold-results"
+          g++ -std=c++17 -O3 -fopenmp -mavx2 -fPIC -shared -DK5_SHARED=1 -DK7_THRESHOLD=8192 -DK4_MODE=2 -DN03_FUSED=1 -DN03_VEC_SEPARATE=0 -DN10_VECTOR_IO=1 -I"$deps" -Iib03/adapters "$w/k7r.cpp" -o "$w/build/libs/libd_k7_threshold_radix2.so"
+          python ib03/qualify.py --lib "$w/build/libs/libd_k7_threshold_radix2.so" --name k7_threshold_radix2 --out "$w/build/k7_threshold_radix2-results"
+          sha256sum ib10/rooted.cpp "$w/k4.cpp" "$w/k5.cpp" "$w/k5r.cpp" "$w/k7.cpp" "$w/k7r.cpp" > "$w/k7-sources.sha256"
+          (cd "$w/build/libs"; sha256sum *.so) > "$w/libraries.sha256"
+      - name: AVX2 and threshold ablation campaign
+        run: python ib10/k7_avx2_ablation.py campaign "$RUNNER_TEMP/k7/build/libs" "$RUNNER_TEMP/k7/results"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ib10-k7-avx2-threshold-evidence
+          path: |
+            ${{ runner.temp }}/k7/*.log
+            ${{ runner.temp }}/k7/*.txt
+            ${{ runner.temp }}/k7/*.sha256
+            ${{ runner.temp }}/k7/build/*/*.log
+            ${{ runner.temp }}/k7/build/*/*.txt
+            ${{ runner.temp }}/k7/build/*/*-results/
+            ${{ runner.temp }}/k7/build/*-results/
+            ${{ runner.temp }}/k7/results/
+          if-no-files-found: warn
