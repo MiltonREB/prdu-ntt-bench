@@ -1,0 +1,1597 @@
+{
+  "scope": "Extracted from completed public GitHub job summaries; successful API32 configurations only; n=1048576; no holdout data",
+  "sources": [
+    {
+      "run": 49636498455,
+      "job": 152871488857,
+      "isa": 2,
+      "required": 2,
+      "groups": [
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 128,
+          "peak_cgroup_mib": 101.26171875,
+          "verified_products_s": 16.287743142139455
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 128,
+          "peak_cgroup_mib": 101.26171875,
+          "verified_products_s": 16.504845159952254
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 101.33203125,
+          "verified_products_s": 16.55150289465781
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 101.01171875,
+          "verified_products_s": 16.552369225876944
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 129.640625,
+          "verified_products_s": 20.14046925297408
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 129.44140625,
+          "verified_products_s": 20.14222110335607
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 185.81640625,
+          "verified_products_s": 39.28179092194749
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 185.73046875,
+          "verified_products_s": 39.2823937504434
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 101.26171875,
+          "verified_products_s": 16.52036675092615
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 101.01953125,
+          "verified_products_s": 16.48578385482982
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 129.515625,
+          "verified_products_s": 20.09061474440319
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 129.26171875,
+          "verified_products_s": 20.073426879698253
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 185.85546875,
+          "verified_products_s": 39.04589997988315
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 185.7734375,
+          "verified_products_s": 39.2482225942972
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 512,
+          "peak_cgroup_mib": 101.2734375,
+          "verified_products_s": 16.478791065177038
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 512,
+          "peak_cgroup_mib": 101.26171875,
+          "verified_products_s": 16.525712402739366
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 512,
+          "peak_cgroup_mib": 129.55859375,
+          "verified_products_s": 20.035802923321896
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 512,
+          "peak_cgroup_mib": 129.55859375,
+          "verified_products_s": 20.130910731923283
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 512,
+          "peak_cgroup_mib": 185.8984375,
+          "verified_products_s": 39.3422430731533
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 512,
+          "peak_cgroup_mib": 185.84765625,
+          "verified_products_s": 39.03196224189415
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 1024,
+          "peak_cgroup_mib": 101.04296875,
+          "verified_products_s": 16.511447812396884
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 1024,
+          "peak_cgroup_mib": 100.98046875,
+          "verified_products_s": 16.166835893033074
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 1024,
+          "peak_cgroup_mib": 129.53515625,
+          "verified_products_s": 19.938901516893168
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 1024,
+          "peak_cgroup_mib": 129.5546875,
+          "verified_products_s": 20.11008474791663
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 1024,
+          "peak_cgroup_mib": 185.9296875,
+          "verified_products_s": 39.393188382800375
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 1024,
+          "peak_cgroup_mib": 185.76953125,
+          "verified_products_s": 39.21124767630876
+        }
+      ]
+    },
+    {
+      "run": 49637683762,
+      "job": 152875719685,
+      "isa": 512,
+      "required": 3,
+      "groups": [
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 128,
+          "peak_cgroup_mib": 101.01171875,
+          "verified_products_s": 19.985403682626398
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 128,
+          "peak_cgroup_mib": 109.54296875,
+          "verified_products_s": 21.23107326191589
+        },
+        {
+          "arm": "prdu_forced_shifted",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 128,
+          "peak_cgroup_mib": 101.01171875,
+          "verified_products_s": 19.89597609962711
+        },
+        {
+          "arm": "prdu_auto_shifted",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 128,
+          "peak_cgroup_mib": 109.2734375,
+          "verified_products_s": 21.30658307295525
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 101.32421875,
+          "verified_products_s": 20.054849880724785
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 109.26171875,
+          "verified_products_s": 21.338539001115155
+        },
+        {
+          "arm": "prdu_forced_shifted",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 101.28515625,
+          "verified_products_s": 19.83231797190662
+        },
+        {
+          "arm": "prdu_auto_shifted",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 109.2734375,
+          "verified_products_s": 21.259014840953693
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 129.28125,
+          "verified_products_s": 23.40050690646071
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 145.31640625,
+          "verified_products_s": 24.958516449808773
+        },
+        {
+          "arm": "prdu_forced_shifted",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 129.59765625,
+          "verified_products_s": 23.26073828784707
+        },
+        {
+          "arm": "prdu_auto_shifted",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 145.59765625,
+          "verified_products_s": 24.981254517660375
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 185.7734375,
+          "verified_products_s": 46.021960314143755
+        },
+        {
+          "arm": "prdu_forced_shifted",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 186.0078125,
+          "verified_products_s": 45.4871067566652
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 101.2421875,
+          "verified_products_s": 19.974965198561396
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 109.25,
+          "verified_products_s": 21.303663181927064
+        },
+        {
+          "arm": "prdu_forced_shifted",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 101.26171875,
+          "verified_products_s": 19.88193791572842
+        },
+        {
+          "arm": "prdu_auto_shifted",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 109.1953125,
+          "verified_products_s": 21.23474517436346
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 129.56640625,
+          "verified_products_s": 23.493505089998397
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 145.51171875,
+          "verified_products_s": 25.037846025709733
+        },
+        {
+          "arm": "prdu_forced_shifted",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 129.51171875,
+          "verified_products_s": 23.37316587829476
+        },
+        {
+          "arm": "prdu_auto_shifted",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 145.609375,
+          "verified_products_s": 24.971662746723723
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 185.92578125,
+          "verified_products_s": 45.68346274840757
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 217.9453125,
+          "verified_products_s": 48.79003035470383
+        },
+        {
+          "arm": "prdu_forced_shifted",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 185.81640625,
+          "verified_products_s": 45.54084322491728
+        },
+        {
+          "arm": "prdu_auto_shifted",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 218.01171875,
+          "verified_products_s": 48.73820325297776
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 101.09765625,
+          "verified_products_s": 20.03104130346633
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 109.01171875,
+          "verified_products_s": 21.3378804071976
+        },
+        {
+          "arm": "prdu_forced_shifted",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 101.26171875,
+          "verified_products_s": 19.77080809342545
+        },
+        {
+          "arm": "prdu_auto_shifted",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 109.265625,
+          "verified_products_s": 21.270470703959724
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 129.51171875,
+          "verified_products_s": 23.581891646199384
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 145.6015625,
+          "verified_products_s": 24.982319353337992
+        },
+        {
+          "arm": "prdu_forced_shifted",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 129.4609375,
+          "verified_products_s": 23.39195133247345
+        },
+        {
+          "arm": "prdu_auto_shifted",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 145.46484375,
+          "verified_products_s": 25.024239207970485
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 186.0859375,
+          "verified_products_s": 46.05611967351093
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 217.765625,
+          "verified_products_s": 49.00205504546216
+        },
+        {
+          "arm": "prdu_forced_shifted",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 185.8671875,
+          "verified_products_s": 45.69876739938996
+        },
+        {
+          "arm": "prdu_auto_shifted",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 217.88671875,
+          "verified_products_s": 48.55365676545257
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 320,
+          "peak_cgroup_mib": 101.265625,
+          "verified_products_s": 19.925413421333406
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 320,
+          "peak_cgroup_mib": 109.13671875,
+          "verified_products_s": 21.329123172970416
+        },
+        {
+          "arm": "prdu_forced_shifted",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 320,
+          "peak_cgroup_mib": 101.26171875,
+          "verified_products_s": 19.749915596541264
+        },
+        {
+          "arm": "prdu_auto_shifted",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 320,
+          "peak_cgroup_mib": 109.34375,
+          "verified_products_s": 21.29860919159039
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 320,
+          "peak_cgroup_mib": 129.59375,
+          "verified_products_s": 23.4157469844762
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 320,
+          "peak_cgroup_mib": 145.41796875,
+          "verified_products_s": 25.022167033515963
+        },
+        {
+          "arm": "prdu_forced_shifted",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 320,
+          "peak_cgroup_mib": 129.47265625,
+          "verified_products_s": 23.393204267142433
+        },
+        {
+          "arm": "prdu_auto_shifted",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 320,
+          "peak_cgroup_mib": 145.51171875,
+          "verified_products_s": 24.979705030483775
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 320,
+          "peak_cgroup_mib": 185.8671875,
+          "verified_products_s": 46.06485234351117
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 320,
+          "peak_cgroup_mib": 217.94140625,
+          "verified_products_s": 48.702991248839545
+        },
+        {
+          "arm": "prdu_forced_shifted",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 320,
+          "peak_cgroup_mib": 185.98828125,
+          "verified_products_s": 45.587317076537275
+        },
+        {
+          "arm": "prdu_auto_shifted",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 320,
+          "peak_cgroup_mib": 217.96875,
+          "verified_products_s": 48.816975186446776
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 101.31640625,
+          "verified_products_s": 20.026451337455537
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 109.26171875,
+          "verified_products_s": 21.21910466237791
+        },
+        {
+          "arm": "prdu_forced_shifted",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 101.26171875,
+          "verified_products_s": 19.845352226226254
+        },
+        {
+          "arm": "prdu_auto_shifted",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 109.02734375,
+          "verified_products_s": 21.297296817884273
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 129.53125,
+          "verified_products_s": 23.51003104780414
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 145.59765625,
+          "verified_products_s": 24.95557086931055
+        },
+        {
+          "arm": "prdu_forced_shifted",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 129.46875,
+          "verified_products_s": 23.383700256111016
+        },
+        {
+          "arm": "prdu_auto_shifted",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 145.41796875,
+          "verified_products_s": 24.994965597345935
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 185.98828125,
+          "verified_products_s": 46.10603531831679
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 217.87890625,
+          "verified_products_s": 48.98353404488348
+        },
+        {
+          "arm": "prdu_forced_shifted",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 185.890625,
+          "verified_products_s": 45.53529724473152
+        },
+        {
+          "arm": "prdu_auto_shifted",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 217.90625,
+          "verified_products_s": 48.57380036070904
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 512,
+          "peak_cgroup_mib": 101.28125,
+          "verified_products_s": 19.906111630129796
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 512,
+          "peak_cgroup_mib": 109.265625,
+          "verified_products_s": 21.260405066655007
+        },
+        {
+          "arm": "prdu_forced_shifted",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 512,
+          "peak_cgroup_mib": 101.3515625,
+          "verified_products_s": 19.83651257675452
+        },
+        {
+          "arm": "prdu_auto_shifted",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 512,
+          "peak_cgroup_mib": 109.1953125,
+          "verified_products_s": 21.320700764433827
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 512,
+          "peak_cgroup_mib": 129.50390625,
+          "verified_products_s": 23.482523886951654
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 512,
+          "peak_cgroup_mib": 145.45703125,
+          "verified_products_s": 24.98043917119216
+        },
+        {
+          "arm": "prdu_forced_shifted",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 512,
+          "peak_cgroup_mib": 129.41796875,
+          "verified_products_s": 23.364673954113666
+        },
+        {
+          "arm": "prdu_auto_shifted",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 512,
+          "peak_cgroup_mib": 145.18359375,
+          "verified_products_s": 24.952015990992944
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 512,
+          "peak_cgroup_mib": 185.7890625,
+          "verified_products_s": 46.14716741629728
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 512,
+          "peak_cgroup_mib": 217.765625,
+          "verified_products_s": 48.88185579161678
+        },
+        {
+          "arm": "prdu_forced_shifted",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 512,
+          "peak_cgroup_mib": 185.8125,
+          "verified_products_s": 45.764606267013065
+        },
+        {
+          "arm": "prdu_auto_shifted",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 512,
+          "peak_cgroup_mib": 217.9375,
+          "verified_products_s": 48.63826740201819
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 1024,
+          "peak_cgroup_mib": 101.26171875,
+          "verified_products_s": 20.02052664555916
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 1024,
+          "peak_cgroup_mib": 109.265625,
+          "verified_products_s": 21.317797705597172
+        },
+        {
+          "arm": "prdu_forced_shifted",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 1024,
+          "peak_cgroup_mib": 101.21875,
+          "verified_products_s": 19.84225364260234
+        },
+        {
+          "arm": "prdu_auto_shifted",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 1024,
+          "peak_cgroup_mib": 109.32421875,
+          "verified_products_s": 21.31765925118704
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 1024,
+          "peak_cgroup_mib": 129.51171875,
+          "verified_products_s": 23.355941144756656
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 1024,
+          "peak_cgroup_mib": 145.55859375,
+          "verified_products_s": 25.011129501038123
+        },
+        {
+          "arm": "prdu_forced_shifted",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 1024,
+          "peak_cgroup_mib": 129.51171875,
+          "verified_products_s": 23.34737796584304
+        },
+        {
+          "arm": "prdu_auto_shifted",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 1024,
+          "peak_cgroup_mib": 145.51171875,
+          "verified_products_s": 25.01647964070843
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 1024,
+          "peak_cgroup_mib": 185.88671875,
+          "verified_products_s": 45.66275006773815
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 1024,
+          "peak_cgroup_mib": 217.87109375,
+          "verified_products_s": 48.839696605851096
+        },
+        {
+          "arm": "prdu_forced_shifted",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 1024,
+          "peak_cgroup_mib": 185.984375,
+          "verified_products_s": 45.92913638200947
+        },
+        {
+          "arm": "prdu_auto_shifted",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 1024,
+          "peak_cgroup_mib": 217.91796875,
+          "verified_products_s": 48.706449250169086
+        }
+      ]
+    },
+    {
+      "run": 49637683762,
+      "job": 152875720342,
+      "isa": 512,
+      "required": 3,
+      "groups": [
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 128,
+          "peak_cgroup_mib": 109.34765625,
+          "verified_products_s": 20.76712662798611
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 128,
+          "peak_cgroup_mib": 109.375,
+          "verified_products_s": 22.93292220141702
+        },
+        {
+          "arm": "prdu_forced_shifted",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 128,
+          "peak_cgroup_mib": 109.40625,
+          "verified_products_s": 21.17975095789836
+        },
+        {
+          "arm": "prdu_auto_shifted",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 128,
+          "peak_cgroup_mib": 109.42578125,
+          "verified_products_s": 22.936930813212648
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 109.43359375,
+          "verified_products_s": 20.81416815801145
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 109.19921875,
+          "verified_products_s": 23.08533407040872
+        },
+        {
+          "arm": "prdu_forced_shifted",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 109.42578125,
+          "verified_products_s": 20.843818932246194
+        },
+        {
+          "arm": "prdu_auto_shifted",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 109.390625,
+          "verified_products_s": 23.120876693497603
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 145.58984375,
+          "verified_products_s": 41.63584582817163
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 145.44140625,
+          "verified_products_s": 45.43167129640637
+        },
+        {
+          "arm": "prdu_forced_shifted",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 145.61328125,
+          "verified_products_s": 40.52157315876928
+        },
+        {
+          "arm": "prdu_auto_shifted",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 145.65625,
+          "verified_products_s": 45.346709604962136
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 109.28125,
+          "verified_products_s": 21.027461289693733
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 109.3984375,
+          "verified_products_s": 23.363284640241773
+        },
+        {
+          "arm": "prdu_forced_shifted",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 109.140625,
+          "verified_products_s": 20.70292174744833
+        },
+        {
+          "arm": "prdu_auto_shifted",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 109.421875,
+          "verified_products_s": 23.215168512524063
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 145.625,
+          "verified_products_s": 41.13107710835942
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 145.671875,
+          "verified_products_s": 45.06948824965704
+        },
+        {
+          "arm": "prdu_forced_shifted",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 145.58984375,
+          "verified_products_s": 40.379026616723735
+        },
+        {
+          "arm": "prdu_auto_shifted",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 145.515625,
+          "verified_products_s": 44.82517219104291
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 217.58984375,
+          "verified_products_s": 50.14197854436438
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 217.80078125,
+          "verified_products_s": 55.96835212317102
+        },
+        {
+          "arm": "prdu_forced_shifted",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 217.7890625,
+          "verified_products_s": 50.13484358050658
+        },
+        {
+          "arm": "prdu_auto_shifted",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 217.76953125,
+          "verified_products_s": 55.43173235711894
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 109.38671875,
+          "verified_products_s": 21.07429151393074
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 109.4140625,
+          "verified_products_s": 22.95155544297846
+        },
+        {
+          "arm": "prdu_forced_shifted",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 109.3984375,
+          "verified_products_s": 20.328972008383396
+        },
+        {
+          "arm": "prdu_auto_shifted",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 109.3828125,
+          "verified_products_s": 22.978242601640336
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 145.5859375,
+          "verified_products_s": 40.788642603690974
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 145.58984375,
+          "verified_products_s": 44.74120167748883
+        },
+        {
+          "arm": "prdu_forced_shifted",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 145.6796875,
+          "verified_products_s": 41.637502680298574
+        },
+        {
+          "arm": "prdu_auto_shifted",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 145.625,
+          "verified_products_s": 44.665222433241965
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 217.640625,
+          "verified_products_s": 50.146414436368204
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 217.58984375,
+          "verified_products_s": 56.1580052901153
+        },
+        {
+          "arm": "prdu_forced_shifted",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 217.65234375,
+          "verified_products_s": 49.94483488934732
+        },
+        {
+          "arm": "prdu_auto_shifted",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 217.77734375,
+          "verified_products_s": 55.24064585362193
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 320,
+          "peak_cgroup_mib": 109.17578125,
+          "verified_products_s": 20.92552645590362
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 320,
+          "peak_cgroup_mib": 109.4140625,
+          "verified_products_s": 22.858622005917685
+        },
+        {
+          "arm": "prdu_forced_shifted",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 320,
+          "peak_cgroup_mib": 109.3828125,
+          "verified_products_s": 20.8590476623329
+        },
+        {
+          "arm": "prdu_auto_shifted",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 320,
+          "peak_cgroup_mib": 109.375,
+          "verified_products_s": 22.503077971004874
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 320,
+          "peak_cgroup_mib": 145.58203125,
+          "verified_products_s": 40.7966709535733
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 320,
+          "peak_cgroup_mib": 145.59375,
+          "verified_products_s": 44.54972325043671
+        },
+        {
+          "arm": "prdu_forced_shifted",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 320,
+          "peak_cgroup_mib": 145.70703125,
+          "verified_products_s": 40.25887377317037
+        },
+        {
+          "arm": "prdu_auto_shifted",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 320,
+          "peak_cgroup_mib": 145.5859375,
+          "verified_products_s": 45.332292960567834
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 320,
+          "peak_cgroup_mib": 217.76171875,
+          "verified_products_s": 50.09076216521677
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 320,
+          "peak_cgroup_mib": 217.59765625,
+          "verified_products_s": 55.5671551134337
+        },
+        {
+          "arm": "prdu_forced_shifted",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 320,
+          "peak_cgroup_mib": 217.59765625,
+          "verified_products_s": 49.666310477822975
+        },
+        {
+          "arm": "prdu_auto_shifted",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 320,
+          "peak_cgroup_mib": 217.796875,
+          "verified_products_s": 56.022083780932924
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 109.37890625,
+          "verified_products_s": 20.975932969644216
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 109.42578125,
+          "verified_products_s": 23.205724307625694
+        },
+        {
+          "arm": "prdu_forced_shifted",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 109.4453125,
+          "verified_products_s": 21.009991273336713
+        },
+        {
+          "arm": "prdu_auto_shifted",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 109.23046875,
+          "verified_products_s": 22.789551276368826
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 145.609375,
+          "verified_products_s": 41.278748954498155
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 145.61328125,
+          "verified_products_s": 46.4734878240301
+        },
+        {
+          "arm": "prdu_forced_shifted",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 145.37109375,
+          "verified_products_s": 40.83163283760215
+        },
+        {
+          "arm": "prdu_auto_shifted",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 145.6796875,
+          "verified_products_s": 45.701110910982564
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 217.59375,
+          "verified_products_s": 50.06705000197535
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 217.59375,
+          "verified_products_s": 55.54292288346067
+        },
+        {
+          "arm": "prdu_forced_shifted",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 217.77734375,
+          "verified_products_s": 50.16389568901137
+        },
+        {
+          "arm": "prdu_auto_shifted",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 217.77734375,
+          "verified_products_s": 55.64608202729905
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 512,
+          "peak_cgroup_mib": 109.09375,
+          "verified_products_s": 20.754603148442857
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 512,
+          "peak_cgroup_mib": 109.3359375,
+          "verified_products_s": 22.781073684456402
+        },
+        {
+          "arm": "prdu_forced_shifted",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 512,
+          "peak_cgroup_mib": 109.41796875,
+          "verified_products_s": 20.904157344254465
+        },
+        {
+          "arm": "prdu_auto_shifted",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 512,
+          "peak_cgroup_mib": 109.44140625,
+          "verified_products_s": 22.98645170363627
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 512,
+          "peak_cgroup_mib": 145.5859375,
+          "verified_products_s": 40.653336427112464
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 512,
+          "peak_cgroup_mib": 145.6640625,
+          "verified_products_s": 45.370149872375535
+        },
+        {
+          "arm": "prdu_forced_shifted",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 512,
+          "peak_cgroup_mib": 145.34765625,
+          "verified_products_s": 40.88817725691772
+        },
+        {
+          "arm": "prdu_auto_shifted",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 512,
+          "peak_cgroup_mib": 145.6171875,
+          "verified_products_s": 44.981236189776524
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 512,
+          "peak_cgroup_mib": 217.7421875,
+          "verified_products_s": 50.057363305003484
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 512,
+          "peak_cgroup_mib": 217.7109375,
+          "verified_products_s": 55.99432971553658
+        },
+        {
+          "arm": "prdu_forced_shifted",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 512,
+          "peak_cgroup_mib": 217.72265625,
+          "verified_products_s": 49.519985925869776
+        },
+        {
+          "arm": "prdu_auto_shifted",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 512,
+          "peak_cgroup_mib": 217.7890625,
+          "verified_products_s": 55.85855346893153
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 1024,
+          "peak_cgroup_mib": 109.42578125,
+          "verified_products_s": 20.59680166547386
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 1024,
+          "peak_cgroup_mib": 109.45703125,
+          "verified_products_s": 22.717561715417926
+        },
+        {
+          "arm": "prdu_forced_shifted",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 1024,
+          "peak_cgroup_mib": 109.35546875,
+          "verified_products_s": 20.981402783952397
+        },
+        {
+          "arm": "prdu_auto_shifted",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 1024,
+          "peak_cgroup_mib": 109.375,
+          "verified_products_s": 23.164042327376578
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 1024,
+          "peak_cgroup_mib": 145.62109375,
+          "verified_products_s": 40.49192642614269
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 1024,
+          "peak_cgroup_mib": 145.58984375,
+          "verified_products_s": 44.749723300030354
+        },
+        {
+          "arm": "prdu_forced_shifted",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 1024,
+          "peak_cgroup_mib": 145.64453125,
+          "verified_products_s": 40.754508410323375
+        },
+        {
+          "arm": "prdu_auto_shifted",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 1024,
+          "peak_cgroup_mib": 145.69921875,
+          "verified_products_s": 46.061371926293944
+        },
+        {
+          "arm": "prdu_forced_original",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 1024,
+          "peak_cgroup_mib": 217.62109375,
+          "verified_products_s": 49.87610519162637
+        },
+        {
+          "arm": "prdu_auto_original",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 1024,
+          "peak_cgroup_mib": 217.6015625,
+          "verified_products_s": 55.30670168572307
+        },
+        {
+          "arm": "prdu_forced_shifted",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 1024,
+          "peak_cgroup_mib": 217.59765625,
+          "verified_products_s": 49.7418661744639
+        },
+        {
+          "arm": "prdu_auto_shifted",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 1024,
+          "peak_cgroup_mib": 217.76953125,
+          "verified_products_s": 55.764200323019395
+        }
+      ]
+    }
+  ]
+}
