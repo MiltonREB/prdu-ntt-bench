@@ -1,0 +1,3782 @@
+{
+  "status": "PASS_EXACTNESS",
+  "auto_isa": 512,
+  "workers": [
+    1,
+    4
+  ],
+  "processes": 252,
+  "calls": 17010,
+  "positions": 6711828480,
+  "prefix_hits": 4860,
+  "scope": "K16 combines K14 compact boundary tables (K14_MODE 0/1/2) with K13b lazy inverse prefix (K13_MODE 0/2) and K4 original/shifted DIT schedule on API32; pinned HEXL and root_io controls only (no SEAL/OpenFHE/IBM); three fixed operand cases; randomized independent processes; observed RSS not enforced caps; no general claim for other moduli or applications.",
+  "groups": [
+    {
+      "arm": "hexl",
+      "bits": 64,
+      "n": 4096,
+      "threads": 1,
+      "isa": 0,
+      "rss_kib": 16480,
+      "rss_replicas_kib": [
+        15840,
+        15968,
+        16480
+      ],
+      "bridge_bytes": 0,
+      "verified_mixed_calls_s": 6538.719268322157,
+      "forward_us": 7.041,
+      "forward_replicas_us": [
+        7.03,
+        7.081,
+        7.041
+      ],
+      "forward_saving_vs_hexl_shared_pct": 0.269121813031159,
+      "inverse_us": 8.001,
+      "inverse_replicas_us": [
+        8.031,
+        8.001,
+        7.902
+      ],
+      "inverse_saving_vs_hexl_shared_pct": -0.9972229235041707,
+      "product_us": 24.365,
+      "product_replicas_us": [
+        24.365,
+        24.416,
+        24.286
+      ],
+      "product_saving_vs_hexl_shared_pct": -0.04119294776734339
+    },
+    {
+      "arm": "hexl",
+      "bits": 64,
+      "n": 4096,
+      "threads": 4,
+      "isa": 0,
+      "rss_kib": 16608,
+      "rss_replicas_kib": [
+        15840,
+        16096,
+        16608
+      ],
+      "bridge_bytes": 0,
+      "verified_mixed_calls_s": 15706.991312724887,
+      "forward_us": 13.951,
+      "forward_replicas_us": [
+        13.71,
+        13.97,
+        13.951
+      ],
+      "forward_saving_vs_hexl_shared_pct": -0.5115273775216034,
+      "inverse_us": 15.633,
+      "inverse_replicas_us": [
+        15.703,
+        15.473,
+        15.633
+      ],
+      "inverse_saving_vs_hexl_shared_pct": -0.906053206528723,
+      "product_us": 47.921,
+      "product_replicas_us": [
+        47.841,
+        47.991,
+        47.921
+      ],
+      "product_saving_vs_hexl_shared_pct": -0.6331510307109767
+    },
+    {
+      "arm": "hexl",
+      "bits": 64,
+      "n": 131072,
+      "threads": 1,
+      "isa": 0,
+      "rss_kib": 34432,
+      "rss_replicas_kib": [
+        34432,
+        34432,
+        34432
+      ],
+      "bridge_bytes": 0,
+      "verified_mixed_calls_s": 188.72029689309355,
+      "forward_us": 468.588,
+      "forward_replicas_us": [
+        468.588,
+        466.294,
+        474.336
+      ],
+      "forward_saving_vs_hexl_shared_pct": -1.0799798835633423,
+      "inverse_us": 422.449,
+      "inverse_replicas_us": [
+        433.596,
+        422.449,
+        421.869
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 0.6315655769710271,
+      "product_us": 1305.836,
+      "product_replicas_us": [
+        1323.011,
+        1259.247,
+        1305.836
+      ],
+      "product_saving_vs_hexl_shared_pct": 0.526377532287281
+    },
+    {
+      "arm": "hexl",
+      "bits": 64,
+      "n": 131072,
+      "threads": 4,
+      "isa": 0,
+      "rss_kib": 91136,
+      "rss_replicas_kib": [
+        91136,
+        91132,
+        91136
+      ],
+      "bridge_bytes": 0,
+      "verified_mixed_calls_s": 432.04767559690674,
+      "forward_us": 922.523,
+      "forward_replicas_us": [
+        927.08,
+        922.523,
+        908.413
+      ],
+      "forward_saving_vs_hexl_shared_pct": -15.959939110650257,
+      "inverse_us": 807.705,
+      "inverse_replicas_us": [
+        823.638,
+        807.705,
+        801.916
+      ],
+      "inverse_saving_vs_hexl_shared_pct": -1.4669081992090716,
+      "product_us": 2687.383,
+      "product_replicas_us": [
+        2719.34,
+        2687.383,
+        2649.698
+      ],
+      "product_saving_vs_hexl_shared_pct": -14.013760309944256
+    },
+    {
+      "arm": "hexl",
+      "bits": 64,
+      "n": 1048576,
+      "threads": 1,
+      "isa": 0,
+      "rss_kib": 245888,
+      "rss_replicas_kib": [
+        245884,
+        245888,
+        245808
+      ],
+      "bridge_bytes": 0,
+      "verified_mixed_calls_s": 22.93174013296504,
+      "forward_us": 4474.015,
+      "forward_replicas_us": [
+        4556.905,
+        4474.015,
+        4472.042
+      ],
+      "forward_saving_vs_hexl_shared_pct": 1.7512333758329945,
+      "inverse_us": 3927.473,
+      "inverse_replicas_us": [
+        3957.926,
+        3927.473,
+        3909.316
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 0.9128693307390967,
+      "product_us": 13324.03,
+      "product_replicas_us": [
+        13324.555,
+        13238.356,
+        13324.03
+      ],
+      "product_saving_vs_hexl_shared_pct": 0.582557927426619
+    },
+    {
+      "arm": "hexl",
+      "bits": 64,
+      "n": 1048576,
+      "threads": 4,
+      "isa": 0,
+      "rss_kib": 700416,
+      "rss_replicas_kib": [
+        700416,
+        700416,
+        700416
+      ],
+      "bridge_bytes": 0,
+      "verified_mixed_calls_s": 51.551047585735276,
+      "forward_us": 8907.27,
+      "forward_replicas_us": [
+        8907.27,
+        8808.165,
+        9194.884
+      ],
+      "forward_saving_vs_hexl_shared_pct": -10.726810848510016,
+      "inverse_us": 7717.494,
+      "inverse_replicas_us": [
+        7717.494,
+        7658.017,
+        7850.051
+      ],
+      "inverse_saving_vs_hexl_shared_pct": -2.035835577437206,
+      "product_us": 26593.68,
+      "product_replicas_us": [
+        26593.68,
+        26310.555,
+        26855.862
+      ],
+      "product_saving_vs_hexl_shared_pct": -6.519108782336636
+    },
+    {
+      "arm": "hexl_shared",
+      "bits": 64,
+      "n": 4096,
+      "threads": 1,
+      "isa": 0,
+      "rss_kib": 16480,
+      "rss_replicas_kib": [
+        15712,
+        16096,
+        16480
+      ],
+      "bridge_bytes": 0,
+      "verified_mixed_calls_s": 6571.935062466243,
+      "forward_us": 7.06,
+      "forward_replicas_us": [
+        7.121,
+        7.05,
+        7.06
+      ],
+      "forward_saving_vs_hexl_shared_pct": 0.0,
+      "inverse_us": 7.922,
+      "inverse_replicas_us": [
+        7.922,
+        7.922,
+        7.961
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 0.0,
+      "product_us": 24.336,
+      "product_replicas_us": [
+        24.425,
+        24.336,
+        24.276
+      ],
+      "product_saving_vs_hexl_shared_pct": 0.0
+    },
+    {
+      "arm": "hexl_shared",
+      "bits": 64,
+      "n": 4096,
+      "threads": 4,
+      "isa": 0,
+      "rss_kib": 16608,
+      "rss_replicas_kib": [
+        15840,
+        16096,
+        16608
+      ],
+      "bridge_bytes": 0,
+      "verified_mixed_calls_s": 15605.010595513213,
+      "forward_us": 13.86,
+      "forward_replicas_us": [
+        13.86,
+        13.67,
+        13.88
+      ],
+      "forward_saving_vs_hexl_shared_pct": 0.0,
+      "inverse_us": 15.562,
+      "inverse_replicas_us": [
+        15.562,
+        15.293,
+        15.663
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 0.0,
+      "product_us": 47.6,
+      "product_replicas_us": [
+        47.54,
+        47.77,
+        47.6
+      ],
+      "product_saving_vs_hexl_shared_pct": 0.0
+    },
+    {
+      "arm": "hexl_shared",
+      "bits": 64,
+      "n": 131072,
+      "threads": 1,
+      "isa": 0,
+      "rss_kib": 34432,
+      "rss_replicas_kib": [
+        34432,
+        34428,
+        34432
+      ],
+      "bridge_bytes": 0,
+      "verified_mixed_calls_s": 189.07015675050417,
+      "forward_us": 469.268,
+      "forward_replicas_us": [
+        475.959,
+        444.733,
+        469.268
+      ],
+      "forward_saving_vs_hexl_shared_pct": 0.0,
+      "inverse_us": 425.615,
+      "inverse_replicas_us": [
+        425.615,
+        425.134,
+        428.008
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 0.0,
+      "product_us": 1312.746,
+      "product_replicas_us": [
+        1325.315,
+        1271.836,
+        1312.746
+      ],
+      "product_saving_vs_hexl_shared_pct": 0.0
+    },
+    {
+      "arm": "hexl_shared",
+      "bits": 64,
+      "n": 131072,
+      "threads": 4,
+      "isa": 0,
+      "rss_kib": 49664,
+      "rss_replicas_kib": [
+        49664,
+        49660,
+        49664
+      ],
+      "bridge_bytes": 0,
+      "verified_mixed_calls_s": 443.9435719603612,
+      "forward_us": 799.223,
+      "forward_replicas_us": [
+        799.483,
+        799.223,
+        749.79
+      ],
+      "forward_saving_vs_hexl_shared_pct": 0.0,
+      "inverse_us": 796.028,
+      "inverse_replicas_us": [
+        791.051,
+        796.028,
+        798.061
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 0.0,
+      "product_us": 2340.344,
+      "product_replicas_us": [
+        2338.481,
+        2357.069,
+        2340.344
+      ],
+      "product_saving_vs_hexl_shared_pct": 0.0
+    },
+    {
+      "arm": "hexl_shared",
+      "bits": 64,
+      "n": 1048576,
+      "threads": 1,
+      "isa": 0,
+      "rss_kib": 245888,
+      "rss_replicas_kib": [
+        245828,
+        245888,
+        245884
+      ],
+      "bridge_bytes": 0,
+      "verified_mixed_calls_s": 22.903251732002214,
+      "forward_us": 4556.915,
+      "forward_replicas_us": [
+        4556.915,
+        4553.762,
+        4569.284
+      ],
+      "forward_saving_vs_hexl_shared_pct": 0.0,
+      "inverse_us": 3953.1,
+      "inverse_replicas_us": [
+        3949.143,
+        3963.656,
+        3953.1
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 0.0,
+      "product_us": 13375.134,
+      "product_replicas_us": [
+        13513.403,
+        13315.929,
+        13375.134
+      ],
+      "product_saving_vs_hexl_shared_pct": 0.0
+    },
+    {
+      "arm": "hexl_shared",
+      "bits": 64,
+      "n": 1048576,
+      "threads": 4,
+      "isa": 0,
+      "rss_kib": 368772,
+      "rss_replicas_kib": [
+        368640,
+        368640,
+        368772
+      ],
+      "bridge_bytes": 0,
+      "verified_mixed_calls_s": 52.71399476064673,
+      "forward_us": 8014.137,
+      "forward_replicas_us": [
+        8084.388,
+        7954.862,
+        8014.137
+      ],
+      "forward_saving_vs_hexl_shared_pct": 0.0,
+      "inverse_us": 7580.919,
+      "inverse_replicas_us": [
+        7580.919,
+        7505.223,
+        7618.216
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 0.0,
+      "product_us": 24815.152,
+      "product_replicas_us": [
+        24966.112,
+        24815.152,
+        24714.197
+      ],
+      "product_saving_vs_hexl_shared_pct": 0.0
+    },
+    {
+      "arm": "prdu_auto_original_c0_k0",
+      "bits": 32,
+      "n": 4096,
+      "threads": 1,
+      "isa": 512,
+      "rss_kib": 16480,
+      "rss_replicas_kib": [
+        15712,
+        15968,
+        16480
+      ],
+      "bridge_bytes": 65536,
+      "verified_mixed_calls_s": 6451.210569663397,
+      "forward_us": 8.663,
+      "forward_replicas_us": [
+        9.023,
+        8.663,
+        8.612
+      ],
+      "forward_saving_vs_hexl_shared_pct": -22.87943262411347,
+      "inverse_us": 9.895,
+      "inverse_replicas_us": [
+        9.935,
+        9.895,
+        9.694
+      ],
+      "inverse_saving_vs_hexl_shared_pct": -24.905326937642002,
+      "product_us": 30.495,
+      "product_replicas_us": [
+        31.386,
+        30.495,
+        30.435
+      ],
+      "product_saving_vs_hexl_shared_pct": -25.37073652990609
+    },
+    {
+      "arm": "prdu_auto_original_c0_k0",
+      "bits": 32,
+      "n": 4096,
+      "threads": 4,
+      "isa": 512,
+      "rss_kib": 16608,
+      "rss_replicas_kib": [
+        15840,
+        16096,
+        16608
+      ],
+      "bridge_bytes": 65536,
+      "verified_mixed_calls_s": 15444.611761071856,
+      "forward_us": 15.443,
+      "forward_replicas_us": [
+        15.443,
+        15.443,
+        15.783
+      ],
+      "forward_saving_vs_hexl_shared_pct": -12.970007315288946,
+      "inverse_us": 17.576,
+      "inverse_replicas_us": [
+        17.615,
+        17.576,
+        17.425
+      ],
+      "inverse_saving_vs_hexl_shared_pct": -13.192391723428877,
+      "product_us": 54.6,
+      "product_replicas_us": [
+        54.6,
+        55.411,
+        54.05
+      ],
+      "product_saving_vs_hexl_shared_pct": -14.850652082456882
+    },
+    {
+      "arm": "prdu_auto_original_c0_k0",
+      "bits": 32,
+      "n": 131072,
+      "threads": 1,
+      "isa": 512,
+      "rss_kib": 18172,
+      "rss_replicas_kib": [
+        18172,
+        18168,
+        18172
+      ],
+      "bridge_bytes": 2097152,
+      "verified_mixed_calls_s": 196.892900230889,
+      "forward_us": 350.544,
+      "forward_replicas_us": [
+        346.809,
+        352.648,
+        350.544
+      ],
+      "forward_saving_vs_hexl_shared_pct": 25.299828669331813,
+      "inverse_us": 403.402,
+      "inverse_replicas_us": [
+        403.402,
+        405.925,
+        401.409
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 5.219035983224273,
+      "product_us": 1195.534,
+      "product_replicas_us": [
+        1201.183,
+        1195.534,
+        1192.75
+      ],
+      "product_saving_vs_hexl_shared_pct": 9.14083912653324
+    },
+    {
+      "arm": "prdu_auto_original_c0_k0",
+      "bits": 32,
+      "n": 131072,
+      "threads": 4,
+      "isa": 512,
+      "rss_kib": 32124,
+      "rss_replicas_kib": [
+        32124,
+        31992,
+        31996
+      ],
+      "bridge_bytes": 2097152,
+      "verified_mixed_calls_s": 460.25422048112785,
+      "forward_us": 659.568,
+      "forward_replicas_us": [
+        660.399,
+        659.568,
+        653.078
+      ],
+      "forward_saving_vs_hexl_shared_pct": 17.396742644934292,
+      "inverse_us": 721.689,
+      "inverse_replicas_us": [
+        726.656,
+        721.689,
+        719.596
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 9.338741853301647,
+      "product_us": 2203.984,
+      "product_replicas_us": [
+        2206.527,
+        2203.984,
+        2185.718
+      ],
+      "product_saving_vs_hexl_shared_pct": 6.494718652699605
+    },
+    {
+      "arm": "prdu_auto_original_c0_k0",
+      "bits": 32,
+      "n": 1048576,
+      "threads": 1,
+      "isa": 512,
+      "rss_kib": 114976,
+      "rss_replicas_kib": [
+        114976,
+        114940,
+        114940
+      ],
+      "bridge_bytes": 16777216,
+      "verified_mixed_calls_s": 24.077560628708877,
+      "forward_us": 3297.257,
+      "forward_replicas_us": [
+        3297.257,
+        3288.686,
+        3300.49
+      ],
+      "forward_saving_vs_hexl_shared_pct": 27.767895363912597,
+      "inverse_us": 3654.49,
+      "inverse_replicas_us": [
+        3654.49,
+        3648.324,
+        3708.158
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 7.46118841480291,
+      "product_us": 11072.582,
+      "product_replicas_us": [
+        11072.582,
+        10968.515,
+        11078.116
+      ],
+      "product_saving_vs_hexl_shared_pct": 17.62861607327585
+    },
+    {
+      "arm": "prdu_auto_original_c0_k0",
+      "bits": 32,
+      "n": 1048576,
+      "threads": 4,
+      "isa": 512,
+      "rss_kib": 225660,
+      "rss_replicas_kib": [
+        225660,
+        225532,
+        225528
+      ],
+      "bridge_bytes": 16777216,
+      "verified_mixed_calls_s": 55.16075679647151,
+      "forward_us": 6392.079,
+      "forward_replicas_us": [
+        6392.079,
+        6407.241,
+        6258.711
+      ],
+      "forward_saving_vs_hexl_shared_pct": 20.9330502197569,
+      "inverse_us": 6927.081,
+      "inverse_replicas_us": [
+        6945.892,
+        6884.883,
+        6927.081
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 8.376649321803864,
+      "product_us": 21164.865,
+      "product_replicas_us": [
+        21164.865,
+        21084.798,
+        21285.783
+      ],
+      "product_saving_vs_hexl_shared_pct": 15.032565587347602
+    },
+    {
+      "arm": "prdu_auto_original_c0_k13_2",
+      "bits": 32,
+      "n": 4096,
+      "threads": 1,
+      "isa": 512,
+      "rss_kib": 16608,
+      "rss_replicas_kib": [
+        15840,
+        15968,
+        16608
+      ],
+      "bridge_bytes": 65536,
+      "verified_mixed_calls_s": 6469.197991960943,
+      "forward_us": 8.662,
+      "forward_replicas_us": [
+        8.683,
+        8.613,
+        8.662
+      ],
+      "forward_saving_vs_hexl_shared_pct": -22.17021276595745,
+      "inverse_us": 9.474,
+      "inverse_replicas_us": [
+        9.604,
+        9.474,
+        9.444
+      ],
+      "inverse_saving_vs_hexl_shared_pct": -19.59101237061349,
+      "product_us": 30.205,
+      "product_replicas_us": [
+        30.354,
+        30.205,
+        30.074
+      ],
+      "product_saving_vs_hexl_shared_pct": -24.116535174227472
+    },
+    {
+      "arm": "prdu_auto_original_c0_k13_2",
+      "bits": 32,
+      "n": 4096,
+      "threads": 4,
+      "isa": 512,
+      "rss_kib": 16608,
+      "rss_replicas_kib": [
+        15840,
+        16096,
+        16608
+      ],
+      "bridge_bytes": 65536,
+      "verified_mixed_calls_s": 15448.217147006093,
+      "forward_us": 15.673,
+      "forward_replicas_us": [
+        15.673,
+        15.673,
+        15.803
+      ],
+      "forward_saving_vs_hexl_shared_pct": -13.854466858789616,
+      "inverse_us": 16.915,
+      "inverse_replicas_us": [
+        16.815,
+        16.915,
+        17.105
+      ],
+      "inverse_saving_vs_hexl_shared_pct": -9.206410010853606,
+      "product_us": 54.46,
+      "product_replicas_us": [
+        54.761,
+        54.46,
+        54.45
+      ],
+      "product_saving_vs_hexl_shared_pct": -14.390756302521002
+    },
+    {
+      "arm": "prdu_auto_original_c0_k13_2",
+      "bits": 32,
+      "n": 131072,
+      "threads": 1,
+      "isa": 512,
+      "rss_kib": 18296,
+      "rss_replicas_kib": [
+        18296,
+        18172,
+        18168
+      ],
+      "bridge_bytes": 2097152,
+      "verified_mixed_calls_s": 197.2124761520813,
+      "forward_us": 347.47,
+      "forward_replicas_us": [
+        347.47,
+        342.422,
+        352.317
+      ],
+      "forward_saving_vs_hexl_shared_pct": 24.922006188361443,
+      "inverse_us": 391.054,
+      "inverse_replicas_us": [
+        398.024,
+        388.63,
+        391.054
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 8.586469207355796,
+      "product_us": 1182.274,
+      "product_replicas_us": [
+        1181.343,
+        1182.274,
+        1195.193
+      ],
+      "product_saving_vs_hexl_shared_pct": 8.954740673367123
+    },
+    {
+      "arm": "prdu_auto_original_c0_k13_2",
+      "bits": 32,
+      "n": 131072,
+      "threads": 4,
+      "isa": 512,
+      "rss_kib": 32124,
+      "rss_replicas_kib": [
+        31996,
+        32124,
+        31992
+      ],
+      "bridge_bytes": 2097152,
+      "verified_mixed_calls_s": 460.86712388326777,
+      "forward_us": 657.374,
+      "forward_replicas_us": [
+        657.374,
+        661.04,
+        652.808
+      ],
+      "forward_saving_vs_hexl_shared_pct": 17.28966758964644,
+      "inverse_us": 703.523,
+      "inverse_replicas_us": [
+        699.075,
+        703.523,
+        705.225
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 11.627063236125101,
+      "product_us": 2194.27,
+      "product_replicas_us": [
+        2190.964,
+        2194.27,
+        2194.39
+      ],
+      "product_saving_vs_hexl_shared_pct": 6.308240263658327
+    },
+    {
+      "arm": "prdu_auto_original_c0_k13_2",
+      "bits": 32,
+      "n": 1048576,
+      "threads": 1,
+      "isa": 512,
+      "rss_kib": 114992,
+      "rss_replicas_kib": [
+        114820,
+        114944,
+        114992
+      ],
+      "bridge_bytes": 16777216,
+      "verified_mixed_calls_s": 24.085374323790628,
+      "forward_us": 3288.535,
+      "forward_replicas_us": [
+        3376.012,
+        3282.767,
+        3288.535
+      ],
+      "forward_saving_vs_hexl_shared_pct": 27.9108789611754,
+      "inverse_us": 3576.017,
+      "inverse_replicas_us": [
+        3600.922,
+        3529.629,
+        3576.017
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 9.538918823202048,
+      "product_us": 11059.087,
+      "product_replicas_us": [
+        11156.906,
+        10923.409,
+        11059.087
+      ],
+      "product_saving_vs_hexl_shared_pct": 17.438220409766515
+    },
+    {
+      "arm": "prdu_auto_original_c0_k13_2",
+      "bits": 32,
+      "n": 1048576,
+      "threads": 4,
+      "isa": 512,
+      "rss_kib": 225532,
+      "rss_replicas_kib": [
+        225532,
+        225528,
+        225532
+      ],
+      "bridge_bytes": 16777216,
+      "verified_mixed_calls_s": 55.211218126935684,
+      "forward_us": 6393.561,
+      "forward_replicas_us": [
+        6484.191,
+        6393.561,
+        6300.583
+      ],
+      "forward_saving_vs_hexl_shared_pct": 19.793668982735614,
+      "inverse_us": 6730.556,
+      "inverse_replicas_us": [
+        6745.585,
+        6730.556,
+        6715.893
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 11.018901534233516,
+      "product_us": 21070.917,
+      "product_replicas_us": [
+        21130.634,
+        21070.917,
+        20861.075
+      ],
+      "product_saving_vs_hexl_shared_pct": 15.362736496575835
+    },
+    {
+      "arm": "prdu_auto_original_c1_k0",
+      "bits": 32,
+      "n": 4096,
+      "threads": 1,
+      "isa": 512,
+      "rss_kib": 16608,
+      "rss_replicas_kib": [
+        15712,
+        15968,
+        16608
+      ],
+      "bridge_bytes": 49152,
+      "verified_mixed_calls_s": 6443.963295185071,
+      "forward_us": 8.722,
+      "forward_replicas_us": [
+        8.722,
+        8.722,
+        8.702
+      ],
+      "forward_saving_vs_hexl_shared_pct": -23.25779036827196,
+      "inverse_us": 10.265,
+      "inverse_replicas_us": [
+        10.235,
+        10.265,
+        10.355
+      ],
+      "inverse_saving_vs_hexl_shared_pct": -29.5758646806362,
+      "product_us": 31.066,
+      "product_replicas_us": [
+        30.986,
+        31.156,
+        31.066
+      ],
+      "product_saving_vs_hexl_shared_pct": -27.970011534025385
+    },
+    {
+      "arm": "prdu_auto_original_c1_k0",
+      "bits": 32,
+      "n": 4096,
+      "threads": 4,
+      "isa": 512,
+      "rss_kib": 16608,
+      "rss_replicas_kib": [
+        15840,
+        16096,
+        16608
+      ],
+      "bridge_bytes": 49152,
+      "verified_mixed_calls_s": 15395.837678262062,
+      "forward_us": 15.593,
+      "forward_replicas_us": [
+        15.573,
+        15.593,
+        15.673
+      ],
+      "forward_saving_vs_hexl_shared_pct": -12.917867435158502,
+      "inverse_us": 18.597,
+      "inverse_replicas_us": [
+        18.447,
+        18.687,
+        18.597
+      ],
+      "inverse_saving_vs_hexl_shared_pct": -18.73204366979506,
+      "product_us": 56.172,
+      "product_replicas_us": [
+        56.112,
+        56.172,
+        56.182
+      ],
+      "product_saving_vs_hexl_shared_pct": -18.02941176470587
+    },
+    {
+      "arm": "prdu_auto_original_c1_k0",
+      "bits": 32,
+      "n": 131072,
+      "threads": 1,
+      "isa": 512,
+      "rss_kib": 17660,
+      "rss_replicas_kib": [
+        17660,
+        17660,
+        17660
+      ],
+      "bridge_bytes": 1572864,
+      "verified_mixed_calls_s": 195.64157524335855,
+      "forward_us": 357.254,
+      "forward_replicas_us": [
+        357.254,
+        358.636,
+        344.946
+      ],
+      "forward_saving_vs_hexl_shared_pct": 24.940173418298638,
+      "inverse_us": 409.951,
+      "inverse_replicas_us": [
+        409.611,
+        412.896,
+        409.951
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 3.760205819813678,
+      "product_us": 1213.211,
+      "product_replicas_us": [
+        1230.245,
+        1206.941,
+        1213.211
+      ],
+      "product_saving_vs_hexl_shared_pct": 7.173388967905748
+    },
+    {
+      "arm": "prdu_auto_original_c1_k0",
+      "bits": 32,
+      "n": 131072,
+      "threads": 4,
+      "isa": 512,
+      "rss_kib": 31484,
+      "rss_replicas_kib": [
+        31480,
+        31484,
+        31484
+      ],
+      "bridge_bytes": 1572864,
+      "verified_mixed_calls_s": 460.4707126045211,
+      "forward_us": 650.615,
+      "forward_replicas_us": [
+        654.04,
+        642.633,
+        650.615
+      ],
+      "forward_saving_vs_hexl_shared_pct": 18.192131665088564,
+      "inverse_us": 734.518,
+      "inverse_replicas_us": [
+        730.803,
+        734.518,
+        737.883
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 7.616196680112908,
+      "product_us": 2204.815,
+      "product_replicas_us": [
+        2204.815,
+        2202.782,
+        2205.917
+      ],
+      "product_saving_vs_hexl_shared_pct": 5.74389918746988
+    },
+    {
+      "arm": "prdu_auto_original_c1_k0",
+      "bits": 32,
+      "n": 1048576,
+      "threads": 1,
+      "isa": 512,
+      "rss_kib": 110844,
+      "rss_replicas_kib": [
+        110844,
+        110844,
+        110840
+      ],
+      "bridge_bytes": 12582912,
+      "verified_mixed_calls_s": 24.068310293181142,
+      "forward_us": 3333.42,
+      "forward_replicas_us": [
+        3333.42,
+        3348.173,
+        3306.671
+      ],
+      "forward_saving_vs_hexl_shared_pct": 26.849195124333015,
+      "inverse_us": 3661.831,
+      "inverse_replicas_us": [
+        3661.831,
+        3693.4,
+        3657.266
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 7.275299982806393,
+      "product_us": 11123.182,
+      "product_replicas_us": [
+        11158.038,
+        11123.182,
+        11019.809
+      ],
+      "product_saving_vs_hexl_shared_pct": 17.42984354126048
+    },
+    {
+      "arm": "prdu_auto_original_c1_k0",
+      "bits": 32,
+      "n": 1048576,
+      "threads": 4,
+      "isa": 512,
+      "rss_kib": 221568,
+      "rss_replicas_kib": [
+        221568,
+        221436,
+        221436
+      ],
+      "bridge_bytes": 12582912,
+      "verified_mixed_calls_s": 54.74296120517136,
+      "forward_us": 6329.167,
+      "forward_replicas_us": [
+        6329.167,
+        6346.113,
+        6314.184
+      ],
+      "forward_saving_vs_hexl_shared_pct": 21.21192837107726,
+      "inverse_us": 6825.163,
+      "inverse_replicas_us": [
+        6833.917,
+        6741.304,
+        6825.163
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 10.178498360408483,
+      "product_us": 21179.833,
+      "product_replicas_us": [
+        21318.441,
+        21179.833,
+        20856.268
+      ],
+      "product_saving_vs_hexl_shared_pct": 14.649593925517767
+    },
+    {
+      "arm": "prdu_auto_original_c1_k13_2",
+      "bits": 32,
+      "n": 4096,
+      "threads": 1,
+      "isa": 512,
+      "rss_kib": 16608,
+      "rss_replicas_kib": [
+        15712,
+        16096,
+        16608
+      ],
+      "bridge_bytes": 49152,
+      "verified_mixed_calls_s": 6455.30407231662,
+      "forward_us": 8.603,
+      "forward_replicas_us": [
+        8.803,
+        8.603,
+        8.583
+      ],
+      "forward_saving_vs_hexl_shared_pct": -22.028368794326237,
+      "inverse_us": 9.924,
+      "inverse_replicas_us": [
+        9.924,
+        10.275,
+        9.894
+      ],
+      "inverse_saving_vs_hexl_shared_pct": -25.2713961120929,
+      "product_us": 30.906,
+      "product_replicas_us": [
+        30.906,
+        30.936,
+        30.515
+      ],
+      "product_saving_vs_hexl_shared_pct": -26.534288638689873
+    },
+    {
+      "arm": "prdu_auto_original_c1_k13_2",
+      "bits": 32,
+      "n": 4096,
+      "threads": 4,
+      "isa": 512,
+      "rss_kib": 16608,
+      "rss_replicas_kib": [
+        15840,
+        16096,
+        16608
+      ],
+      "bridge_bytes": 49152,
+      "verified_mixed_calls_s": 15425.239576822834,
+      "forward_us": 15.503,
+      "forward_replicas_us": [
+        15.603,
+        15.463,
+        15.503
+      ],
+      "forward_saving_vs_hexl_shared_pct": -12.575757575757574,
+      "inverse_us": 18.037,
+      "inverse_replicas_us": [
+        18.037,
+        17.877,
+        18.037
+      ],
+      "inverse_saving_vs_hexl_shared_pct": -15.904125433748884,
+      "product_us": 55.622,
+      "product_replicas_us": [
+        55.622,
+        55.421,
+        55.671
+      ],
+      "product_saving_vs_hexl_shared_pct": -16.955882352941188
+    },
+    {
+      "arm": "prdu_auto_original_c1_k13_2",
+      "bits": 32,
+      "n": 131072,
+      "threads": 1,
+      "isa": 512,
+      "rss_kib": 17672,
+      "rss_replicas_kib": [
+        17656,
+        17660,
+        17672
+      ],
+      "bridge_bytes": 1572864,
+      "verified_mixed_calls_s": 197.02385973535755,
+      "forward_us": 353.078,
+      "forward_replicas_us": [
+        354.44,
+        332.889,
+        353.078
+      ],
+      "forward_saving_vs_hexl_shared_pct": 25.148572289441084,
+      "inverse_us": 394.719,
+      "inverse_replicas_us": [
+        394.719,
+        393.247,
+        398.966
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 7.259142652397122,
+      "product_us": 1187.272,
+      "product_replicas_us": [
+        1198.418,
+        1176.687,
+        1187.272
+      ],
+      "product_saving_vs_hexl_shared_pct": 9.558132342433346
+    },
+    {
+      "arm": "prdu_auto_original_c1_k13_2",
+      "bits": 32,
+      "n": 131072,
+      "threads": 4,
+      "isa": 512,
+      "rss_kib": 31488,
+      "rss_replicas_kib": [
+        31488,
+        31484,
+        31484
+      ],
+      "bridge_bytes": 1572864,
+      "verified_mixed_calls_s": 462.9938589909247,
+      "forward_us": 658.185,
+      "forward_replicas_us": [
+        658.987,
+        658.185,
+        652.538
+      ],
+      "forward_saving_vs_hexl_shared_pct": 17.573356781820248,
+      "inverse_us": 714.969,
+      "inverse_replicas_us": [
+        714.969,
+        715.99,
+        713.486
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 10.054671443718055,
+      "product_us": 2188.352,
+      "product_replicas_us": [
+        2197.164,
+        2188.352,
+        2183.975
+      ],
+      "product_saving_vs_hexl_shared_pct": 6.681453666640458
+    },
+    {
+      "arm": "prdu_auto_original_c1_k13_2",
+      "bits": 32,
+      "n": 1048576,
+      "threads": 1,
+      "isa": 512,
+      "rss_kib": 110844,
+      "rss_replicas_kib": [
+        110844,
+        110840,
+        110840
+      ],
+      "bridge_bytes": 12582912,
+      "verified_mixed_calls_s": 24.16649799868235,
+      "forward_us": 3293.472,
+      "forward_replicas_us": [
+        3386.477,
+        3293.472,
+        3275.616
+      ],
+      "forward_saving_vs_hexl_shared_pct": 27.675798603440406,
+      "inverse_us": 3559.343,
+      "inverse_replicas_us": [
+        3627.972,
+        3541.016,
+        3559.343
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 9.960714376059299,
+      "product_us": 10904.47,
+      "product_replicas_us": [
+        11210.154,
+        10886.745,
+        10904.47
+      ],
+      "product_saving_vs_hexl_shared_pct": 18.242692642773928
+    },
+    {
+      "arm": "prdu_auto_original_c1_k13_2",
+      "bits": 32,
+      "n": 1048576,
+      "threads": 4,
+      "isa": 512,
+      "rss_kib": 221436,
+      "rss_replicas_kib": [
+        221436,
+        221432,
+        221436
+      ],
+      "bridge_bytes": 12582912,
+      "verified_mixed_calls_s": 54.59294475509164,
+      "forward_us": 6390.475,
+      "forward_replicas_us": [
+        6541.157,
+        6342.036,
+        6390.475
+      ],
+      "forward_saving_vs_hexl_shared_pct": 20.259973095044415,
+      "inverse_us": 6656.855,
+      "inverse_replicas_us": [
+        6764.155,
+        6617.35,
+        6656.855
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 11.8300682071672,
+      "product_us": 21319.803,
+      "product_replicas_us": [
+        21319.803,
+        20816.024,
+        21713.815
+      ],
+      "product_saving_vs_hexl_shared_pct": 14.605033414894553
+    },
+    {
+      "arm": "prdu_auto_original_c2_k0",
+      "bits": 32,
+      "n": 4096,
+      "threads": 1,
+      "isa": 512,
+      "rss_kib": 16480,
+      "rss_replicas_kib": [
+        15712,
+        16096,
+        16480
+      ],
+      "bridge_bytes": 32768,
+      "verified_mixed_calls_s": 6399.211237962965,
+      "forward_us": 9.524,
+      "forward_replicas_us": [
+        9.504,
+        9.584,
+        9.524
+      ],
+      "forward_saving_vs_hexl_shared_pct": -34.90084985835693,
+      "inverse_us": 10.635,
+      "inverse_replicas_us": [
+        11.066,
+        10.385,
+        10.635
+      ],
+      "inverse_saving_vs_hexl_shared_pct": -33.588745132521034,
+      "product_us": 32.968,
+      "product_replicas_us": [
+        33.359,
+        32.868,
+        32.968
+      ],
+      "product_saving_vs_hexl_shared_pct": -35.804910199373865
+    },
+    {
+      "arm": "prdu_auto_original_c2_k0",
+      "bits": 32,
+      "n": 4096,
+      "threads": 4,
+      "isa": 512,
+      "rss_kib": 16608,
+      "rss_replicas_kib": [
+        15840,
+        16096,
+        16608
+      ],
+      "bridge_bytes": 32768,
+      "verified_mixed_calls_s": 15329.723183523614,
+      "forward_us": 17.055,
+      "forward_replicas_us": [
+        17.115,
+        17.055,
+        16.564
+      ],
+      "forward_saving_vs_hexl_shared_pct": -23.484848484848484,
+      "inverse_us": 18.757,
+      "inverse_replicas_us": [
+        18.757,
+        19.008,
+        18.257
+      ],
+      "inverse_saving_vs_hexl_shared_pct": -20.530780105384917,
+      "product_us": 58.927,
+      "product_replicas_us": [
+        58.927,
+        59.227,
+        57.524
+      ],
+      "product_saving_vs_hexl_shared_pct": -23.952461085401765
+    },
+    {
+      "arm": "prdu_auto_original_c2_k0",
+      "bits": 32,
+      "n": 131072,
+      "threads": 1,
+      "isa": 512,
+      "rss_kib": 17148,
+      "rss_replicas_kib": [
+        17148,
+        17144,
+        17144
+      ],
+      "bridge_bytes": 1048576,
+      "verified_mixed_calls_s": 195.90696369587107,
+      "forward_us": 363.583,
+      "forward_replicas_us": [
+        366.418,
+        360.579,
+        363.583
+      ],
+      "forward_saving_vs_hexl_shared_pct": 22.521245855246896,
+      "inverse_us": 414.217,
+      "inverse_replicas_us": [
+        414.217,
+        415.62,
+        412.045
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 2.678007119109993,
+      "product_us": 1251.566,
+      "product_replicas_us": [
+        1253.188,
+        1251.566,
+        1247.671
+      ],
+      "product_saving_vs_hexl_shared_pct": 4.9571661235303655
+    },
+    {
+      "arm": "prdu_auto_original_c2_k0",
+      "bits": 32,
+      "n": 131072,
+      "threads": 4,
+      "isa": 512,
+      "rss_kib": 30972,
+      "rss_replicas_kib": [
+        30972,
+        30844,
+        30944
+      ],
+      "bridge_bytes": 1048576,
+      "verified_mixed_calls_s": 462.01428886991664,
+      "forward_us": 658.846,
+      "forward_replicas_us": [
+        658.846,
+        658.467,
+        661.641
+      ],
+      "forward_saving_vs_hexl_shared_pct": 17.590993179342153,
+      "inverse_us": 740.557,
+      "inverse_replicas_us": [
+        741.058,
+        740.557,
+        739.235
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 6.968473470782433,
+      "product_us": 2255.48,
+      "product_replicas_us": [
+        2255.48,
+        2254.058,
+        2263.911
+      ],
+      "product_saving_vs_hexl_shared_pct": 3.5493553293783453
+    },
+    {
+      "arm": "prdu_auto_original_c2_k0",
+      "bits": 32,
+      "n": 1048576,
+      "threads": 1,
+      "isa": 512,
+      "rss_kib": 106748,
+      "rss_replicas_kib": [
+        106748,
+        106748,
+        106744
+      ],
+      "bridge_bytes": 8388608,
+      "verified_mixed_calls_s": 23.998774953200677,
+      "forward_us": 3339.87,
+      "forward_replicas_us": [
+        3311.127,
+        3342.595,
+        3339.87
+      ],
+      "forward_saving_vs_hexl_shared_pct": 26.906053552372754,
+      "inverse_us": 3748.209,
+      "inverse_replicas_us": [
+        3748.479,
+        3715.893,
+        3748.209
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 5.183046216893072,
+      "product_us": 11261.613,
+      "product_replicas_us": [
+        11294.759,
+        11256.868,
+        11261.613
+      ],
+      "product_saving_vs_hexl_shared_pct": 15.801867854183737
+    },
+    {
+      "arm": "prdu_auto_original_c2_k0",
+      "bits": 32,
+      "n": 1048576,
+      "threads": 4,
+      "isa": 512,
+      "rss_kib": 217468,
+      "rss_replicas_kib": [
+        217468,
+        217468,
+        217340
+      ],
+      "bridge_bytes": 8388608,
+      "verified_mixed_calls_s": 55.26620784606329,
+      "forward_us": 6332.722,
+      "forward_replicas_us": [
+        6332.722,
+        6535.84,
+        6323.507
+      ],
+      "forward_saving_vs_hexl_shared_pct": 21.09559644413366,
+      "inverse_us": 6800.779,
+      "inverse_replicas_us": [
+        6972.691,
+        6800.779,
+        6766.735
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 9.386050221292564,
+      "product_us": 21372.183,
+      "product_replicas_us": [
+        21418.075,
+        21052.411,
+        21372.183
+      ],
+      "product_saving_vs_hexl_shared_pct": 14.21141185299497
+    },
+    {
+      "arm": "prdu_auto_original_c2_k13_2",
+      "bits": 32,
+      "n": 4096,
+      "threads": 1,
+      "isa": 512,
+      "rss_kib": 16480,
+      "rss_replicas_kib": [
+        15712,
+        15968,
+        16480
+      ],
+      "bridge_bytes": 32768,
+      "verified_mixed_calls_s": 6396.203592581731,
+      "forward_us": 9.514,
+      "forward_replicas_us": [
+        9.474,
+        9.514,
+        9.975
+      ],
+      "forward_saving_vs_hexl_shared_pct": -34.95035460992908,
+      "inverse_us": 10.255,
+      "inverse_replicas_us": [
+        10.255,
+        10.255,
+        10.155
+      ],
+      "inverse_saving_vs_hexl_shared_pct": -29.44963393082556,
+      "product_us": 32.688,
+      "product_replicas_us": [
+        32.688,
+        32.648,
+        33.409
+      ],
+      "product_saving_vs_hexl_shared_pct": -34.155161078237995
+    },
+    {
+      "arm": "prdu_auto_original_c2_k13_2",
+      "bits": 32,
+      "n": 4096,
+      "threads": 4,
+      "isa": 512,
+      "rss_kib": 16608,
+      "rss_replicas_kib": [
+        15840,
+        16096,
+        16608
+      ],
+      "bridge_bytes": 32768,
+      "verified_mixed_calls_s": 15076.934245022518,
+      "forward_us": 16.945,
+      "forward_replicas_us": [
+        16.945,
+        17.105,
+        16.905
+      ],
+      "forward_saving_vs_hexl_shared_pct": -22.258297258297265,
+      "inverse_us": 18.226,
+      "inverse_replicas_us": [
+        17.916,
+        18.226,
+        18.327
+      ],
+      "inverse_saving_vs_hexl_shared_pct": -17.008235970120666,
+      "product_us": 58.996,
+      "product_replicas_us": [
+        58.726,
+        59.237,
+        58.996
+      ],
+      "product_saving_vs_hexl_shared_pct": -23.941176470588243
+    },
+    {
+      "arm": "prdu_auto_original_c2_k13_2",
+      "bits": 32,
+      "n": 131072,
+      "threads": 1,
+      "isa": 512,
+      "rss_kib": 17148,
+      "rss_replicas_kib": [
+        17144,
+        17148,
+        17148
+      ],
+      "bridge_bytes": 1048576,
+      "verified_mixed_calls_s": 196.30041192696294,
+      "forward_us": 364.945,
+      "forward_replicas_us": [
+        362.992,
+        369.642,
+        364.945
+      ],
+      "forward_saving_vs_hexl_shared_pct": 22.2310065889854,
+      "inverse_us": 402.06,
+      "inverse_replicas_us": [
+        402.06,
+        406.807,
+        400.908
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 5.534344419252147,
+      "product_us": 1238.107,
+      "product_replicas_us": [
+        1238.107,
+        1241.071,
+        1227.622
+      ],
+      "product_saving_vs_hexl_shared_pct": 6.484422729149431
+    },
+    {
+      "arm": "prdu_auto_original_c2_k13_2",
+      "bits": 32,
+      "n": 131072,
+      "threads": 4,
+      "isa": 512,
+      "rss_kib": 31100,
+      "rss_replicas_kib": [
+        30972,
+        30972,
+        31100
+      ],
+      "bridge_bytes": 1048576,
+      "verified_mixed_calls_s": 461.42812894585137,
+      "forward_us": 664.956,
+      "forward_replicas_us": [
+        669.352,
+        664.715,
+        664.956
+      ],
+      "forward_saving_vs_hexl_shared_pct": 16.27689394271048,
+      "inverse_us": 715.85,
+      "inverse_replicas_us": [
+        715.85,
+        714.448,
+        716.802
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 10.182053752783304,
+      "product_us": 2233.687,
+      "product_replicas_us": [
+        2244.023,
+        2233.687,
+        2229.641
+      ],
+      "product_saving_vs_hexl_shared_pct": 4.7302020557661635
+    },
+    {
+      "arm": "prdu_auto_original_c2_k13_2",
+      "bits": 32,
+      "n": 1048576,
+      "threads": 1,
+      "isa": 512,
+      "rss_kib": 106876,
+      "rss_replicas_kib": [
+        106748,
+        106876,
+        106748
+      ],
+      "bridge_bytes": 8388608,
+      "verified_mixed_calls_s": 24.024903467492962,
+      "forward_us": 3390.144,
+      "forward_replicas_us": [
+        3396.753,
+        3299.892,
+        3390.144
+      ],
+      "forward_saving_vs_hexl_shared_pct": 25.805793642942742,
+      "inverse_us": 3627.383,
+      "inverse_replicas_us": [
+        3599.099,
+        3627.383,
+        3880.173
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 8.483909804483536,
+      "product_us": 11188.321,
+      "product_replicas_us": [
+        11188.321,
+        11100.069,
+        11555.804
+      ],
+      "product_saving_vs_hexl_shared_pct": 16.64067148450551
+    },
+    {
+      "arm": "prdu_auto_original_c2_k13_2",
+      "bits": 32,
+      "n": 1048576,
+      "threads": 4,
+      "isa": 512,
+      "rss_kib": 217492,
+      "rss_replicas_kib": [
+        217340,
+        217468,
+        217492
+      ],
+      "bridge_bytes": 8388608,
+      "verified_mixed_calls_s": 55.26730013848215,
+      "forward_us": 6351.718,
+      "forward_replicas_us": [
+        6297.227,
+        6415.513,
+        6351.718
+      ],
+      "forward_saving_vs_hexl_shared_pct": 20.743580999426392,
+      "inverse_us": 6665.717,
+      "inverse_replicas_us": [
+        6665.717,
+        6651.56,
+        6679.988
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 12.072441349129303,
+      "product_us": 21103.065,
+      "product_replicas_us": [
+        21002.006,
+        21103.065,
+        21178.465
+      ],
+      "product_saving_vs_hexl_shared_pct": 14.958953304013612
+    },
+    {
+      "arm": "prdu_auto_shifted_c0_k0",
+      "bits": 32,
+      "n": 4096,
+      "threads": 1,
+      "isa": 512,
+      "rss_kib": 16480,
+      "rss_replicas_kib": [
+        15712,
+        16096,
+        16480
+      ],
+      "bridge_bytes": 65536,
+      "verified_mixed_calls_s": 6455.180605194699,
+      "forward_us": 8.623,
+      "forward_replicas_us": [
+        8.693,
+        8.612,
+        8.623
+      ],
+      "forward_saving_vs_hexl_shared_pct": -22.138810198300284,
+      "inverse_us": 10.115,
+      "inverse_replicas_us": [
+        10.756,
+        9.854,
+        10.115
+      ],
+      "inverse_saving_vs_hexl_shared_pct": -27.05690239919607,
+      "product_us": 30.665,
+      "product_replicas_us": [
+        31.737,
+        30.545,
+        30.665
+      ],
+      "product_saving_vs_hexl_shared_pct": -26.318174328554946
+    },
+    {
+      "arm": "prdu_auto_shifted_c0_k0",
+      "bits": 32,
+      "n": 4096,
+      "threads": 4,
+      "isa": 512,
+      "rss_kib": 16608,
+      "rss_replicas_kib": [
+        15840,
+        16096,
+        16608
+      ],
+      "bridge_bytes": 65536,
+      "verified_mixed_calls_s": 15368.784660700638,
+      "forward_us": 15.612,
+      "forward_replicas_us": [
+        15.623,
+        15.612,
+        15.513
+      ],
+      "forward_saving_vs_hexl_shared_pct": -12.72005772005771,
+      "inverse_us": 17.986,
+      "inverse_replicas_us": [
+        17.555,
+        17.986,
+        17.996
+      ],
+      "inverse_saving_vs_hexl_shared_pct": -14.894975419779088,
+      "product_us": 55.862,
+      "product_replicas_us": [
+        56.072,
+        55.521,
+        55.862
+      ],
+      "product_saving_vs_hexl_shared_pct": -17.357142857142847
+    },
+    {
+      "arm": "prdu_auto_shifted_c0_k0",
+      "bits": 32,
+      "n": 131072,
+      "threads": 1,
+      "isa": 512,
+      "rss_kib": 18172,
+      "rss_replicas_kib": [
+        18168,
+        18172,
+        18172
+      ],
+      "bridge_bytes": 2097152,
+      "verified_mixed_calls_s": 196.8299243070843,
+      "forward_us": 350.634,
+      "forward_replicas_us": [
+        355.662,
+        348.101,
+        350.634
+      ],
+      "forward_saving_vs_hexl_shared_pct": 25.2746560102866,
+      "inverse_us": 416.972,
+      "inverse_replicas_us": [
+        412.845,
+        416.972,
+        426.536
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 1.9198652660102455,
+      "product_us": 1216.495,
+      "product_replicas_us": [
+        1216.495,
+        1212.009,
+        1236.174
+      ],
+      "product_saving_vs_hexl_shared_pct": 5.832963878770148
+    },
+    {
+      "arm": "prdu_auto_shifted_c0_k0",
+      "bits": 32,
+      "n": 131072,
+      "threads": 4,
+      "isa": 512,
+      "rss_kib": 32124,
+      "rss_replicas_kib": [
+        31996,
+        32124,
+        31996
+      ],
+      "bridge_bytes": 2097152,
+      "verified_mixed_calls_s": 459.02643349619933,
+      "forward_us": 660.59,
+      "forward_replicas_us": [
+        656.272,
+        664.565,
+        660.59
+      ],
+      "forward_saving_vs_hexl_shared_pct": 16.848614216557834,
+      "inverse_us": 743.38,
+      "inverse_replicas_us": [
+        743.38,
+        742.82,
+        744.152
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 6.684186988397389,
+      "product_us": 2241.809,
+      "product_replicas_us": [
+        2244.172,
+        2241.809,
+        2234.469
+      ],
+      "product_saving_vs_hexl_shared_pct": 4.523907596490084
+    },
+    {
+      "arm": "prdu_auto_shifted_c0_k0",
+      "bits": 32,
+      "n": 1048576,
+      "threads": 1,
+      "isa": 512,
+      "rss_kib": 114940,
+      "rss_replicas_kib": [
+        114940,
+        114940,
+        114940
+      ],
+      "bridge_bytes": 16777216,
+      "verified_mixed_calls_s": 24.06965827569793,
+      "forward_us": 3273.393,
+      "forward_replicas_us": [
+        3332.629,
+        3270.469,
+        3273.393
+      ],
+      "forward_saving_vs_hexl_shared_pct": 28.180941384288417,
+      "inverse_us": 3701.19,
+      "inverse_replicas_us": [
+        3777.912,
+        3687.771,
+        3701.19
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 6.372467177658036,
+      "product_us": 11120.717,
+      "product_replicas_us": [
+        11175.333,
+        11105.846,
+        11120.717
+      ],
+      "product_saving_vs_hexl_shared_pct": 16.855285337702043
+    },
+    {
+      "arm": "prdu_auto_shifted_c0_k0",
+      "bits": 32,
+      "n": 1048576,
+      "threads": 4,
+      "isa": 512,
+      "rss_kib": 225532,
+      "rss_replicas_kib": [
+        225532,
+        225528,
+        225532
+      ],
+      "bridge_bytes": 16777216,
+      "verified_mixed_calls_s": 54.24295964052588,
+      "forward_us": 6493.238,
+      "forward_replicas_us": [
+        6493.238,
+        6421.742,
+        6748.442
+      ],
+      "forward_saving_vs_hexl_shared_pct": 19.272741626441793,
+      "inverse_us": 7106.487,
+      "inverse_replicas_us": [
+        7106.487,
+        6996.456,
+        7298.989
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 6.258238611967759,
+      "product_us": 21853.165,
+      "product_replicas_us": [
+        21853.165,
+        21584.291,
+        22317.295
+      ],
+      "product_saving_vs_hexl_shared_pct": 12.468689558069757
+    },
+    {
+      "arm": "prdu_auto_shifted_c0_k13_2",
+      "bits": 32,
+      "n": 4096,
+      "threads": 1,
+      "isa": 512,
+      "rss_kib": 16480,
+      "rss_replicas_kib": [
+        15712,
+        16096,
+        16480
+      ],
+      "bridge_bytes": 65536,
+      "verified_mixed_calls_s": 6460.563523849769,
+      "forward_us": 8.783,
+      "forward_replicas_us": [
+        8.723,
+        9.274,
+        8.783
+      ],
+      "forward_saving_vs_hexl_shared_pct": -24.40509915014164,
+      "inverse_us": 9.614,
+      "inverse_replicas_us": [
+        9.614,
+        9.694,
+        9.564
+      ],
+      "inverse_saving_vs_hexl_shared_pct": -21.35824286796264,
+      "product_us": 30.505,
+      "product_replicas_us": [
+        30.464,
+        31.406,
+        30.505
+      ],
+      "product_saving_vs_hexl_shared_pct": -25.659087164277473
+    },
+    {
+      "arm": "prdu_auto_shifted_c0_k13_2",
+      "bits": 32,
+      "n": 4096,
+      "threads": 4,
+      "isa": 512,
+      "rss_kib": 16608,
+      "rss_replicas_kib": [
+        15840,
+        16096,
+        16608
+      ],
+      "bridge_bytes": 65536,
+      "verified_mixed_calls_s": 15427.575247998273,
+      "forward_us": 15.693,
+      "forward_replicas_us": [
+        15.693,
+        15.903,
+        15.403
+      ],
+      "forward_saving_vs_hexl_shared_pct": -13.22510822510823,
+      "inverse_us": 16.955,
+      "inverse_replicas_us": [
+        16.955,
+        16.975,
+        16.805
+      ],
+      "inverse_saving_vs_hexl_shared_pct": -8.95129160776249,
+      "product_us": 54.39,
+      "product_replicas_us": [
+        54.39,
+        54.8,
+        54.19
+      ],
+      "product_saving_vs_hexl_shared_pct": -14.408918805216665
+    },
+    {
+      "arm": "prdu_auto_shifted_c0_k13_2",
+      "bits": 32,
+      "n": 131072,
+      "threads": 1,
+      "isa": 512,
+      "rss_kib": 18172,
+      "rss_replicas_kib": [
+        18172,
+        18168,
+        18172
+      ],
+      "bridge_bytes": 2097152,
+      "verified_mixed_calls_s": 195.72930969933333,
+      "forward_us": 349.283,
+      "forward_replicas_us": [
+        349.283,
+        350.003,
+        346.999
+      ],
+      "forward_saving_vs_hexl_shared_pct": 26.055260533426527,
+      "inverse_us": 403.812,
+      "inverse_replicas_us": [
+        403.812,
+        395.3,
+        406.436
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 5.1227047918893875,
+      "product_us": 1186.021,
+      "product_replicas_us": [
+        1186.021,
+        1180.722,
+        1207.061
+      ],
+      "product_saving_vs_hexl_shared_pct": 8.050681548448823
+    },
+    {
+      "arm": "prdu_auto_shifted_c0_k13_2",
+      "bits": 32,
+      "n": 131072,
+      "threads": 4,
+      "isa": 512,
+      "rss_kib": 32032,
+      "rss_replicas_kib": [
+        32032,
+        31996,
+        31992
+      ],
+      "bridge_bytes": 2097152,
+      "verified_mixed_calls_s": 463.8224899795016,
+      "forward_us": 659.658,
+      "forward_replicas_us": [
+        663.774,
+        659.658,
+        659.007
+      ],
+      "forward_saving_vs_hexl_shared_pct": 16.974594831910117,
+      "inverse_us": 715.87,
+      "inverse_replicas_us": [
+        713.506,
+        715.87,
+        719.235
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 9.877189838871969,
+      "product_us": 2200.799,
+      "product_replicas_us": [
+        2200.799,
+        2194.009,
+        2203.814
+      ],
+      "product_saving_vs_hexl_shared_pct": 5.88766810592004
+    },
+    {
+      "arm": "prdu_auto_shifted_c0_k13_2",
+      "bits": 32,
+      "n": 1048576,
+      "threads": 1,
+      "isa": 512,
+      "rss_kib": 114940,
+      "rss_replicas_kib": [
+        114940,
+        114940,
+        114940
+      ],
+      "bridge_bytes": 16777216,
+      "verified_mixed_calls_s": 23.56025107597616,
+      "forward_us": 3302.286,
+      "forward_replicas_us": [
+        3411.895,
+        3302.286,
+        3268.846
+      ],
+      "forward_saving_vs_hexl_shared_pct": 27.482244350934458,
+      "inverse_us": 3574.475,
+      "inverse_replicas_us": [
+        3639.288,
+        3547.816,
+        3574.475
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 9.57792618451342,
+      "product_us": 10948.044,
+      "product_replicas_us": [
+        11358.973,
+        10948.044,
+        10886.694
+      ],
+      "product_saving_vs_hexl_shared_pct": 17.78234924502826
+    },
+    {
+      "arm": "prdu_auto_shifted_c0_k13_2",
+      "bits": 32,
+      "n": 1048576,
+      "threads": 4,
+      "isa": 512,
+      "rss_kib": 225660,
+      "rss_replicas_kib": [
+        225536,
+        225660,
+        225532
+      ],
+      "bridge_bytes": 16777216,
+      "verified_mixed_calls_s": 55.071214619650505,
+      "forward_us": 6391.246,
+      "forward_replicas_us": [
+        6441.652,
+        6311.992,
+        6391.246
+      ],
+      "forward_saving_vs_hexl_shared_pct": 20.31985599899461,
+      "inverse_us": 6839.556,
+      "inverse_replicas_us": [
+        6839.556,
+        6688.844,
+        6865.452
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 9.881106022722385,
+      "product_us": 21323.353,
+      "product_replicas_us": [
+        21448.04,
+        20981.897,
+        21323.353
+      ],
+      "product_saving_vs_hexl_shared_pct": 14.091389159833934
+    },
+    {
+      "arm": "prdu_auto_shifted_c1_k13_2",
+      "bits": 32,
+      "n": 4096,
+      "threads": 1,
+      "isa": 512,
+      "rss_kib": 16608,
+      "rss_replicas_kib": [
+        15840,
+        16096,
+        16608
+      ],
+      "bridge_bytes": 49152,
+      "verified_mixed_calls_s": 6444.826200939656,
+      "forward_us": 8.653,
+      "forward_replicas_us": [
+        8.662,
+        8.653,
+        8.603
+      ],
+      "forward_saving_vs_hexl_shared_pct": -21.85552407932012,
+      "inverse_us": 10.015,
+      "inverse_replicas_us": [
+        10.015,
+        9.995,
+        10.065
+      ],
+      "inverse_saving_vs_hexl_shared_pct": -26.420095935369847,
+      "product_us": 30.735,
+      "product_replicas_us": [
+        30.885,
+        30.735,
+        30.735
+      ],
+      "product_saving_vs_hexl_shared_pct": -26.448311156601847
+    },
+    {
+      "arm": "prdu_auto_shifted_c1_k13_2",
+      "bits": 32,
+      "n": 4096,
+      "threads": 4,
+      "isa": 512,
+      "rss_kib": 16608,
+      "rss_replicas_kib": [
+        15840,
+        16096,
+        16608
+      ],
+      "bridge_bytes": 49152,
+      "verified_mixed_calls_s": 15283.597770236298,
+      "forward_us": 15.493,
+      "forward_replicas_us": [
+        15.493,
+        15.533,
+        15.483
+      ],
+      "forward_saving_vs_hexl_shared_pct": -11.782106782106784,
+      "inverse_us": 18.217,
+      "inverse_replicas_us": [
+        18.206,
+        18.878,
+        18.217
+      ],
+      "inverse_saving_vs_hexl_shared_pct": -16.990104099730118,
+      "product_us": 55.952,
+      "product_replicas_us": [
+        55.952,
+        55.722,
+        55.962
+      ],
+      "product_saving_vs_hexl_shared_pct": -17.567226890756295
+    },
+    {
+      "arm": "prdu_auto_shifted_c1_k13_2",
+      "bits": 32,
+      "n": 131072,
+      "threads": 1,
+      "isa": 512,
+      "rss_kib": 17684,
+      "rss_replicas_kib": [
+        17684,
+        17664,
+        17660
+      ],
+      "bridge_bytes": 1572864,
+      "verified_mixed_calls_s": 196.38084075351065,
+      "forward_us": 357.204,
+      "forward_replicas_us": [
+        357.204,
+        342.373,
+        366.458
+      ],
+      "forward_saving_vs_hexl_shared_pct": 23.0160568251063,
+      "inverse_us": 405.815,
+      "inverse_replicas_us": [
+        405.605,
+        407.057,
+        405.815
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 4.701432045393139,
+      "product_us": 1204.948,
+      "product_replicas_us": [
+        1204.948,
+        1193.0,
+        1216.515
+      ],
+      "product_saving_vs_hexl_shared_pct": 7.330511766937398
+    },
+    {
+      "arm": "prdu_auto_shifted_c1_k13_2",
+      "bits": 32,
+      "n": 131072,
+      "threads": 4,
+      "isa": 512,
+      "rss_kib": 31484,
+      "rss_replicas_kib": [
+        31484,
+        31484,
+        31356
+      ],
+      "bridge_bytes": 1572864,
+      "verified_mixed_calls_s": 463.5671223946401,
+      "forward_us": 650.374,
+      "forward_replicas_us": [
+        650.374,
+        645.497,
+        650.515
+      ],
+      "forward_saving_vs_hexl_shared_pct": 18.650678000657926,
+      "inverse_us": 720.948,
+      "inverse_replicas_us": [
+        724.243,
+        720.948,
+        720.117
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 9.431829031139605,
+      "product_us": 2184.274,
+      "product_replicas_us": [
+        2184.274,
+        2201.951,
+        2182.122
+      ],
+      "product_saving_vs_hexl_shared_pct": 6.59432340908479
+    },
+    {
+      "arm": "prdu_auto_shifted_c1_k13_2",
+      "bits": 32,
+      "n": 1048576,
+      "threads": 1,
+      "isa": 512,
+      "rss_kib": 110844,
+      "rss_replicas_kib": [
+        110840,
+        110844,
+        110844
+      ],
+      "bridge_bytes": 12582912,
+      "verified_mixed_calls_s": 24.035258912967688,
+      "forward_us": 3366.239,
+      "forward_replicas_us": [
+        3357.695,
+        3384.276,
+        3366.239
+      ],
+      "forward_saving_vs_hexl_shared_pct": 26.316488238205014,
+      "inverse_us": 3628.164,
+      "inverse_replicas_us": [
+        3641.071,
+        3628.164,
+        3627.623
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 8.233462346006936,
+      "product_us": 11197.911,
+      "product_replicas_us": [
+        11266.216,
+        11197.911,
+        11121.177
+      ],
+      "product_saving_vs_hexl_shared_pct": 16.62931979457728
+    },
+    {
+      "arm": "prdu_auto_shifted_c1_k13_2",
+      "bits": 32,
+      "n": 1048576,
+      "threads": 4,
+      "isa": 512,
+      "rss_kib": 221564,
+      "rss_replicas_kib": [
+        221564,
+        221560,
+        221564
+      ],
+      "bridge_bytes": 12582912,
+      "verified_mixed_calls_s": 55.13234582916392,
+      "forward_us": 6287.335,
+      "forward_replicas_us": [
+        6287.335,
+        6373.262,
+        6269.923
+      ],
+      "forward_saving_vs_hexl_shared_pct": 21.76421491172412,
+      "inverse_us": 6667.07,
+      "inverse_replicas_us": [
+        6704.187,
+        6629.287,
+        6667.07
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 11.671018969056613,
+      "product_us": 20919.054,
+      "product_replicas_us": [
+        21255.858,
+        20855.571,
+        20919.054
+      ],
+      "product_saving_vs_hexl_shared_pct": 15.356125064472048
+    },
+    {
+      "arm": "prdu_auto_shifted_c2_k0",
+      "bits": 32,
+      "n": 4096,
+      "threads": 1,
+      "isa": 512,
+      "rss_kib": 16480,
+      "rss_replicas_kib": [
+        15840,
+        16096,
+        16480
+      ],
+      "bridge_bytes": 32768,
+      "verified_mixed_calls_s": 6376.840072629847,
+      "forward_us": 9.534,
+      "forward_replicas_us": [
+        9.625,
+        9.534,
+        9.524
+      ],
+      "forward_saving_vs_hexl_shared_pct": -35.163600617890744,
+      "inverse_us": 10.685,
+      "inverse_replicas_us": [
+        10.746,
+        10.685,
+        10.565
+      ],
+      "inverse_saving_vs_hexl_shared_pct": -34.87755617268367,
+      "product_us": 33.199,
+      "product_replicas_us": [
+        33.299,
+        33.199,
+        33.159
+      ],
+      "product_saving_vs_hexl_shared_pct": -36.41929651545037
+    },
+    {
+      "arm": "prdu_auto_shifted_c2_k0",
+      "bits": 32,
+      "n": 4096,
+      "threads": 4,
+      "isa": 512,
+      "rss_kib": 16608,
+      "rss_replicas_kib": [
+        15840,
+        16096,
+        16608
+      ],
+      "bridge_bytes": 32768,
+      "verified_mixed_calls_s": 15207.73127262942,
+      "forward_us": 16.955,
+      "forward_replicas_us": [
+        16.955,
+        17.185,
+        16.805
+      ],
+      "forward_saving_vs_hexl_shared_pct": -22.330447330447335,
+      "inverse_us": 18.988,
+      "inverse_replicas_us": [
+        18.988,
+        19.198,
+        18.777
+      ],
+      "inverse_saving_vs_hexl_shared_pct": -22.015165145868142,
+      "product_us": 59.147,
+      "product_replicas_us": [
+        59.147,
+        59.698,
+        58.976
+      ],
+      "product_saving_vs_hexl_shared_pct": -24.4152292806058
+    },
+    {
+      "arm": "prdu_auto_shifted_c2_k0",
+      "bits": 32,
+      "n": 131072,
+      "threads": 1,
+      "isa": 512,
+      "rss_kib": 17148,
+      "rss_replicas_kib": [
+        17148,
+        17148,
+        17148
+      ],
+      "bridge_bytes": 1048576,
+      "verified_mixed_calls_s": 195.75730693511733,
+      "forward_us": 364.915,
+      "forward_replicas_us": [
+        367.509,
+        363.333,
+        364.915
+      ],
+      "forward_saving_vs_hexl_shared_pct": 22.237399524365607,
+      "inverse_us": 423.091,
+      "inverse_replicas_us": [
+        423.091,
+        423.842,
+        420.607
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 0.5930242120226081,
+      "product_us": 1262.282,
+      "product_replicas_us": [
+        1268.512,
+        1258.266,
+        1262.282
+      ],
+      "product_saving_vs_hexl_shared_pct": 3.844155685867634
+    },
+    {
+      "arm": "prdu_auto_shifted_c2_k0",
+      "bits": 32,
+      "n": 131072,
+      "threads": 4,
+      "isa": 512,
+      "rss_kib": 30972,
+      "rss_replicas_kib": [
+        30972,
+        30972,
+        30968
+      ],
+      "bridge_bytes": 1048576,
+      "verified_mixed_calls_s": 457.5958062937465,
+      "forward_us": 671.665,
+      "forward_replicas_us": [
+        675.101,
+        666.147,
+        671.665
+      ],
+      "forward_saving_vs_hexl_shared_pct": 15.557804230984274,
+      "inverse_us": 750.07,
+      "inverse_replicas_us": [
+        750.07,
+        752.374,
+        748.098
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 5.483977950524355,
+      "product_us": 2289.319,
+      "product_replicas_us": [
+        2289.459,
+        2289.319,
+        2279.674
+      ],
+      "product_saving_vs_hexl_shared_pct": 2.59235394454832
+    },
+    {
+      "arm": "prdu_auto_shifted_c2_k0",
+      "bits": 32,
+      "n": 1048576,
+      "threads": 1,
+      "isa": 512,
+      "rss_kib": 106748,
+      "rss_replicas_kib": [
+        106748,
+        106744,
+        106744
+      ],
+      "bridge_bytes": 8388608,
+      "verified_mixed_calls_s": 23.953417820302747,
+      "forward_us": 3431.564,
+      "forward_replicas_us": [
+        3586.14,
+        3416.173,
+        3431.564
+      ],
+      "forward_saving_vs_hexl_shared_pct": 24.899305886874178,
+      "inverse_us": 3754.169,
+      "inverse_replicas_us": [
+        4542.853,
+        3754.169,
+        3738.345
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 5.2851962935229535,
+      "product_us": 11459.716,
+      "product_replicas_us": [
+        12572.111,
+        11459.716,
+        11399.114
+      ],
+      "product_saving_vs_hexl_shared_pct": 13.939793460899352
+    },
+    {
+      "arm": "prdu_auto_shifted_c2_k0",
+      "bits": 32,
+      "n": 1048576,
+      "threads": 4,
+      "isa": 512,
+      "rss_kib": 217340,
+      "rss_replicas_kib": [
+        217340,
+        217340,
+        217340
+      ],
+      "bridge_bytes": 8388608,
+      "verified_mixed_calls_s": 54.901561322626804,
+      "forward_us": 6374.233,
+      "forward_replicas_us": [
+        6374.233,
+        6404.318,
+        6323.156
+      ],
+      "forward_saving_vs_hexl_shared_pct": 21.09997620454953,
+      "inverse_us": 6833.235,
+      "inverse_replicas_us": [
+        6854.117,
+        6755.012,
+        6833.235
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 9.995852221846036,
+      "product_us": 21259.724,
+      "product_replicas_us": [
+        21259.724,
+        21621.816,
+        21252.499
+      ],
+      "product_saving_vs_hexl_shared_pct": 14.00692079940934
+    },
+    {
+      "arm": "prdu_auto_shifted_c2_k13_2",
+      "bits": 32,
+      "n": 4096,
+      "threads": 1,
+      "isa": 512,
+      "rss_kib": 16480,
+      "rss_replicas_kib": [
+        15840,
+        16096,
+        16480
+      ],
+      "bridge_bytes": 32768,
+      "verified_mixed_calls_s": 6411.095088650011,
+      "forward_us": 9.494,
+      "forward_replicas_us": [
+        9.484,
+        9.494,
+        9.523
+      ],
+      "forward_saving_vs_hexl_shared_pct": -34.66666666666667,
+      "inverse_us": 10.215,
+      "inverse_replicas_us": [
+        10.245,
+        10.185,
+        10.215
+      ],
+      "inverse_saving_vs_hexl_shared_pct": -28.56601868215096,
+      "product_us": 32.647,
+      "product_replicas_us": [
+        32.648,
+        32.647,
+        32.638
+      ],
+      "product_saving_vs_hexl_shared_pct": -34.151051939513486
+    },
+    {
+      "arm": "prdu_auto_shifted_c2_k13_2",
+      "bits": 32,
+      "n": 4096,
+      "threads": 4,
+      "isa": 512,
+      "rss_kib": 16608,
+      "rss_replicas_kib": [
+        15840,
+        16096,
+        16608
+      ],
+      "bridge_bytes": 32768,
+      "verified_mixed_calls_s": 15339.166003863198,
+      "forward_us": 16.965,
+      "forward_replicas_us": [
+        17.005,
+        16.965,
+        16.885
+      ],
+      "forward_saving_vs_hexl_shared_pct": -22.691197691197694,
+      "inverse_us": 18.457,
+      "inverse_replicas_us": [
+        18.557,
+        18.457,
+        18.086
+      ],
+      "inverse_saving_vs_hexl_shared_pct": -19.245598252152686,
+      "product_us": 58.816,
+      "product_replicas_us": [
+        58.816,
+        58.976,
+        57.925
+      ],
+      "product_saving_vs_hexl_shared_pct": -23.458237387481674
+    },
+    {
+      "arm": "prdu_auto_shifted_c2_k13_2",
+      "bits": 32,
+      "n": 131072,
+      "threads": 1,
+      "isa": 512,
+      "rss_kib": 17152,
+      "rss_replicas_kib": [
+        17152,
+        17148,
+        17148
+      ],
+      "bridge_bytes": 1048576,
+      "verified_mixed_calls_s": 195.96298256356218,
+      "forward_us": 363.173,
+      "forward_replicas_us": [
+        363.173,
+        367.539,
+        362.952
+      ],
+      "forward_saving_vs_hexl_shared_pct": 22.655710596077295,
+      "inverse_us": 408.76,
+      "inverse_replicas_us": [
+        412.195,
+        408.76,
+        404.444
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 3.851491529729445,
+      "product_us": 1246.068,
+      "product_replicas_us": [
+        1248.272,
+        1246.068,
+        1240.07
+      ],
+      "product_saving_vs_hexl_shared_pct": 5.536181409046382
+    },
+    {
+      "arm": "prdu_auto_shifted_c2_k13_2",
+      "bits": 32,
+      "n": 131072,
+      "threads": 4,
+      "isa": 512,
+      "rss_kib": 30972,
+      "rss_replicas_kib": [
+        30844,
+        30972,
+        30916
+      ],
+      "bridge_bytes": 1048576,
+      "verified_mixed_calls_s": 460.9419179935758,
+      "forward_us": 662.582,
+      "forward_replicas_us": [
+        666.938,
+        655.332,
+        662.582
+      ],
+      "forward_saving_vs_hexl_shared_pct": 16.57883907475206,
+      "inverse_us": 723.721,
+      "inverse_replicas_us": [
+        720.918,
+        726.366,
+        723.721
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 8.865800055875027,
+      "product_us": 2241.289,
+      "product_replicas_us": [
+        2255.91,
+        2241.289,
+        2238.525
+      ],
+      "product_saving_vs_hexl_shared_pct": 4.3505997408927914
+    },
+    {
+      "arm": "prdu_auto_shifted_c2_k13_2",
+      "bits": 32,
+      "n": 1048576,
+      "threads": 1,
+      "isa": 512,
+      "rss_kib": 106748,
+      "rss_replicas_kib": [
+        106748,
+        106744,
+        106744
+      ],
+      "bridge_bytes": 8388608,
+      "verified_mixed_calls_s": 23.958089209462518,
+      "forward_us": 3331.148,
+      "forward_replicas_us": [
+        3328.723,
+        3535.278,
+        3331.148
+      ],
+      "forward_saving_vs_hexl_shared_pct": 26.952269243556227,
+      "inverse_us": 3657.105,
+      "inverse_replicas_us": [
+        3657.105,
+        4487.364,
+        3615.765
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 7.394971516604998,
+      "product_us": 11174.301,
+      "product_replicas_us": [
+        11174.301,
+        12400.816,
+        11095.67
+      ],
+      "product_saving_vs_hexl_shared_pct": 17.04255075126724
+    },
+    {
+      "arm": "prdu_auto_shifted_c2_k13_2",
+      "bits": 32,
+      "n": 1048576,
+      "threads": 4,
+      "isa": 512,
+      "rss_kib": 217344,
+      "rss_replicas_kib": [
+        217340,
+        217344,
+        217340
+      ],
+      "bridge_bytes": 8388608,
+      "verified_mixed_calls_s": 55.33402541477544,
+      "forward_us": 6269.982,
+      "forward_replicas_us": [
+        6185.332,
+        6269.982,
+        6393.386
+      ],
+      "forward_saving_vs_hexl_shared_pct": 21.18050570833284,
+      "inverse_us": 6695.058,
+      "inverse_replicas_us": [
+        6711.538,
+        6569.131,
+        6695.058
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 12.117771404748833,
+      "product_us": 21275.503,
+      "product_replicas_us": [
+        21110.485,
+        21275.503,
+        21431.678
+      ],
+      "product_saving_vs_hexl_shared_pct": 14.264063343234811
+    },
+    {
+      "arm": "root_io",
+      "bits": 64,
+      "n": 4096,
+      "threads": 1,
+      "isa": 0,
+      "rss_kib": 16608,
+      "rss_replicas_kib": [
+        15840,
+        15968,
+        16608
+      ],
+      "bridge_bytes": 81920,
+      "verified_mixed_calls_s": 6466.4974360337665,
+      "forward_us": 7.932,
+      "forward_replicas_us": [
+        7.932,
+        7.842,
+        7.952
+      ],
+      "forward_saving_vs_hexl_shared_pct": -11.388849880634734,
+      "inverse_us": 8.773,
+      "inverse_replicas_us": [
+        8.773,
+        8.843,
+        8.743
+      ],
+      "inverse_saving_vs_hexl_shared_pct": -10.742236808886641,
+      "product_us": 27.881,
+      "product_replicas_us": [
+        27.881,
+        27.73,
+        27.911
+      ],
+      "product_saving_vs_hexl_shared_pct": -14.14943705220062
+    },
+    {
+      "arm": "root_io",
+      "bits": 64,
+      "n": 4096,
+      "threads": 4,
+      "isa": 0,
+      "rss_kib": 16608,
+      "rss_replicas_kib": [
+        15840,
+        16096,
+        16608
+      ],
+      "bridge_bytes": 327680,
+      "verified_mixed_calls_s": 15539.8210071617,
+      "forward_us": 15.032,
+      "forward_replicas_us": [
+        15.032,
+        15.142,
+        15.022
+      ],
+      "forward_saving_vs_hexl_shared_pct": -8.45598845598845,
+      "inverse_us": 16.164,
+      "inverse_replicas_us": [
+        16.164,
+        16.224,
+        15.953
+      ],
+      "inverse_saving_vs_hexl_shared_pct": -3.868397378229016,
+      "product_us": 53.088,
+      "product_replicas_us": [
+        52.808,
+        53.088,
+        53.178
+      ],
+      "product_saving_vs_hexl_shared_pct": -11.132509943479164
+    },
+    {
+      "arm": "root_io",
+      "bits": 64,
+      "n": 131072,
+      "threads": 1,
+      "isa": 0,
+      "rss_kib": 22408,
+      "rss_replicas_kib": [
+        22280,
+        22408,
+        22280
+      ],
+      "bridge_bytes": 2621440,
+      "verified_mixed_calls_s": 189.1881521578366,
+      "forward_us": 392.055,
+      "forward_replicas_us": [
+        392.055,
+        382.741,
+        396.622
+      ],
+      "forward_saving_vs_hexl_shared_pct": 15.480706121022525,
+      "inverse_us": 404.824,
+      "inverse_replicas_us": [
+        413.016,
+        396.471,
+        404.824
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 5.416721182781625,
+      "product_us": 1249.193,
+      "product_replicas_us": [
+        1249.193,
+        1246.669,
+        1268.722
+      ],
+      "product_saving_vs_hexl_shared_pct": 3.3535809669197225
+    },
+    {
+      "arm": "root_io",
+      "bits": 64,
+      "n": 131072,
+      "threads": 4,
+      "isa": 0,
+      "rss_kib": 51468,
+      "rss_replicas_kib": [
+        51468,
+        51468,
+        51468
+      ],
+      "bridge_bytes": 10485760,
+      "verified_mixed_calls_s": 438.371841681571,
+      "forward_us": 884.298,
+      "forward_replicas_us": [
+        885.859,
+        874.984,
+        884.298
+      ],
+      "forward_saving_vs_hexl_shared_pct": -10.803982073414954,
+      "inverse_us": 859.781,
+      "inverse_replicas_us": [
+        867.683,
+        859.021,
+        859.781
+      ],
+      "inverse_saving_vs_hexl_shared_pct": -7.913415106001298,
+      "product_us": 2632.794,
+      "product_replicas_us": [
+        2638.48,
+        2632.794,
+        2593.175
+      ],
+      "product_saving_vs_hexl_shared_pct": -11.69779077320181
+    },
+    {
+      "arm": "root_io",
+      "bits": 64,
+      "n": 1048576,
+      "threads": 1,
+      "isa": 0,
+      "rss_kib": 147720,
+      "rss_replicas_kib": [
+        147716,
+        147720,
+        147720
+      ],
+      "bridge_bytes": 20971520,
+      "verified_mixed_calls_s": 23.27104389963232,
+      "forward_us": 3767.326,
+      "forward_replicas_us": [
+        3767.326,
+        3775.369,
+        3744.985
+      ],
+      "forward_saving_vs_hexl_shared_pct": 17.327270752252343,
+      "inverse_us": 3809.197,
+      "inverse_replicas_us": [
+        3809.197,
+        3786.025,
+        3814.337
+      ],
+      "inverse_saving_vs_hexl_shared_pct": 3.5437055583958377,
+      "product_us": 12040.753,
+      "product_replicas_us": [
+        12040.753,
+        12173.422,
+        11979.017
+      ],
+      "product_saving_vs_hexl_shared_pct": 10.438153367285885
+    },
+    {
+      "arm": "root_io",
+      "bits": 64,
+      "n": 1048576,
+      "threads": 4,
+      "isa": 0,
+      "rss_kib": 381324,
+      "rss_replicas_kib": [
+        381324,
+        381324,
+        381196
+      ],
+      "bridge_bytes": 83886080,
+      "verified_mixed_calls_s": 50.754152688677344,
+      "forward_us": 9717.751,
+      "forward_replicas_us": [
+        9584.332,
+        9717.751,
+        9815.628
+      ],
+      "forward_saving_vs_hexl_shared_pct": -22.16115125567231,
+      "inverse_us": 9409.379,
+      "inverse_replicas_us": [
+        9346.123,
+        9409.379,
+        9465.385
+      ],
+      "inverse_saving_vs_hexl_shared_pct": -24.24673965663353,
+      "product_us": 30563.064,
+      "product_replicas_us": [
+        30392.253,
+        30563.064,
+        30738.8
+      ],
+      "product_saving_vs_hexl_shared_pct": -23.16291272364561
+    }
+  ],
+  "rankings": [
+    {
+      "n": 4096,
+      "threads": 1,
+      "product_ranking": [
+        {
+          "arm": "hexl_shared",
+          "bits": 64,
+          "product_us": 24.336,
+          "rss_kib": 16480,
+          "verified_mixed_calls_s": 6571.935062466243
+        },
+        {
+          "arm": "hexl",
+          "bits": 64,
+          "product_us": 24.365,
+          "rss_kib": 16480,
+          "verified_mixed_calls_s": 6538.719268322157
+        },
+        {
+          "arm": "root_io",
+          "bits": 64,
+          "product_us": 27.881,
+          "rss_kib": 16608,
+          "verified_mixed_calls_s": 6466.4974360337665
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_2",
+          "bits": 32,
+          "product_us": 30.205,
+          "rss_kib": 16608,
+          "verified_mixed_calls_s": 6469.197991960943
+        },
+        {
+          "arm": "prdu_auto_original_c0_k0",
+          "bits": 32,
+          "product_us": 30.495,
+          "rss_kib": 16480,
+          "verified_mixed_calls_s": 6451.210569663397
+        },
+        {
+          "arm": "prdu_auto_shifted_c0_k13_2",
+          "bits": 32,
+          "product_us": 30.505,
+          "rss_kib": 16480,
+          "verified_mixed_calls_s": 6460.563523849769
+        },
+        {
+          "arm": "prdu_auto_shifted_c0_k0",
+          "bits": 32,
+          "product_us": 30.665,
+          "rss_kib": 16480,
+          "verified_mixed_calls_s": 6455.180605194699
+        },
+        {
+          "arm": "prdu_auto_shifted_c1_k13_2",
+          "bits": 32,
+          "product_us": 30.735,
+          "rss_kib": 16608,
+          "verified_mixed_calls_s": 6444.826200939656
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_2",
+          "bits": 32,
+          "product_us": 30.906,
+          "rss_kib": 16608,
+          "verified_mixed_calls_s": 6455.30407231662
+        },
+        {
+          "arm": "prdu_auto_original_c1_k0",
+          "bits": 32,
+          "product_us": 31.066,
+          "rss_kib": 16608,
+          "verified_mixed_calls_s": 6443.963295185071
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "product_us": 32.647,
+          "rss_kib": 16480,
+          "verified_mixed_calls_s": 6411.095088650011
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "product_us": 32.688,
+          "rss_kib": 16480,
+          "verified_mixed_calls_s": 6396.203592581731
+        },
+        {
+          "arm": "prdu_auto_original_c2_k0",
+          "bits": 32,
+          "product_us": 32.968,
+          "rss_kib": 16480,
+          "verified_mixed_calls_s": 6399.211237962965
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k0",
+          "bits": 32,
+          "product_us": 33.199,
+          "rss_kib": 16480,
+          "verified_mixed_calls_s": 6376.840072629847
+        }
+      ],
+      "observed_rss_product_pareto": [
+        {
+          "arm": "hexl_shared",
+          "bits": 64,
+          "product_us": 24.336,
+          "rss_kib": 16480,
+          "verified_mixed_calls_s": 6571.935062466243
+        }
+      ]
+    },
+    {
+      "n": 4096,
+      "threads": 4,
+      "product_ranking": [
+        {
+          "arm": "hexl_shared",
+          "bits": 64,
+          "product_us": 47.6,
+          "rss_kib": 16608,
+          "verified_mixed_calls_s": 15605.010595513213
+        },
+        {
+          "arm": "hexl",
+          "bits": 64,
+          "product_us": 47.921,
+          "rss_kib": 16608,
+          "verified_mixed_calls_s": 15706.991312724887
+        },
+        {
+          "arm": "root_io",
+          "bits": 64,
+          "product_us": 53.088,
+          "rss_kib": 16608,
+          "verified_mixed_calls_s": 15539.8210071617
+        },
+        {
+          "arm": "prdu_auto_shifted_c0_k13_2",
+          "bits": 32,
+          "product_us": 54.39,
+          "rss_kib": 16608,
+          "verified_mixed_calls_s": 15427.575247998273
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_2",
+          "bits": 32,
+          "product_us": 54.46,
+          "rss_kib": 16608,
+          "verified_mixed_calls_s": 15448.217147006093
+        },
+        {
+          "arm": "prdu_auto_original_c0_k0",
+          "bits": 32,
+          "product_us": 54.6,
+          "rss_kib": 16608,
+          "verified_mixed_calls_s": 15444.611761071856
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_2",
+          "bits": 32,
+          "product_us": 55.622,
+          "rss_kib": 16608,
+          "verified_mixed_calls_s": 15425.239576822834
+        },
+        {
+          "arm": "prdu_auto_shifted_c0_k0",
+          "bits": 32,
+          "product_us": 55.862,
+          "rss_kib": 16608,
+          "verified_mixed_calls_s": 15368.784660700638
+        },
+        {
+          "arm": "prdu_auto_shifted_c1_k13_2",
+          "bits": 32,
+          "product_us": 55.952,
+          "rss_kib": 16608,
+          "verified_mixed_calls_s": 15283.597770236298
+        },
+        {
+          "arm": "prdu_auto_original_c1_k0",
+          "bits": 32,
+          "product_us": 56.172,
+          "rss_kib": 16608,
+          "verified_mixed_calls_s": 15395.837678262062
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "product_us": 58.816,
+          "rss_kib": 16608,
+          "verified_mixed_calls_s": 15339.166003863198
+        },
+        {
+          "arm": "prdu_auto_original_c2_k0",
+          "bits": 32,
+          "product_us": 58.927,
+          "rss_kib": 16608,
+          "verified_mixed_calls_s": 15329.723183523614
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "product_us": 58.996,
+          "rss_kib": 16608,
+          "verified_mixed_calls_s": 15076.934245022518
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k0",
+          "bits": 32,
+          "product_us": 59.147,
+          "rss_kib": 16608,
+          "verified_mixed_calls_s": 15207.73127262942
+        }
+      ],
+      "observed_rss_product_pareto": [
+        {
+          "arm": "hexl_shared",
+          "bits": 64,
+          "product_us": 47.6,
+          "rss_kib": 16608,
+          "verified_mixed_calls_s": 15605.010595513213
+        }
+      ]
+    },
+    {
+      "n": 131072,
+      "threads": 1,
+      "product_ranking": [
+        {
+          "arm": "prdu_auto_original_c0_k13_2",
+          "bits": 32,
+          "product_us": 1182.274,
+          "rss_kib": 18296,
+          "verified_mixed_calls_s": 197.2124761520813
+        },
+        {
+          "arm": "prdu_auto_shifted_c0_k13_2",
+          "bits": 32,
+          "product_us": 1186.021,
+          "rss_kib": 18172,
+          "verified_mixed_calls_s": 195.72930969933333
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_2",
+          "bits": 32,
+          "product_us": 1187.272,
+          "rss_kib": 17672,
+          "verified_mixed_calls_s": 197.02385973535755
+        },
+        {
+          "arm": "prdu_auto_original_c0_k0",
+          "bits": 32,
+          "product_us": 1195.534,
+          "rss_kib": 18172,
+          "verified_mixed_calls_s": 196.892900230889
+        },
+        {
+          "arm": "prdu_auto_shifted_c1_k13_2",
+          "bits": 32,
+          "product_us": 1204.948,
+          "rss_kib": 17684,
+          "verified_mixed_calls_s": 196.38084075351065
+        },
+        {
+          "arm": "prdu_auto_original_c1_k0",
+          "bits": 32,
+          "product_us": 1213.211,
+          "rss_kib": 17660,
+          "verified_mixed_calls_s": 195.64157524335855
+        },
+        {
+          "arm": "prdu_auto_shifted_c0_k0",
+          "bits": 32,
+          "product_us": 1216.495,
+          "rss_kib": 18172,
+          "verified_mixed_calls_s": 196.8299243070843
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "product_us": 1238.107,
+          "rss_kib": 17148,
+          "verified_mixed_calls_s": 196.30041192696294
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "product_us": 1246.068,
+          "rss_kib": 17152,
+          "verified_mixed_calls_s": 195.96298256356218
+        },
+        {
+          "arm": "root_io",
+          "bits": 64,
+          "product_us": 1249.193,
+          "rss_kib": 22408,
+          "verified_mixed_calls_s": 189.1881521578366
+        },
+        {
+          "arm": "prdu_auto_original_c2_k0",
+          "bits": 32,
+          "product_us": 1251.566,
+          "rss_kib": 17148,
+          "verified_mixed_calls_s": 195.90696369587107
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k0",
+          "bits": 32,
+          "product_us": 1262.282,
+          "rss_kib": 17148,
+          "verified_mixed_calls_s": 195.75730693511733
+        },
+        {
+          "arm": "hexl",
+          "bits": 64,
+          "product_us": 1305.836,
+          "rss_kib": 34432,
+          "verified_mixed_calls_s": 188.72029689309355
+        },
+        {
+          "arm": "hexl_shared",
+          "bits": 64,
+          "product_us": 1312.746,
+          "rss_kib": 34432,
+          "verified_mixed_calls_s": 189.07015675050417
+        }
+      ],
+      "observed_rss_product_pareto": [
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "product_us": 1238.107,
+          "rss_kib": 17148,
+          "verified_mixed_calls_s": 196.30041192696294
+        },
+        {
+          "arm": "prdu_auto_original_c1_k0",
+          "bits": 32,
+          "product_us": 1213.211,
+          "rss_kib": 17660,
+          "verified_mixed_calls_s": 195.64157524335855
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_2",
+          "bits": 32,
+          "product_us": 1187.272,
+          "rss_kib": 17672,
+          "verified_mixed_calls_s": 197.02385973535755
+        },
+        {
+          "arm": "prdu_auto_shifted_c0_k13_2",
+          "bits": 32,
+          "product_us": 1186.021,
+          "rss_kib": 18172,
+          "verified_mixed_calls_s": 195.72930969933333
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_2",
+          "bits": 32,
+          "product_us": 1182.274,
+          "rss_kib": 18296,
+          "verified_mixed_calls_s": 197.2124761520813
+        }
+      ]
+    },
+    {
+      "n": 131072,
+      "threads": 4,
+      "product_ranking": [
+        {
+          "arm": "prdu_auto_shifted_c1_k13_2",
+          "bits": 32,
+          "product_us": 2184.274,
+          "rss_kib": 31484,
+          "verified_mixed_calls_s": 463.5671223946401
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_2",
+          "bits": 32,
+          "product_us": 2188.352,
+          "rss_kib": 31488,
+          "verified_mixed_calls_s": 462.9938589909247
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_2",
+          "bits": 32,
+          "product_us": 2194.27,
+          "rss_kib": 32124,
+          "verified_mixed_calls_s": 460.86712388326777
+        },
+        {
+          "arm": "prdu_auto_shifted_c0_k13_2",
+          "bits": 32,
+          "product_us": 2200.799,
+          "rss_kib": 32032,
+          "verified_mixed_calls_s": 463.8224899795016
+        },
+        {
+          "arm": "prdu_auto_original_c0_k0",
+          "bits": 32,
+          "product_us": 2203.984,
+          "rss_kib": 32124,
+          "verified_mixed_calls_s": 460.25422048112785
+        },
+        {
+          "arm": "prdu_auto_original_c1_k0",
+          "bits": 32,
+          "product_us": 2204.815,
+          "rss_kib": 31484,
+          "verified_mixed_calls_s": 460.4707126045211
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "product_us": 2233.687,
+          "rss_kib": 31100,
+          "verified_mixed_calls_s": 461.42812894585137
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "product_us": 2241.289,
+          "rss_kib": 30972,
+          "verified_mixed_calls_s": 460.9419179935758
+        },
+        {
+          "arm": "prdu_auto_shifted_c0_k0",
+          "bits": 32,
+          "product_us": 2241.809,
+          "rss_kib": 32124,
+          "verified_mixed_calls_s": 459.02643349619933
+        },
+        {
+          "arm": "prdu_auto_original_c2_k0",
+          "bits": 32,
+          "product_us": 2255.48,
+          "rss_kib": 30972,
+          "verified_mixed_calls_s": 462.01428886991664
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k0",
+          "bits": 32,
+          "product_us": 2289.319,
+          "rss_kib": 30972,
+          "verified_mixed_calls_s": 457.5958062937465
+        },
+        {
+          "arm": "hexl_shared",
+          "bits": 64,
+          "product_us": 2340.344,
+          "rss_kib": 49664,
+          "verified_mixed_calls_s": 443.9435719603612
+        },
+        {
+          "arm": "root_io",
+          "bits": 64,
+          "product_us": 2632.794,
+          "rss_kib": 51468,
+          "verified_mixed_calls_s": 438.371841681571
+        },
+        {
+          "arm": "hexl",
+          "bits": 64,
+          "product_us": 2687.383,
+          "rss_kib": 91136,
+          "verified_mixed_calls_s": 432.04767559690674
+        }
+      ],
+      "observed_rss_product_pareto": [
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "product_us": 2241.289,
+          "rss_kib": 30972,
+          "verified_mixed_calls_s": 460.9419179935758
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "product_us": 2233.687,
+          "rss_kib": 31100,
+          "verified_mixed_calls_s": 461.42812894585137
+        },
+        {
+          "arm": "prdu_auto_shifted_c1_k13_2",
+          "bits": 32,
+          "product_us": 2184.274,
+          "rss_kib": 31484,
+          "verified_mixed_calls_s": 463.5671223946401
+        }
+      ]
+    },
+    {
+      "n": 1048576,
+      "threads": 1,
+      "product_ranking": [
+        {
+          "arm": "prdu_auto_original_c1_k13_2",
+          "bits": 32,
+          "product_us": 10904.47,
+          "rss_kib": 110844,
+          "verified_mixed_calls_s": 24.16649799868235
+        },
+        {
+          "arm": "prdu_auto_shifted_c0_k13_2",
+          "bits": 32,
+          "product_us": 10948.044,
+          "rss_kib": 114940,
+          "verified_mixed_calls_s": 23.56025107597616
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_2",
+          "bits": 32,
+          "product_us": 11059.087,
+          "rss_kib": 114992,
+          "verified_mixed_calls_s": 24.085374323790628
+        },
+        {
+          "arm": "prdu_auto_original_c0_k0",
+          "bits": 32,
+          "product_us": 11072.582,
+          "rss_kib": 114976,
+          "verified_mixed_calls_s": 24.077560628708877
+        },
+        {
+          "arm": "prdu_auto_shifted_c0_k0",
+          "bits": 32,
+          "product_us": 11120.717,
+          "rss_kib": 114940,
+          "verified_mixed_calls_s": 24.06965827569793
+        },
+        {
+          "arm": "prdu_auto_original_c1_k0",
+          "bits": 32,
+          "product_us": 11123.182,
+          "rss_kib": 110844,
+          "verified_mixed_calls_s": 24.068310293181142
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "product_us": 11174.301,
+          "rss_kib": 106748,
+          "verified_mixed_calls_s": 23.958089209462518
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "product_us": 11188.321,
+          "rss_kib": 106876,
+          "verified_mixed_calls_s": 24.024903467492962
+        },
+        {
+          "arm": "prdu_auto_shifted_c1_k13_2",
+          "bits": 32,
+          "product_us": 11197.911,
+          "rss_kib": 110844,
+          "verified_mixed_calls_s": 24.035258912967688
+        },
+        {
+          "arm": "prdu_auto_original_c2_k0",
+          "bits": 32,
+          "product_us": 11261.613,
+          "rss_kib": 106748,
+          "verified_mixed_calls_s": 23.998774953200677
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k0",
+          "bits": 32,
+          "product_us": 11459.716,
+          "rss_kib": 106748,
+          "verified_mixed_calls_s": 23.953417820302747
+        },
+        {
+          "arm": "root_io",
+          "bits": 64,
+          "product_us": 12040.753,
+          "rss_kib": 147720,
+          "verified_mixed_calls_s": 23.27104389963232
+        },
+        {
+          "arm": "hexl",
+          "bits": 64,
+          "product_us": 13324.03,
+          "rss_kib": 245888,
+          "verified_mixed_calls_s": 22.93174013296504
+        },
+        {
+          "arm": "hexl_shared",
+          "bits": 64,
+          "product_us": 13375.134,
+          "rss_kib": 245888,
+          "verified_mixed_calls_s": 22.903251732002214
+        }
+      ],
+      "observed_rss_product_pareto": [
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "product_us": 11174.301,
+          "rss_kib": 106748,
+          "verified_mixed_calls_s": 23.958089209462518
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_2",
+          "bits": 32,
+          "product_us": 10904.47,
+          "rss_kib": 110844,
+          "verified_mixed_calls_s": 24.16649799868235
+        }
+      ]
+    },
+    {
+      "n": 1048576,
+      "threads": 4,
+      "product_ranking": [
+        {
+          "arm": "prdu_auto_shifted_c1_k13_2",
+          "bits": 32,
+          "product_us": 20919.054,
+          "rss_kib": 221564,
+          "verified_mixed_calls_s": 55.13234582916392
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_2",
+          "bits": 32,
+          "product_us": 21070.917,
+          "rss_kib": 225532,
+          "verified_mixed_calls_s": 55.211218126935684
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "product_us": 21103.065,
+          "rss_kib": 217492,
+          "verified_mixed_calls_s": 55.26730013848215
+        },
+        {
+          "arm": "prdu_auto_original_c0_k0",
+          "bits": 32,
+          "product_us": 21164.865,
+          "rss_kib": 225660,
+          "verified_mixed_calls_s": 55.16075679647151
+        },
+        {
+          "arm": "prdu_auto_original_c1_k0",
+          "bits": 32,
+          "product_us": 21179.833,
+          "rss_kib": 221568,
+          "verified_mixed_calls_s": 54.74296120517136
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k0",
+          "bits": 32,
+          "product_us": 21259.724,
+          "rss_kib": 217340,
+          "verified_mixed_calls_s": 54.901561322626804
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "product_us": 21275.503,
+          "rss_kib": 217344,
+          "verified_mixed_calls_s": 55.33402541477544
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_2",
+          "bits": 32,
+          "product_us": 21319.803,
+          "rss_kib": 221436,
+          "verified_mixed_calls_s": 54.59294475509164
+        },
+        {
+          "arm": "prdu_auto_shifted_c0_k13_2",
+          "bits": 32,
+          "product_us": 21323.353,
+          "rss_kib": 225660,
+          "verified_mixed_calls_s": 55.071214619650505
+        },
+        {
+          "arm": "prdu_auto_original_c2_k0",
+          "bits": 32,
+          "product_us": 21372.183,
+          "rss_kib": 217468,
+          "verified_mixed_calls_s": 55.26620784606329
+        },
+        {
+          "arm": "prdu_auto_shifted_c0_k0",
+          "bits": 32,
+          "product_us": 21853.165,
+          "rss_kib": 225532,
+          "verified_mixed_calls_s": 54.24295964052588
+        },
+        {
+          "arm": "hexl_shared",
+          "bits": 64,
+          "product_us": 24815.152,
+          "rss_kib": 368772,
+          "verified_mixed_calls_s": 52.71399476064673
+        },
+        {
+          "arm": "hexl",
+          "bits": 64,
+          "product_us": 26593.68,
+          "rss_kib": 700416,
+          "verified_mixed_calls_s": 51.551047585735276
+        },
+        {
+          "arm": "root_io",
+          "bits": 64,
+          "product_us": 30563.064,
+          "rss_kib": 381324,
+          "verified_mixed_calls_s": 50.754152688677344
+        }
+      ],
+      "observed_rss_product_pareto": [
+        {
+          "arm": "prdu_auto_shifted_c2_k0",
+          "bits": 32,
+          "product_us": 21259.724,
+          "rss_kib": 217340,
+          "verified_mixed_calls_s": 54.901561322626804
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "product_us": 21103.065,
+          "rss_kib": 217492,
+          "verified_mixed_calls_s": 55.26730013848215
+        },
+        {
+          "arm": "prdu_auto_shifted_c1_k13_2",
+          "bits": 32,
+          "product_us": 20919.054,
+          "rss_kib": 221564,
+          "verified_mixed_calls_s": 55.13234582916392
+        }
+      ]
+    }
+  ]
+}
