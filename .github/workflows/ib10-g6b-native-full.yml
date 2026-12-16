@@ -1,0 +1,42 @@
+name: IB10-G6b native fresh-oracle full matrix
+on:
+  push:
+    branches: ['ci/ib10-g6b-native-full']
+    paths: ['ib10/**', '.github/workflows/ib10-g6b-native-full.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential cmake patch unzip
+          python -m pip install numpy==2.3.5
+      - name: G6b full exploratory matrix (G6a fresh oracles)
+        run: bash ib10/g6b_full/run_g6b.sh "$GITHUB_WORKSPACE" "$RUNNER_TEMP/g6b" full
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ib10-g6b-full-evidence-${{ matrix.os }}
+          path: |
+            ${{ runner.temp }}/g6b/evidence/
+            ${{ runner.temp }}/g6b/*.log
+            ${{ runner.temp }}/g6b/drivers/
+            ${{ runner.temp }}/g6b/build/*.txt
+            ${{ runner.temp }}/g6b/build/*.log
+            ${{ runner.temp }}/g6b/build/*.sha256
+          if-no-files-found: warn
