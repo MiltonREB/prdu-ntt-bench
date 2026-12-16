@@ -1,0 +1,77 @@
+{
+  "audit_date": "2026-12-16",
+  "scope": "Independent check of the M06/M06b/M07/M08/K15/K16/K16b claims against public run artifacts; identifies the M08 aggregation/state omission and the unverified R4A status",
+  "m08": {
+    "run": 49704755329,
+    "branch": "ci/ib10-m08-unified-selector",
+    "commit": "8d788b1e97594d7f628cafda9b6a5493ce11b062",
+    "status": "COMPLETE_UNIFIED_SELECTOR_HOLDOUT",
+    "hosts": [
+      {
+        "leg": "ubuntu-22.04",
+        "host": "AMD EPYC 9V45",
+        "trials": 858,
+        "calibration_trials": 36,
+        "calibration_passes": 36,
+        "verified_product_calls": 8730,
+        "counts": {"PASS_EXACTNESS": 530, "OOM_KILLED": 328},
+        "selector_passes": 13,
+        "selector_attempts": 13,
+        "regret_median_pct": 1.18,
+        "regret_max_pct": 46.53,
+        "historical_regret_median_pct": 1.37,
+        "historical_regret_max_pct": 46.49,
+        "conservative_caps": {"144": 26.73, "212": 46.53},
+        "cap_216_mib": {"historical_products_s": 43.75, "selected_products_s": 81.764, "gain_pct": 86.89}
+      },
+      {
+        "leg": "ubuntu-24.04",
+        "host": "Intel Xeon Platinum 8573C",
+        "trials": 858,
+        "calibration_trials": 38,
+        "calibration_passes": 38,
+        "verified_product_calls": 9918,
+        "counts": {"PASS_EXACTNESS": 566, "OOM_KILLED": 292},
+        "selector_passes": 13,
+        "selector_attempts": 13,
+        "regret_median_pct": 0.54,
+        "regret_max_pct": 44.79,
+        "historical_regret_median_pct": 5.26,
+        "historical_regret_max_pct": 44.93,
+        "conservative_caps": {"144": 9.40, "180": 44.79, "212": 10.61},
+        "cap_216_mib": {"historical_products_s": 35.912, "selected_products_s": 39.501, "gain_pct": 9.99}
+      }
+    ],
+    "totals": {
+      "trials": 1716,
+      "calibration_trials": 74,
+      "calibration_passes": 74,
+      "verified_product_calls": 18648,
+      "selector_passes": 26,
+      "selector_attempts": 26,
+      "g5_met": false
+    }
+  },
+  "verified_claims": {
+    "M06": "2 hosts x 336 trials = 672; 14/14 decisions; 6,624 verified product calls; losses match (EPYC 9V45 192/208 MiB 41.82/40.91%; Xeon 6975P-C 160/192 MiB 1.80/1.19%); 12/14 within 3%",
+    "M06b": "2 hosts x 480 trials = 960; 32/32 calibration; 20/20 decisions; 8,748 verified calls; max loss 1.964%; at 200 MiB on Xeon 8370C old auto T2 -> forced T4, loss 45.13% -> 0% (+82.24%)",
+    "M07": "2 hosts x 594 trials = 1,188; 790 PASS / 398 OOM; 13,932 verified calls; 216 MiB Xeon 6975P-C 45.38 -> 56.33/s (+24.12%); 184 MiB EPYC 9V74 25.17 -> 46.30/s (+83.97%)",
+    "K15": "564 processes, 38,070 calls, 14,491,975,680 positions; AVX2/AVX-512 values and RSS match",
+    "K16": "both hosts EPYC 7763 (AVX2-only): 576 processes, 38,880 calls, 15,341,322,240 positions; best API32 31.14/30.57 ms vs HEXL shared 103.26/97.75 ms",
+    "K16b": "one AVX-512 host (EPYC 9V74) + one N/A_ISA (EPYC 7763): 396 processes, 26,730 calls, 10,547,159,040 positions, 4,860 prefix hits; one-host AVX-512 evidence only"
+  },
+  "r4a": {
+    "branch": "formal/unified-r4-arithmetic",
+    "first_run": {"id": 49705974635, "conclusion": "failure"},
+    "rerun": {"id": 49708571631, "conclusion": "failure", "head": "4d47531"},
+    "logs": "unavailable (GitHub API 404); no artifacts",
+    "status": "both CI runs failed; 14 targets not demonstrated; do not count as proved"
+  },
+  "error_assessment": [
+    "No arithmetic error was found in M06, M06b, M07, K15, K16 or K16b; their stated numbers reproduce from the artifacts.",
+    "M08 was reported from only the first host (EPYC 9V45: 858 trials, 36/36 calibration, 8,730 products, 13/13). The second host (Xeon 8573C) also finished: 858 trials, 38/38 calibration, 9,918 products, 13/13. The full M08 totals are 1,716 trials, 74/74 calibration, 18,648 products, 26/26 decisions.",
+    "M08 does not meet G5: max regret 46.53% (EPYC) and 44.79% (Xeon), against a 5% max threshold; conservative caps include EPYC 144/212 and Xeon 144/180/212, not only 144/212 on the first host.",
+    "The 216 MiB +86.89% gain is host-specific: on Xeon 8573C the same comparison is +9.99%, so it must not be generalized.",
+    "R4A remains unverified: both CI attempts failed and produced no accessible logs/artifacts; the rerun was not successful."
+  ]
+}
