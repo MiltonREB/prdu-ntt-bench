@@ -1,0 +1,42 @@
+name: IB10-M06b locally calibrated selector
+on:
+  push:
+    branches: ['ci/ib10-m06b-calibrated-selector']
+    paths: ['ib10/**', '.github/workflows/ib10-m06b-calibrated-selector.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential cmake patch unzip
+          python -m pip install numpy==2.3.5
+      - name: Locally calibrated selector holdout
+        run: bash ib10/run_m06b.sh "$RUNNER_TEMP/m06b"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ib10-m06b-selector-evidence-${{ matrix.os }}
+          path: |
+            ${{ runner.temp }}/m06b/*.log
+            ${{ runner.temp }}/m06b/*.txt
+            ${{ runner.temp }}/m06b/*.sha256
+            ${{ runner.temp }}/m06b/results/
+            ${{ runner.temp }}/m06b/*-results/
+            ${{ runner.temp }}/m06b/build/HEXL/*-results/
+          if-no-files-found: warn
