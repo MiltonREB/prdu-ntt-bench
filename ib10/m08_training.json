@@ -1,0 +1,3083 @@
+{
+  "scope": "M07 successful exact API32 groups from completed public job logs; fixed before M08 holdout",
+  "sources": [
+    {
+      "run": 49703144536,
+      "job": 153105136814,
+      "isa": 512,
+      "groups": [
+        {
+          "arm": "prdu_forced_original_c0_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 128,
+          "peak_cgroup_mib": 109.44921875,
+          "verified_products_s": 21.01050812311897
+        },
+        {
+          "arm": "prdu_forced_original_c1_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 128,
+          "peak_cgroup_mib": 105.37890625,
+          "verified_products_s": 20.709253054697275
+        },
+        {
+          "arm": "prdu_forced_original_c2_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 128,
+          "peak_cgroup_mib": 101.17578125,
+          "verified_products_s": 20.839099285846583
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 128,
+          "peak_cgroup_mib": 109.3515625,
+          "verified_products_s": 22.519261237781677
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 128,
+          "peak_cgroup_mib": 105.2109375,
+          "verified_products_s": 22.963434736824983
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 128,
+          "peak_cgroup_mib": 101.38671875,
+          "verified_products_s": 23.007907899211933
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 128,
+          "peak_cgroup_mib": 109.4296875,
+          "verified_products_s": 22.739197981343782
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 128,
+          "peak_cgroup_mib": 101.33984375,
+          "verified_products_s": 22.852356124048192
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 128,
+          "peak_cgroup_mib": 101.44921875,
+          "verified_products_s": 23.104345284886957
+        },
+        {
+          "arm": "prdu_forced_original_c0_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 160,
+          "peak_cgroup_mib": 109.375,
+          "verified_products_s": 20.909554231638097
+        },
+        {
+          "arm": "prdu_forced_original_c1_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 160,
+          "peak_cgroup_mib": 105.375,
+          "verified_products_s": 20.72548181703594
+        },
+        {
+          "arm": "prdu_forced_original_c2_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 160,
+          "peak_cgroup_mib": 101.14453125,
+          "verified_products_s": 20.50089693662013
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 160,
+          "peak_cgroup_mib": 109.10546875,
+          "verified_products_s": 23.069171031390034
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 160,
+          "peak_cgroup_mib": 105.125,
+          "verified_products_s": 22.926133319972358
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 160,
+          "peak_cgroup_mib": 101.1171875,
+          "verified_products_s": 23.243157424772185
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 160,
+          "peak_cgroup_mib": 109.33203125,
+          "verified_products_s": 23.10835750794449
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 160,
+          "peak_cgroup_mib": 101.12890625,
+          "verified_products_s": 22.973575658232875
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 160,
+          "peak_cgroup_mib": 101.2734375,
+          "verified_products_s": 22.776752279414083
+        },
+        {
+          "arm": "prdu_forced_original_c0_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 160,
+          "peak_cgroup_mib": 145.6171875,
+          "verified_products_s": 40.97472140018183
+        },
+        {
+          "arm": "prdu_forced_original_c1_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 160,
+          "peak_cgroup_mib": 141.58984375,
+          "verified_products_s": 41.25395157283287
+        },
+        {
+          "arm": "prdu_forced_original_c2_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 160,
+          "peak_cgroup_mib": 137.5859375,
+          "verified_products_s": 41.38288305162942
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 160,
+          "peak_cgroup_mib": 145.66796875,
+          "verified_products_s": 46.54140763191542
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 160,
+          "peak_cgroup_mib": 141.3671875,
+          "verified_products_s": 46.07218110572005
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 160,
+          "peak_cgroup_mib": 137.58203125,
+          "verified_products_s": 45.43384945016178
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_2",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 160,
+          "peak_cgroup_mib": 145.70703125,
+          "verified_products_s": 46.31108495791352
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 160,
+          "peak_cgroup_mib": 137.48046875,
+          "verified_products_s": 45.726176938497986
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 160,
+          "peak_cgroup_mib": 137.59375,
+          "verified_products_s": 45.90547319127411
+        },
+        {
+          "arm": "prdu_forced_original_c0_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 184,
+          "peak_cgroup_mib": 109.1796875,
+          "verified_products_s": 20.357243996879774
+        },
+        {
+          "arm": "prdu_forced_original_c1_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 184,
+          "peak_cgroup_mib": 105.42578125,
+          "verified_products_s": 20.68638926399778
+        },
+        {
+          "arm": "prdu_forced_original_c2_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 184,
+          "peak_cgroup_mib": 101.1953125,
+          "verified_products_s": 21.088994930099943
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 184,
+          "peak_cgroup_mib": 109.10546875,
+          "verified_products_s": 22.634633075659483
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 184,
+          "peak_cgroup_mib": 104.94921875,
+          "verified_products_s": 22.785067736336128
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 184,
+          "peak_cgroup_mib": 101.35546875,
+          "verified_products_s": 23.05315593084172
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 184,
+          "peak_cgroup_mib": 109.14453125,
+          "verified_products_s": 23.05956821422469
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 184,
+          "peak_cgroup_mib": 101.19921875,
+          "verified_products_s": 22.982905187790664
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 184,
+          "peak_cgroup_mib": 101.50390625,
+          "verified_products_s": 23.300761753505995
+        },
+        {
+          "arm": "prdu_forced_original_c0_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 184,
+          "peak_cgroup_mib": 145.59765625,
+          "verified_products_s": 41.10510148095642
+        },
+        {
+          "arm": "prdu_forced_original_c1_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 184,
+          "peak_cgroup_mib": 141.625,
+          "verified_products_s": 42.1284740027762
+        },
+        {
+          "arm": "prdu_forced_original_c2_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 184,
+          "peak_cgroup_mib": 137.3515625,
+          "verified_products_s": 41.03879943078611
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 184,
+          "peak_cgroup_mib": 145.65234375,
+          "verified_products_s": 45.71407853370676
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 184,
+          "peak_cgroup_mib": 141.6796875,
+          "verified_products_s": 45.8519616317268
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 184,
+          "peak_cgroup_mib": 137.58203125,
+          "verified_products_s": 45.13097759345881
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_2",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 184,
+          "peak_cgroup_mib": 145.5546875,
+          "verified_products_s": 46.1109281672926
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 184,
+          "peak_cgroup_mib": 137.5859375,
+          "verified_products_s": 45.51483587152046
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 184,
+          "peak_cgroup_mib": 137.59375,
+          "verified_products_s": 45.29444597215405
+        },
+        {
+          "arm": "prdu_forced_original_c0_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 109.11328125,
+          "verified_products_s": 20.75082772041557
+        },
+        {
+          "arm": "prdu_forced_original_c1_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 105.44921875,
+          "verified_products_s": 20.942861273628562
+        },
+        {
+          "arm": "prdu_forced_original_c2_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 101.453125,
+          "verified_products_s": 21.153663490189487
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 109.390625,
+          "verified_products_s": 22.878596752861633
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 105.24609375,
+          "verified_products_s": 22.92869373526863
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 101.1953125,
+          "verified_products_s": 23.316035459320112
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 109.26953125,
+          "verified_products_s": 22.58560533710531
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 101.45703125,
+          "verified_products_s": 22.788312492979422
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 101.42578125,
+          "verified_products_s": 23.065045595247874
+        },
+        {
+          "arm": "prdu_forced_original_c0_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 145.484375,
+          "verified_products_s": 41.2355884999709
+        },
+        {
+          "arm": "prdu_forced_original_c1_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 141.58984375,
+          "verified_products_s": 41.553649144854774
+        },
+        {
+          "arm": "prdu_forced_original_c2_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 137.375,
+          "verified_products_s": 42.14438126885135
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 145.60546875,
+          "verified_products_s": 45.211773879826424
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 141.59765625,
+          "verified_products_s": 45.29471563986935
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 137.61328125,
+          "verified_products_s": 45.49212580643379
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_2",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 145.65625,
+          "verified_products_s": 45.38888908668087
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 137.59765625,
+          "verified_products_s": 45.84071478503447
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 137.34375,
+          "verified_products_s": 46.6514146654613
+        },
+        {
+          "arm": "prdu_forced_original_c0_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 208,
+          "peak_cgroup_mib": 109.3984375,
+          "verified_products_s": 20.60142229863655
+        },
+        {
+          "arm": "prdu_forced_original_c1_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 208,
+          "peak_cgroup_mib": 105.1015625,
+          "verified_products_s": 20.842042972525107
+        },
+        {
+          "arm": "prdu_forced_original_c2_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 208,
+          "peak_cgroup_mib": 101.41796875,
+          "verified_products_s": 20.8030867598181
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 208,
+          "peak_cgroup_mib": 109.390625,
+          "verified_products_s": 23.02272106758688
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 208,
+          "peak_cgroup_mib": 105.26953125,
+          "verified_products_s": 22.777519004457588
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 208,
+          "peak_cgroup_mib": 101.42578125,
+          "verified_products_s": 23.239812581564937
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 208,
+          "peak_cgroup_mib": 109.359375,
+          "verified_products_s": 22.806919611592306
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 208,
+          "peak_cgroup_mib": 101.34375,
+          "verified_products_s": 22.852320056568676
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 208,
+          "peak_cgroup_mib": 101.37109375,
+          "verified_products_s": 22.88305531930059
+        },
+        {
+          "arm": "prdu_forced_original_c0_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 208,
+          "peak_cgroup_mib": 145.59375,
+          "verified_products_s": 41.124529369599806
+        },
+        {
+          "arm": "prdu_forced_original_c1_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 208,
+          "peak_cgroup_mib": 141.59375,
+          "verified_products_s": 41.128057006952844
+        },
+        {
+          "arm": "prdu_forced_original_c2_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 208,
+          "peak_cgroup_mib": 137.4765625,
+          "verified_products_s": 42.07461449596841
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 208,
+          "peak_cgroup_mib": 145.51171875,
+          "verified_products_s": 45.90311150165336
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 208,
+          "peak_cgroup_mib": 141.546875,
+          "verified_products_s": 46.57675967159984
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 208,
+          "peak_cgroup_mib": 137.734375,
+          "verified_products_s": 45.68793320987213
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_2",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 208,
+          "peak_cgroup_mib": 145.6171875,
+          "verified_products_s": 45.1148446573511
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 208,
+          "peak_cgroup_mib": 137.33984375,
+          "verified_products_s": 46.44211845634199
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 208,
+          "peak_cgroup_mib": 137.61328125,
+          "verified_products_s": 45.205401051793466
+        },
+        {
+          "arm": "prdu_forced_original_c0_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 109.59375,
+          "verified_products_s": 20.698378378379207
+        },
+        {
+          "arm": "prdu_forced_original_c1_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 105.34765625,
+          "verified_products_s": 20.705423776394746
+        },
+        {
+          "arm": "prdu_forced_original_c2_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 101.11328125,
+          "verified_products_s": 21.120748396828162
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 109.4609375,
+          "verified_products_s": 22.673742868341456
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 105.43359375,
+          "verified_products_s": 22.70359937375902
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 101.19140625,
+          "verified_products_s": 22.79599669006982
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 109.34765625,
+          "verified_products_s": 22.949366696202166
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 101.29296875,
+          "verified_products_s": 23.226572601481287
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 101.3671875,
+          "verified_products_s": 22.779136896746117
+        },
+        {
+          "arm": "prdu_forced_original_c0_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 145.58984375,
+          "verified_products_s": 41.68679957772976
+        },
+        {
+          "arm": "prdu_forced_original_c1_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 141.625,
+          "verified_products_s": 42.017323031921165
+        },
+        {
+          "arm": "prdu_forced_original_c2_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 137.65234375,
+          "verified_products_s": 41.2970941868614
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 145.59375,
+          "verified_products_s": 45.383128019665065
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 141.58984375,
+          "verified_products_s": 45.44966950941309
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 137.59375,
+          "verified_products_s": 45.20009301500208
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_2",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 145.48828125,
+          "verified_products_s": 45.411585380914644
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 137.59375,
+          "verified_products_s": 46.42945866532524
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 137.5546875,
+          "verified_products_s": 45.31332917796212
+        },
+        {
+          "arm": "prdu_forced_original_c1_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 213.6171875,
+          "verified_products_s": 50.84698330195117
+        },
+        {
+          "arm": "prdu_forced_original_c2_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 209.61328125,
+          "verified_products_s": 51.18793096717841
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 213.59375,
+          "verified_products_s": 56.17824315026885
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 209.6171875,
+          "verified_products_s": 55.85021339733987
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 209.6015625,
+          "verified_products_s": 56.32931738285325
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 209.61328125,
+          "verified_products_s": 55.93770724203598
+        },
+        {
+          "arm": "prdu_forced_original_c0_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 109.1484375,
+          "verified_products_s": 20.559943424687475
+        },
+        {
+          "arm": "prdu_forced_original_c1_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 105.34375,
+          "verified_products_s": 20.863166173117033
+        },
+        {
+          "arm": "prdu_forced_original_c2_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 101.17578125,
+          "verified_products_s": 21.0055228930148
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 109.1875,
+          "verified_products_s": 22.920835309745144
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 105.1796875,
+          "verified_products_s": 22.802973086378607
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 101.375,
+          "verified_products_s": 22.82401333241922
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 109.1953125,
+          "verified_products_s": 22.834888988170107
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 101.36328125,
+          "verified_products_s": 22.96079571264979
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 101.44140625,
+          "verified_products_s": 22.884548114418486
+        },
+        {
+          "arm": "prdu_forced_original_c0_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 145.61328125,
+          "verified_products_s": 40.97059789525458
+        },
+        {
+          "arm": "prdu_forced_original_c1_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 141.4140625,
+          "verified_products_s": 41.634571936187015
+        },
+        {
+          "arm": "prdu_forced_original_c2_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 137.62109375,
+          "verified_products_s": 41.26655274105874
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 145.703125,
+          "verified_products_s": 45.37356732699587
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 141.5234375,
+          "verified_products_s": 45.45902136328823
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 137.59375,
+          "verified_products_s": 45.157887207039934
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_2",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 145.390625,
+          "verified_products_s": 45.300525920292515
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 137.66796875,
+          "verified_products_s": 45.253720058470535
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 137.640625,
+          "verified_products_s": 46.49100664935454
+        },
+        {
+          "arm": "prdu_forced_original_c0_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 217.79296875,
+          "verified_products_s": 50.713305731172134
+        },
+        {
+          "arm": "prdu_forced_original_c1_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 213.58984375,
+          "verified_products_s": 51.107506372882725
+        },
+        {
+          "arm": "prdu_forced_original_c2_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 209.6484375,
+          "verified_products_s": 51.22395651853156
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 217.59375,
+          "verified_products_s": 54.97605339514176
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 213.58984375,
+          "verified_products_s": 57.24635145164852
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 209.59375,
+          "verified_products_s": 56.177025011793916
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_2",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 217.76171875,
+          "verified_products_s": 56.52197733761246
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 209.59765625,
+          "verified_products_s": 55.79575455872428
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 209.59765625,
+          "verified_products_s": 56.79937159950174
+        },
+        {
+          "arm": "prdu_forced_original_c0_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 109.4765625,
+          "verified_products_s": 20.681103935789245
+        },
+        {
+          "arm": "prdu_forced_original_c1_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 105.140625,
+          "verified_products_s": 20.865810486293647
+        },
+        {
+          "arm": "prdu_forced_original_c2_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 101.36328125,
+          "verified_products_s": 20.789214294530034
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 109.45703125,
+          "verified_products_s": 23.017734512257256
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 105.38671875,
+          "verified_products_s": 23.110165091450853
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 101.4375,
+          "verified_products_s": 23.157830101456057
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 109.33984375,
+          "verified_products_s": 22.991757019266487
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 101.41796875,
+          "verified_products_s": 22.833275908572418
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 101.36328125,
+          "verified_products_s": 22.72722621000126
+        },
+        {
+          "arm": "prdu_forced_original_c0_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 145.640625,
+          "verified_products_s": 41.41719944014217
+        },
+        {
+          "arm": "prdu_forced_original_c1_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 141.59375,
+          "verified_products_s": 41.428784267734876
+        },
+        {
+          "arm": "prdu_forced_original_c2_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 137.57421875,
+          "verified_products_s": 41.618267685415105
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 145.6015625,
+          "verified_products_s": 45.497924705563875
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 141.58984375,
+          "verified_products_s": 46.704676052639066
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 137.34765625,
+          "verified_products_s": 45.14697402214115
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_2",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 145.62109375,
+          "verified_products_s": 45.8096861449268
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 137.37890625,
+          "verified_products_s": 45.94182146327433
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 137.62109375,
+          "verified_products_s": 45.765286445524424
+        },
+        {
+          "arm": "prdu_forced_original_c0_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 217.59765625,
+          "verified_products_s": 50.55156550393877
+        },
+        {
+          "arm": "prdu_forced_original_c1_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 213.74609375,
+          "verified_products_s": 51.519122078702516
+        },
+        {
+          "arm": "prdu_forced_original_c2_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 209.74609375,
+          "verified_products_s": 50.34019634567129
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 217.58984375,
+          "verified_products_s": 56.41940896325072
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 213.61328125,
+          "verified_products_s": 56.15025978938169
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 209.703125,
+          "verified_products_s": 56.47072135695234
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_2",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 217.6015625,
+          "verified_products_s": 56.10365654415486
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 209.6875,
+          "verified_products_s": 56.366140091247246
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 209.59375,
+          "verified_products_s": 56.96776703967446
+        },
+        {
+          "arm": "prdu_forced_original_c0_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 109.1328125,
+          "verified_products_s": 20.747744954187954
+        },
+        {
+          "arm": "prdu_forced_original_c1_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 105.41015625,
+          "verified_products_s": 20.940762560827828
+        },
+        {
+          "arm": "prdu_forced_original_c2_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 101.3359375,
+          "verified_products_s": 20.77285681032258
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 109.2265625,
+          "verified_products_s": 23.229552259682734
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 105.44140625,
+          "verified_products_s": 22.952699306648622
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 101.109375,
+          "verified_products_s": 22.707267418294258
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 109.140625,
+          "verified_products_s": 22.824304127846304
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 101.15234375,
+          "verified_products_s": 23.12901132706387
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 101.4453125,
+          "verified_products_s": 22.997356909607987
+        },
+        {
+          "arm": "prdu_forced_original_c0_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 145.6171875,
+          "verified_products_s": 41.75824497496178
+        },
+        {
+          "arm": "prdu_forced_original_c1_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 141.640625,
+          "verified_products_s": 41.305476333127814
+        },
+        {
+          "arm": "prdu_forced_original_c2_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 137.61328125,
+          "verified_products_s": 41.1987275772571
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 145.60546875,
+          "verified_products_s": 45.844382093174474
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 141.59765625,
+          "verified_products_s": 45.245827428510296
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 137.35546875,
+          "verified_products_s": 45.43124755421276
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_2",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 145.6171875,
+          "verified_products_s": 46.12751681154557
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 137.66796875,
+          "verified_products_s": 45.339300238771166
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 137.58203125,
+          "verified_products_s": 45.61851120395605
+        },
+        {
+          "arm": "prdu_forced_original_c0_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 217.640625,
+          "verified_products_s": 51.05048343534437
+        },
+        {
+          "arm": "prdu_forced_original_c1_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 213.55859375,
+          "verified_products_s": 50.9016006847531
+        },
+        {
+          "arm": "prdu_forced_original_c2_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 209.8359375,
+          "verified_products_s": 49.88693037932766
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 217.71875,
+          "verified_products_s": 56.631968272551326
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 213.65625,
+          "verified_products_s": 56.48510693235698
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 209.59375,
+          "verified_products_s": 55.70643317281098
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_2",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 217.79296875,
+          "verified_products_s": 56.92016306985886
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 209.59765625,
+          "verified_products_s": 56.118610342706845
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 209.59375,
+          "verified_products_s": 54.935733465831476
+        }
+      ]
+    },
+    {
+      "run": 49703144536,
+      "job": 153105137290,
+      "isa": 512,
+      "groups": [
+        {
+          "arm": "prdu_forced_original_c0_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 128,
+          "peak_cgroup_mib": 101.26171875,
+          "verified_products_s": 20.19127878324192
+        },
+        {
+          "arm": "prdu_forced_original_c1_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 128,
+          "peak_cgroup_mib": 97.2734375,
+          "verified_products_s": 20.183779574334302
+        },
+        {
+          "arm": "prdu_forced_original_c2_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 128,
+          "peak_cgroup_mib": 93.26171875,
+          "verified_products_s": 19.76046570013687
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 128,
+          "peak_cgroup_mib": 109.1953125,
+          "verified_products_s": 21.433125181656656
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 128,
+          "peak_cgroup_mib": 105.328125,
+          "verified_products_s": 21.471073442423602
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 128,
+          "peak_cgroup_mib": 101.01171875,
+          "verified_products_s": 21.37988478329602
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 128,
+          "peak_cgroup_mib": 109.09765625,
+          "verified_products_s": 21.569490172218778
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 128,
+          "peak_cgroup_mib": 101.26171875,
+          "verified_products_s": 21.374208955939615
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 128,
+          "peak_cgroup_mib": 101.2734375,
+          "verified_products_s": 21.492104040243774
+        },
+        {
+          "arm": "prdu_forced_original_c1_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 128,
+          "peak_cgroup_mib": 125.515625,
+          "verified_products_s": 23.770563418741524
+        },
+        {
+          "arm": "prdu_forced_original_c2_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 128,
+          "peak_cgroup_mib": 121.51171875,
+          "verified_products_s": 23.80021681187386
+        },
+        {
+          "arm": "prdu_forced_original_c0_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 160,
+          "peak_cgroup_mib": 101.265625,
+          "verified_products_s": 20.197847875534663
+        },
+        {
+          "arm": "prdu_forced_original_c1_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 160,
+          "peak_cgroup_mib": 97.265625,
+          "verified_products_s": 20.21622620282469
+        },
+        {
+          "arm": "prdu_forced_original_c2_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 160,
+          "peak_cgroup_mib": 93.16796875,
+          "verified_products_s": 19.806388661117538
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 160,
+          "peak_cgroup_mib": 109.25,
+          "verified_products_s": 21.561711030626945
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 160,
+          "peak_cgroup_mib": 104.87890625,
+          "verified_products_s": 21.5305168723104
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 160,
+          "peak_cgroup_mib": 101.30078125,
+          "verified_products_s": 21.406482506689542
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 160,
+          "peak_cgroup_mib": 109.01171875,
+          "verified_products_s": 21.548897022943365
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 160,
+          "peak_cgroup_mib": 101.30078125,
+          "verified_products_s": 21.43152831914603
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 160,
+          "peak_cgroup_mib": 101.265625,
+          "verified_products_s": 21.455501412168985
+        },
+        {
+          "arm": "prdu_forced_original_c0_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 160,
+          "peak_cgroup_mib": 129.44140625,
+          "verified_products_s": 23.72997143885861
+        },
+        {
+          "arm": "prdu_forced_original_c1_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 160,
+          "peak_cgroup_mib": 125.515625,
+          "verified_products_s": 23.78142845266907
+        },
+        {
+          "arm": "prdu_forced_original_c2_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 160,
+          "peak_cgroup_mib": 121.6484375,
+          "verified_products_s": 23.777135814048307
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 160,
+          "peak_cgroup_mib": 145.515625,
+          "verified_products_s": 25.209459562945796
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 160,
+          "peak_cgroup_mib": 141.515625,
+          "verified_products_s": 25.24343163881781
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 160,
+          "peak_cgroup_mib": 137.30859375,
+          "verified_products_s": 25.221593171252316
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_2",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 160,
+          "peak_cgroup_mib": 145.33984375,
+          "verified_products_s": 25.199542987053576
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 160,
+          "peak_cgroup_mib": 137.015625,
+          "verified_products_s": 25.264753046571954
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 160,
+          "peak_cgroup_mib": 137.5078125,
+          "verified_products_s": 25.24656851822227
+        },
+        {
+          "arm": "prdu_forced_original_c0_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 184,
+          "peak_cgroup_mib": 101.26171875,
+          "verified_products_s": 20.220804270925207
+        },
+        {
+          "arm": "prdu_forced_original_c1_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 184,
+          "peak_cgroup_mib": 97.3984375,
+          "verified_products_s": 20.17083584916692
+        },
+        {
+          "arm": "prdu_forced_original_c2_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 184,
+          "peak_cgroup_mib": 93.12890625,
+          "verified_products_s": 20.088752119642997
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 184,
+          "peak_cgroup_mib": 109.1328125,
+          "verified_products_s": 21.552011667415456
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 184,
+          "peak_cgroup_mib": 105.25390625,
+          "verified_products_s": 21.508798633310626
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 184,
+          "peak_cgroup_mib": 101.125,
+          "verified_products_s": 21.423473118518192
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 184,
+          "peak_cgroup_mib": 109.01171875,
+          "verified_products_s": 21.551498721250184
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 184,
+          "peak_cgroup_mib": 101.0390625,
+          "verified_products_s": 21.420244796473533
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 184,
+          "peak_cgroup_mib": 101.05859375,
+          "verified_products_s": 21.41070478008009
+        },
+        {
+          "arm": "prdu_forced_original_c0_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 184,
+          "peak_cgroup_mib": 129.33203125,
+          "verified_products_s": 23.75623141040052
+        },
+        {
+          "arm": "prdu_forced_original_c1_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 184,
+          "peak_cgroup_mib": 125.5546875,
+          "verified_products_s": 23.7437657575853
+        },
+        {
+          "arm": "prdu_forced_original_c2_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 184,
+          "peak_cgroup_mib": 121.515625,
+          "verified_products_s": 23.812422957738825
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 184,
+          "peak_cgroup_mib": 145.515625,
+          "verified_products_s": 25.165741124462087
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 184,
+          "peak_cgroup_mib": 141.41015625,
+          "verified_products_s": 25.263264549053957
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 184,
+          "peak_cgroup_mib": 137.515625,
+          "verified_products_s": 25.258670846892453
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_2",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 184,
+          "peak_cgroup_mib": 145.6328125,
+          "verified_products_s": 25.216884162114347
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 184,
+          "peak_cgroup_mib": 137.51171875,
+          "verified_products_s": 25.267124213198358
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 184,
+          "peak_cgroup_mib": 137.6328125,
+          "verified_products_s": 25.254005015882086
+        },
+        {
+          "arm": "prdu_forced_original_c1_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 184,
+          "peak_cgroup_mib": 181.89453125,
+          "verified_products_s": 46.237595816198876
+        },
+        {
+          "arm": "prdu_forced_original_c2_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 184,
+          "peak_cgroup_mib": 177.828125,
+          "verified_products_s": 46.29830310269644
+        },
+        {
+          "arm": "prdu_forced_original_c0_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 101.26171875,
+          "verified_products_s": 20.20020270608313
+        },
+        {
+          "arm": "prdu_forced_original_c1_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 97.2890625,
+          "verified_products_s": 20.21026730576712
+        },
+        {
+          "arm": "prdu_forced_original_c2_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 93.33984375,
+          "verified_products_s": 20.0848693684585
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 109.37109375,
+          "verified_products_s": 21.547697544362226
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 105.01171875,
+          "verified_products_s": 21.44106576913736
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 100.8671875,
+          "verified_products_s": 21.35306276492779
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 109.3046875,
+          "verified_products_s": 21.523040495515964
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 101.33203125,
+          "verified_products_s": 21.47209898604922
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 100.9375,
+          "verified_products_s": 21.41656067764906
+        },
+        {
+          "arm": "prdu_forced_original_c0_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 129.6328125,
+          "verified_products_s": 23.643803634741964
+        },
+        {
+          "arm": "prdu_forced_original_c1_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 125.60546875,
+          "verified_products_s": 23.65173045193823
+        },
+        {
+          "arm": "prdu_forced_original_c2_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 121.51171875,
+          "verified_products_s": 23.79260870889426
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 145.4765625,
+          "verified_products_s": 25.202297999982108
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 141.51171875,
+          "verified_products_s": 25.231627902528455
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 137.51171875,
+          "verified_products_s": 25.23167623437685
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_2",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 145.265625,
+          "verified_products_s": 25.17184795305311
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 137.3984375,
+          "verified_products_s": 25.312459946308273
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 137.53515625,
+          "verified_products_s": 25.27673771400856
+        },
+        {
+          "arm": "prdu_forced_original_c0_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 185.9453125,
+          "verified_products_s": 46.35173664228626
+        },
+        {
+          "arm": "prdu_forced_original_c1_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 181.8828125,
+          "verified_products_s": 46.32449113634074
+        },
+        {
+          "arm": "prdu_forced_original_c2_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 192,
+          "peak_cgroup_mib": 177.84375,
+          "verified_products_s": 46.18419526967115
+        },
+        {
+          "arm": "prdu_forced_original_c0_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 208,
+          "peak_cgroup_mib": 101.10546875,
+          "verified_products_s": 20.206664444112022
+        },
+        {
+          "arm": "prdu_forced_original_c1_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 208,
+          "peak_cgroup_mib": 97.35546875,
+          "verified_products_s": 20.164398989481093
+        },
+        {
+          "arm": "prdu_forced_original_c2_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 208,
+          "peak_cgroup_mib": 93.26171875,
+          "verified_products_s": 20.060286289467598
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 208,
+          "peak_cgroup_mib": 109.07421875,
+          "verified_products_s": 21.4550243310727
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 208,
+          "peak_cgroup_mib": 105.26171875,
+          "verified_products_s": 21.44671478301496
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 208,
+          "peak_cgroup_mib": 101.265625,
+          "verified_products_s": 21.425932236781755
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 208,
+          "peak_cgroup_mib": 109.140625,
+          "verified_products_s": 21.544898697855036
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 208,
+          "peak_cgroup_mib": 101.2578125,
+          "verified_products_s": 21.469000856473883
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 208,
+          "peak_cgroup_mib": 101.08203125,
+          "verified_products_s": 21.45486673621616
+        },
+        {
+          "arm": "prdu_forced_original_c0_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 208,
+          "peak_cgroup_mib": 129.59375,
+          "verified_products_s": 23.748319550832978
+        },
+        {
+          "arm": "prdu_forced_original_c1_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 208,
+          "peak_cgroup_mib": 125.3203125,
+          "verified_products_s": 23.72775767827372
+        },
+        {
+          "arm": "prdu_forced_original_c2_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 208,
+          "peak_cgroup_mib": 121.55859375,
+          "verified_products_s": 23.753141327642233
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 208,
+          "peak_cgroup_mib": 145.16796875,
+          "verified_products_s": 25.205100431906004
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 208,
+          "peak_cgroup_mib": 141.34375,
+          "verified_products_s": 25.24045388176659
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 208,
+          "peak_cgroup_mib": 137.515625,
+          "verified_products_s": 25.22975723747849
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_2",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 208,
+          "peak_cgroup_mib": 145.23046875,
+          "verified_products_s": 25.186465843724278
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 208,
+          "peak_cgroup_mib": 137.234375,
+          "verified_products_s": 25.207132155272348
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 208,
+          "peak_cgroup_mib": 137.421875,
+          "verified_products_s": 25.21734159025199
+        },
+        {
+          "arm": "prdu_forced_original_c0_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 208,
+          "peak_cgroup_mib": 185.77734375,
+          "verified_products_s": 46.31529946767705
+        },
+        {
+          "arm": "prdu_forced_original_c1_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 208,
+          "peak_cgroup_mib": 181.76953125,
+          "verified_products_s": 46.238670652865515
+        },
+        {
+          "arm": "prdu_forced_original_c2_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 208,
+          "peak_cgroup_mib": 178.0703125,
+          "verified_products_s": 46.19891176347885
+        },
+        {
+          "arm": "prdu_forced_original_c0_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 101.078125,
+          "verified_products_s": 20.216974677822037
+        },
+        {
+          "arm": "prdu_forced_original_c1_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 97.26171875,
+          "verified_products_s": 20.192897219585852
+        },
+        {
+          "arm": "prdu_forced_original_c2_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 93.08984375,
+          "verified_products_s": 20.057137883822914
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 109.10546875,
+          "verified_products_s": 21.451598275610845
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 104.8828125,
+          "verified_products_s": 21.50995020590623
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 101.0234375,
+          "verified_products_s": 21.34010912621041
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 108.890625,
+          "verified_products_s": 20.916201183670942
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 101.2734375,
+          "verified_products_s": 21.328398150284773
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 101.2734375,
+          "verified_products_s": 21.37453039365602
+        },
+        {
+          "arm": "prdu_forced_original_c0_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 129.515625,
+          "verified_products_s": 23.75050394444842
+        },
+        {
+          "arm": "prdu_forced_original_c1_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 125.55859375,
+          "verified_products_s": 23.785784605616005
+        },
+        {
+          "arm": "prdu_forced_original_c2_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 121.546875,
+          "verified_products_s": 23.76331184827525
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 145.23828125,
+          "verified_products_s": 25.19705338039479
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 141.51171875,
+          "verified_products_s": 25.14891220721439
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 137.14453125,
+          "verified_products_s": 25.215427659086117
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_2",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 145.25,
+          "verified_products_s": 25.223961153655047
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 137.453125,
+          "verified_products_s": 25.263611416972672
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 137.35546875,
+          "verified_products_s": 25.235151059394738
+        },
+        {
+          "arm": "prdu_forced_original_c0_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 186.0078125,
+          "verified_products_s": 46.05647853979906
+        },
+        {
+          "arm": "prdu_forced_original_c1_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 181.7734375,
+          "verified_products_s": 46.28701122407537
+        },
+        {
+          "arm": "prdu_forced_original_c2_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 177.9140625,
+          "verified_products_s": 46.19806584799825
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 213.82421875,
+          "verified_products_s": 48.693881248011934
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 209.86328125,
+          "verified_products_s": 48.966861136394606
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 209.76171875,
+          "verified_products_s": 49.13613707555116
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 216,
+          "peak_cgroup_mib": 209.86328125,
+          "verified_products_s": 48.98710828843234
+        },
+        {
+          "arm": "prdu_forced_original_c0_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 101.01953125,
+          "verified_products_s": 20.227408330722856
+        },
+        {
+          "arm": "prdu_forced_original_c1_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 97.01953125,
+          "verified_products_s": 20.102080334724455
+        },
+        {
+          "arm": "prdu_forced_original_c2_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 92.96484375,
+          "verified_products_s": 20.140036636466604
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 109.24609375,
+          "verified_products_s": 21.48831039995299
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 105.203125,
+          "verified_products_s": 21.465423773960023
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 101.26171875,
+          "verified_products_s": 21.37379293495137
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 109.18359375,
+          "verified_products_s": 21.556397158929315
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 101.328125,
+          "verified_products_s": 21.46102867912603
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 101.30078125,
+          "verified_products_s": 21.342147898635673
+        },
+        {
+          "arm": "prdu_forced_original_c0_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 129.51953125,
+          "verified_products_s": 23.704105338260938
+        },
+        {
+          "arm": "prdu_forced_original_c1_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 125.5703125,
+          "verified_products_s": 23.78829249280301
+        },
+        {
+          "arm": "prdu_forced_original_c2_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 121.51953125,
+          "verified_products_s": 23.76521301556724
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 145.65625,
+          "verified_products_s": 25.18617943806965
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 141.1640625,
+          "verified_products_s": 24.99631453139785
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 137.2734375,
+          "verified_products_s": 25.186757121990635
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_2",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 145.60546875,
+          "verified_products_s": 25.201822013770663
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 137.40234375,
+          "verified_products_s": 25.301735521728585
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 137.51171875,
+          "verified_products_s": 25.258544142948374
+        },
+        {
+          "arm": "prdu_forced_original_c0_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 185.796875,
+          "verified_products_s": 45.976349359639215
+        },
+        {
+          "arm": "prdu_forced_original_c1_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 181.76953125,
+          "verified_products_s": 46.380062893490106
+        },
+        {
+          "arm": "prdu_forced_original_c2_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 177.86328125,
+          "verified_products_s": 46.04076601126822
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 217.84375,
+          "verified_products_s": 48.96821215676067
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 214.00390625,
+          "verified_products_s": 48.850371655891536
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 209.6484375,
+          "verified_products_s": 48.9817091436164
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_2",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 217.98828125,
+          "verified_products_s": 49.01606386976246
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 209.91015625,
+          "verified_products_s": 48.71386195999281
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 224,
+          "peak_cgroup_mib": 209.76171875,
+          "verified_products_s": 49.07689288421758
+        },
+        {
+          "arm": "prdu_forced_original_c0_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 101.26171875,
+          "verified_products_s": 20.187803485091827
+        },
+        {
+          "arm": "prdu_forced_original_c1_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 97.421875,
+          "verified_products_s": 20.151487270045592
+        },
+        {
+          "arm": "prdu_forced_original_c2_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 93.26171875,
+          "verified_products_s": 20.091299240309482
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 109.25390625,
+          "verified_products_s": 21.50263980958168
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 105.0703125,
+          "verified_products_s": 21.449865723327555
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 100.93359375,
+          "verified_products_s": 21.374234787946385
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 109.32421875,
+          "verified_products_s": 21.521613823960934
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 101.08203125,
+          "verified_products_s": 21.46202785301044
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 101.26171875,
+          "verified_products_s": 21.438124690459972
+        },
+        {
+          "arm": "prdu_forced_original_c0_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 129.515625,
+          "verified_products_s": 23.691339973574003
+        },
+        {
+          "arm": "prdu_forced_original_c1_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 125.515625,
+          "verified_products_s": 23.709905054525887
+        },
+        {
+          "arm": "prdu_forced_original_c2_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 121.58203125,
+          "verified_products_s": 23.735421523350826
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 145.60546875,
+          "verified_products_s": 25.12431372325549
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 141.640625,
+          "verified_products_s": 25.26359666057006
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 137.55078125,
+          "verified_products_s": 25.152882841100087
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_2",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 145.41796875,
+          "verified_products_s": 25.177436976628087
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 137.60546875,
+          "verified_products_s": 25.248627244806976
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 137.26171875,
+          "verified_products_s": 25.258573519008287
+        },
+        {
+          "arm": "prdu_forced_original_c0_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 186.02734375,
+          "verified_products_s": 46.32087678488513
+        },
+        {
+          "arm": "prdu_forced_original_c1_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 181.77734375,
+          "verified_products_s": 46.2370154053992
+        },
+        {
+          "arm": "prdu_forced_original_c2_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 177.7734375,
+          "verified_products_s": 46.2253826101948
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 217.94921875,
+          "verified_products_s": 47.95240847847675
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 213.84765625,
+          "verified_products_s": 48.716682660843944
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 209.953125,
+          "verified_products_s": 48.79985800397792
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_2",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 217.76171875,
+          "verified_products_s": 48.89523320751218
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 209.85546875,
+          "verified_products_s": 48.537069348294345
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 256,
+          "peak_cgroup_mib": 209.9921875,
+          "verified_products_s": 48.89614934338414
+        },
+        {
+          "arm": "prdu_forced_original_c0_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 101.234375,
+          "verified_products_s": 20.219964533219667
+        },
+        {
+          "arm": "prdu_forced_original_c1_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 97.0703125,
+          "verified_products_s": 20.095412280183346
+        },
+        {
+          "arm": "prdu_forced_original_c2_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 93.078125,
+          "verified_products_s": 20.056479975468285
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 109.33203125,
+          "verified_products_s": 21.572631014319214
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 105.0234375,
+          "verified_products_s": 21.421954828088992
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_0",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 101.26171875,
+          "verified_products_s": 21.30191220539302
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 109.26171875,
+          "verified_products_s": 21.490906980171594
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 101.01171875,
+          "verified_products_s": 21.426248766660503
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "threads": 1,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 101.26953125,
+          "verified_products_s": 21.38733190240663
+        },
+        {
+          "arm": "prdu_forced_original_c0_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 129.51953125,
+          "verified_products_s": 23.730912458797984
+        },
+        {
+          "arm": "prdu_forced_original_c1_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 125.33984375,
+          "verified_products_s": 23.745307420956202
+        },
+        {
+          "arm": "prdu_forced_original_c2_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 121.40625,
+          "verified_products_s": 23.75231570910644
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 145.19140625,
+          "verified_products_s": 25.134416854339136
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 141.234375,
+          "verified_products_s": 25.285910179106374
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_0",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 137.51171875,
+          "verified_products_s": 25.231513619601337
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_2",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 145.4140625,
+          "verified_products_s": 25.20667171978487
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 137.51171875,
+          "verified_products_s": 25.26552646707963
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "threads": 2,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 137.51171875,
+          "verified_products_s": 25.26968928878138
+        },
+        {
+          "arm": "prdu_forced_original_c0_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 185.75,
+          "verified_products_s": 46.22506040382714
+        },
+        {
+          "arm": "prdu_forced_original_c1_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 181.78125,
+          "verified_products_s": 46.20878031857364
+        },
+        {
+          "arm": "prdu_forced_original_c2_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 177.76953125,
+          "verified_products_s": 46.25580083686769
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 217.8359375,
+          "verified_products_s": 48.9916747680886
+        },
+        {
+          "arm": "prdu_auto_original_c1_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 213.87890625,
+          "verified_products_s": 48.79544920064501
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_0",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 209.9140625,
+          "verified_products_s": 49.04944002029673
+        },
+        {
+          "arm": "prdu_auto_original_c0_k13_2",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 217.81640625,
+          "verified_products_s": 48.897939875689794
+        },
+        {
+          "arm": "prdu_auto_original_c2_k13_2",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 209.875,
+          "verified_products_s": 49.22301563019622
+        },
+        {
+          "arm": "prdu_auto_shifted_c2_k13_2",
+          "bits": 32,
+          "threads": 4,
+          "cap_mib": 384,
+          "peak_cgroup_mib": 209.90625,
+          "verified_products_s": 49.074880201833075
+        }
+      ]
+    }
+  ]
+}
