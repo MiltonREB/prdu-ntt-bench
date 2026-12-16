@@ -1,0 +1,7 @@
+{
+  "status": "PASS_EXHAUSTIVE_QUOTIENTS",
+  "modulus": 998244353,
+  "checked": 998244353,
+  "mismatches": 0,
+  "wall_s": 2.101147327999996
+}
