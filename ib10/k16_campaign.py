@@ -16,19 +16,22 @@ reps = 3
 inner = 3
 rounds = 9 * inner
 
-prdu = [
+prdu_base = [
     ('prdu_auto_original_c0_k0', 32),
     ('prdu_auto_original_c1_k0', 32),
     ('prdu_auto_original_c2_k0', 32),
+    ('prdu_auto_shifted_c0_k0', 32),
+    ('prdu_auto_shifted_c2_k0', 32),
+]
+prdu_lazy = [
     ('prdu_auto_original_c0_k13_2', 32),
     ('prdu_auto_original_c1_k13_2', 32),
     ('prdu_auto_original_c2_k13_2', 32),
-    ('prdu_auto_shifted_c0_k0', 32),
-    ('prdu_auto_shifted_c2_k0', 32),
     ('prdu_auto_shifted_c0_k13_2', 32),
     ('prdu_auto_shifted_c1_k13_2', 32),
     ('prdu_auto_shifted_c2_k13_2', 32),
 ]
+prdu = prdu_base + (prdu_lazy if auto == 512 else [])
 external = [('hexl', 64), ('hexl_shared', 64), ('root_io', 64)]
 
 
@@ -53,7 +56,7 @@ for rep in range(reps):
                 assert len(x['samples']) == t and all(len(v) == rounds and min(v) > 0 for v in x['samples'])
                 if a.startswith('prdu_'):
                     assert x['isa'] == auto
-                expected_hits = 6 * inner if (auto == 512 and a.endswith('_k13_2')) else 0
+                expected_hits = 6 * inner if a.endswith('_k13_2') else 0
                 assert x['prefix_hits'] == [expected_hits] * t, (a, x['prefix_hits'], expected_hits)
                 rows.append(x)
                 with (p / 'results/raw.jsonl').open('a') as f:
