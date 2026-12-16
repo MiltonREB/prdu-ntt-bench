@@ -1,0 +1,30 @@
+{
+  "affinity": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "build_commit": "fbbadc3d57fb318eaa7a6f39647ab58ffda184b2",
+  "driver": {
+    "calibration": "d58b5f22cc4ad039db110098145dcd7687cec86868571363d64500c2f9b45c65",
+    "holdout": "f529165384d0fad9265b8671b326f3f8ebb7c6173166476e6205cdafb3902cf9"
+  },
+  "libs": {
+    "hexl": "3187d530d58267abd4602ae759b19608c972a7b199613fb694c02ce0a6fc7aa6",
+    "prdu_auto_original_c0_k13_0": "56bc8542f655cfd7fc3768dded3055a54561c1bf0c1c0327fe972dad87707fa4",
+    "prdu_auto_original_c0_k13_2": "b6137f783456bc5d13f2814938f087faebd519abd925f0191a1d7e39d861ea76",
+    "prdu_auto_original_c1_k13_0": "ac2e146035cc01900b0b7bb474de2cb6cb05853688e9441f0453cf7bdd8ea53a",
+    "prdu_auto_original_c2_k13_0": "68b20b9873f929da3b8a1d7ea14059aa37087fc337a0554735a4aea46219d83a",
+    "prdu_auto_original_c2_k13_2": "d5e23ed7d7abf8c5123cc414e49d1d731622ded0cd686bceaf5a709ded13dabd",
+    "prdu_auto_shifted_c2_k13_2": "732eb5e89cb0573d673d5bf0dbe08570d762e41df1bf59b14bcb579fb56f8f0c",
+    "prdu_forced_original_c0_k13_0": "93377a5020c4ca8fdecee82dc1561ba21419f57ed04e74ac633223f42f6919a5",
+    "prdu_forced_original_c1_k13_0": "f9e82ca721d3100326c9f01408b3c4c50e01819c328d7c391524cee9a052f807",
+    "prdu_forced_original_c2_k13_0": "0812c6fbd7194e4b321bed50f50eaa0a2e9218101e1d5c9e2e072a5c4488dde3"
+  },
+  "oracle": {
+    "calibration": "e2221e69caa2ccd540f0cbfc1655ba68e0759a51f4f8c5ecb0f5889d039f5bc7",
+    "holdout": "d477dbb2d13cbb3fbc036293dc525db07fc84913c0d83a379e1fbc47e787b8d6"
+  },
+  "plan_sha256": "b5f2ee6ab3a05095e9b87315c8738caf1650b7a2c7445040905f7c9d9bb7d0db"
+}

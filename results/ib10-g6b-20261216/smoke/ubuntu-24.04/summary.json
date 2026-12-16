@@ -1,0 +1,105 @@
+{
+  "holdout_groups": [
+    {
+      "arm": "prdu_auto_original_c0_k13_0",
+      "bits": 32,
+      "n": 4096,
+      "peak_mib": 1.28515625,
+      "product_us": 15.163,
+      "verified_products_s": 9135.506974959575
+    },
+    {
+      "arm": "prdu_auto_original_c0_k13_0",
+      "bits": 64,
+      "n": 4096,
+      "peak_mib": 1.38671875,
+      "product_us": 16.395,
+      "verified_products_s": 9022.149376719848
+    },
+    {
+      "arm": "hexl_shared",
+      "bits": 64,
+      "n": 4096,
+      "peak_mib": 1.6484375,
+      "product_us": 11.668,
+      "verified_products_s": 9380.002668089648
+    },
+    {
+      "arm": "hexl",
+      "bits": 64,
+      "n": 4096,
+      "peak_mib": 1.875,
+      "product_us": 11.587,
+      "verified_products_s": 9436.979327772506
+    },
+    {
+      "arm": "prdu_auto_original_c0_k13_0",
+      "bits": 32,
+      "n": 131072,
+      "peak_mib": 14.734375,
+      "product_us": 619.545,
+      "verified_products_s": 277.22247719845126
+    },
+    {
+      "arm": "prdu_auto_original_c0_k13_0",
+      "bits": 64,
+      "n": 131072,
+      "peak_mib": 19.26953125,
+      "product_us": 664.23,
+      "verified_products_s": 270.6229822237686
+    },
+    {
+      "arm": "hexl_shared",
+      "bits": 64,
+      "n": 131072,
+      "peak_mib": 30.625,
+      "product_us": 638.714,
+      "verified_products_s": 273.40300067083984
+    },
+    {
+      "arm": "hexl",
+      "bits": 64,
+      "n": 131072,
+      "peak_mib": 30.5390625,
+      "product_us": 659.145,
+      "verified_products_s": 271.3195681460698
+    },
+    {
+      "arm": "prdu_auto_original_c0_k13_0",
+      "bits": 32,
+      "n": 1048576,
+      "peak_mib": 109.3515625,
+      "product_us": 6981.659,
+      "verified_products_s": 31.73076829511837
+    },
+    {
+      "arm": "prdu_auto_original_c0_k13_0",
+      "bits": 64,
+      "n": 1048576,
+      "peak_mib": 145.50390625,
+      "product_us": 7932.874,
+      "verified_products_s": 29.998385486893095
+    },
+    {
+      "arm": "hexl_shared",
+      "bits": 64,
+      "n": 1048576,
+      "peak_mib": 237.5859375,
+      "product_us": 9203.822,
+      "verified_products_s": 29.254121796058108
+    },
+    {
+      "arm": "hexl",
+      "bits": 64,
+      "n": 1048576,
+      "peak_mib": 237.35546875,
+      "product_us": 9206.396,
+      "verified_products_s": 29.17406964086409
+    }
+  ],
+  "isa": 512,
+  "scope": "Three historical sizes, new operands, one worker, 384 MiB; diagnostic only; not G5/G6 approval",
+  "status": "PASS_G6B_SMOKE_ONLY",
+  "trials": 72,
+  "verified_timed_products": 648
+}
