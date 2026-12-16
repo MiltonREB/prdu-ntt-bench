@@ -1,0 +1,53 @@
+{
+  "source_run": 49724669220,
+  "source_branch": "ci/ib10-g6b-native-full",
+  "source_commit": "8575241",
+  "build_commit": "fbbadc3d57fb318eaa7a6f39647ab58ffda184b2",
+  "scope": "Independent audit of the two G6b full artifacts; count and loss decomposition; not a G6 or G5 pass",
+  "totals": {
+    "trials": 9072,
+    "exactness_confirmed": 8202,
+    "oom_with_cgroup_evidence": 870,
+    "viable_decisions": 42
+  },
+  "hosts": [
+    {
+      "leg": "ubuntu-22.04",
+      "host": "AMD EPYC 9V45",
+      "isa": 512,
+      "trials": 4536,
+      "exactness_confirmed": 4116,
+      "oom_killed": 420,
+      "decisions": 21,
+      "selector_internal_max_loss_pct": 5.473104902581493,
+      "best_prdu32_vs_catalog_max_gap_pct": 5.018119801160537,
+      "total_max_loss_pct": 8.376123234916555,
+      "internal_worst": {"n": 1048576, "cap_mib": 256},
+      "catalog_gap_worst": {"n": 4096, "cap_mib": 128}
+    },
+    {
+      "leg": "ubuntu-24.04",
+      "host": "Intel Xeon Platinum 8573C",
+      "isa": 512,
+      "trials": 4536,
+      "exactness_confirmed": 4086,
+      "oom_killed": 450,
+      "decisions": 21,
+      "selector_internal_max_loss_pct": 4.817501911707101,
+      "best_prdu32_vs_catalog_max_gap_pct": 7.1999046272911205,
+      "total_max_loss_pct": 10.273144587241811,
+      "internal_worst": {"n": 4096, "cap_mib": 512},
+      "catalog_gap_worst": {"n": 4096, "cap_mib": 160}
+    }
+  ],
+  "one_mib": {
+    "scenarios": 14,
+    "prdu_oracle_wins": 14,
+    "hexl_oracle_wins": 0
+  },
+  "notes": [
+    "Loss is decomposed as 1 - selected/best_PRDU_API32 (selector) and 1 - best_PRDU_API32/oracle (catalog gap); they are separate and should not be added as independent percentage gains.",
+    "All 42 selected decisions passed their replicas under the hard cap; OOM rows carry cgroup oom_kill/oom_group_kill evidence.",
+    "Both G6b full hosts exposed AVX-512; there is no AVX2-only full leg."
+  ]
+}
