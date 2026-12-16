@@ -1,0 +1,41 @@
+name: IB10-K13 AVX512 inverse prefix
+on:
+  push:
+    branches: ['ci/ib10-k13-avx512-prefix']
+    paths: ['ib10/**', '.github/workflows/ib10-k13-avx512-prefix.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential cmake patch unzip
+          python -m pip install numpy==2.3.5
+      - name: AVX512 prefix paired experiment
+        run: bash ib10/run_k13.sh "$RUNNER_TEMP/k13"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ib10-k13-prefix-evidence-${{ matrix.os }}
+          path: |
+            ${{ runner.temp }}/k13/*.log
+            ${{ runner.temp }}/k13/*.txt
+            ${{ runner.temp }}/k13/*.sha256
+            ${{ runner.temp }}/k13/results/
+            ${{ runner.temp }}/k13/*-results/
+          if-no-files-found: warn
