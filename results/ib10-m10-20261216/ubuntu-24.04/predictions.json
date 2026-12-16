@@ -1,0 +1,473 @@
+{
+  "unified": {
+    "128": {
+      "arm": "prdu_auto_original_c2_k13_0",
+      "bits": 32,
+      "threads": 1,
+      "required_mib": 106,
+      "predicted_peak_mib": 101.3359375,
+      "predicted_products_s": 23.10798203610866,
+      "source": "local calibration"
+    },
+    "144": {
+      "arm": "prdu_auto_original_c2_k13_2",
+      "bits": 32,
+      "threads": 2,
+      "required_mib": 144,
+      "predicted_peak_mib": 137.65625,
+      "predicted_products_s": 27.335283222526883,
+      "source": "M10 separate exact-cap boundary probes"
+    },
+    "160": {
+      "arm": "prdu_auto_original_c2_k13_2",
+      "bits": 32,
+      "threads": 2,
+      "required_mib": 142,
+      "predicted_peak_mib": 137.31640625,
+      "predicted_products_s": 27.949258019848507,
+      "source": "local calibration"
+    },
+    "180": {
+      "arm": "prdu_auto_original_c2_k13_2",
+      "bits": 32,
+      "threads": 2,
+      "required_mib": 142,
+      "predicted_peak_mib": 137.31640625,
+      "predicted_products_s": 27.949258019848507,
+      "source": "local calibration"
+    },
+    "184": {
+      "arm": "prdu_auto_original_c2_k13_2",
+      "bits": 32,
+      "threads": 2,
+      "required_mib": 142,
+      "predicted_peak_mib": 137.31640625,
+      "predicted_products_s": 27.949258019848507,
+      "source": "local calibration"
+    },
+    "188": {
+      "arm": "prdu_auto_original_c2_k13_2",
+      "bits": 32,
+      "threads": 2,
+      "required_mib": 142,
+      "predicted_peak_mib": 137.31640625,
+      "predicted_products_s": 27.949258019848507,
+      "source": "local calibration"
+    },
+    "192": {
+      "arm": "prdu_auto_original_c2_k13_2",
+      "bits": 32,
+      "threads": 2,
+      "required_mib": 142,
+      "predicted_peak_mib": 137.31640625,
+      "predicted_products_s": 27.949258019848507,
+      "source": "local calibration"
+    },
+    "208": {
+      "arm": "prdu_auto_original_c2_k13_2",
+      "bits": 32,
+      "threads": 2,
+      "required_mib": 208,
+      "predicted_peak_mib": 137.703125,
+      "predicted_products_s": 28.044505735053335,
+      "source": "M10 separate exact-cap boundary probes"
+    },
+    "212": {
+      "arm": "prdu_auto_original_c2_k13_2",
+      "bits": 32,
+      "threads": 4,
+      "required_mib": 212,
+      "predicted_peak_mib": 209.6171875,
+      "predicted_products_s": 55.01236453936697,
+      "source": "M10 separate exact-cap boundary probes",
+      "training_job": 153105137290,
+      "training_arm": "prdu_auto_original_c2_k13_2",
+      "distance": 0.6454541888568572
+    },
+    "216": {
+      "arm": "prdu_auto_original_c2_k13_2",
+      "bits": 32,
+      "threads": 4,
+      "required_mib": 214,
+      "predicted_peak_mib": 209.22265625,
+      "predicted_products_s": 54.12269428566065,
+      "source": "local slope and nearest M07 scaling",
+      "training_job": 153105137290,
+      "training_arm": "prdu_auto_original_c2_k13_2",
+      "distance": 0.6454541888568572
+    },
+    "224": {
+      "arm": "prdu_auto_original_c2_k13_2",
+      "bits": 32,
+      "threads": 4,
+      "required_mib": 214,
+      "predicted_peak_mib": 209.22265625,
+      "predicted_products_s": 54.12269428566065,
+      "source": "local slope and nearest M07 scaling",
+      "training_job": 153105137290,
+      "training_arm": "prdu_auto_original_c2_k13_2",
+      "distance": 0.6454541888568572
+    },
+    "256": {
+      "arm": "prdu_auto_original_c2_k13_2",
+      "bits": 32,
+      "threads": 4,
+      "required_mib": 214,
+      "predicted_peak_mib": 209.22265625,
+      "predicted_products_s": 54.12269428566065,
+      "source": "local slope and nearest M07 scaling",
+      "training_job": 153105137290,
+      "training_arm": "prdu_auto_original_c2_k13_2",
+      "distance": 0.6454541888568572
+    },
+    "384": {
+      "arm": "prdu_auto_original_c2_k13_2",
+      "bits": 32,
+      "threads": 4,
+      "required_mib": 214,
+      "predicted_peak_mib": 209.22265625,
+      "predicted_products_s": 54.12269428566065,
+      "source": "local slope and nearest M07 scaling",
+      "training_job": 153105137290,
+      "training_arm": "prdu_auto_original_c2_k13_2",
+      "distance": 0.6454541888568572
+    }
+  },
+  "m08": {
+    "128": {
+      "arm": "prdu_auto_original_c2_k13_0",
+      "bits": 32,
+      "threads": 1,
+      "required_mib": 106,
+      "predicted_peak_mib": 101.3359375,
+      "predicted_products_s": 23.10798203610866,
+      "source": "local calibration"
+    },
+    "144": {
+      "arm": "prdu_auto_original_c2_k13_0",
+      "bits": 32,
+      "threads": 1,
+      "required_mib": 106,
+      "predicted_peak_mib": 101.3359375,
+      "predicted_products_s": 23.10798203610866,
+      "source": "local calibration"
+    },
+    "160": {
+      "arm": "prdu_auto_original_c2_k13_2",
+      "bits": 32,
+      "threads": 2,
+      "required_mib": 142,
+      "predicted_peak_mib": 137.31640625,
+      "predicted_products_s": 27.949258019848507,
+      "source": "local calibration"
+    },
+    "180": {
+      "arm": "prdu_auto_original_c2_k13_2",
+      "bits": 32,
+      "threads": 2,
+      "required_mib": 142,
+      "predicted_peak_mib": 137.31640625,
+      "predicted_products_s": 27.949258019848507,
+      "source": "local calibration"
+    },
+    "184": {
+      "arm": "prdu_auto_original_c2_k13_2",
+      "bits": 32,
+      "threads": 2,
+      "required_mib": 142,
+      "predicted_peak_mib": 137.31640625,
+      "predicted_products_s": 27.949258019848507,
+      "source": "local calibration"
+    },
+    "188": {
+      "arm": "prdu_auto_original_c2_k13_2",
+      "bits": 32,
+      "threads": 2,
+      "required_mib": 142,
+      "predicted_peak_mib": 137.31640625,
+      "predicted_products_s": 27.949258019848507,
+      "source": "local calibration"
+    },
+    "192": {
+      "arm": "prdu_auto_original_c2_k13_2",
+      "bits": 32,
+      "threads": 2,
+      "required_mib": 142,
+      "predicted_peak_mib": 137.31640625,
+      "predicted_products_s": 27.949258019848507,
+      "source": "local calibration"
+    },
+    "208": {
+      "arm": "prdu_auto_original_c2_k13_2",
+      "bits": 32,
+      "threads": 2,
+      "required_mib": 142,
+      "predicted_peak_mib": 137.31640625,
+      "predicted_products_s": 27.949258019848507,
+      "source": "local calibration"
+    },
+    "212": {
+      "arm": "prdu_auto_original_c2_k13_2",
+      "bits": 32,
+      "threads": 2,
+      "required_mib": 142,
+      "predicted_peak_mib": 137.31640625,
+      "predicted_products_s": 27.949258019848507,
+      "source": "local calibration"
+    },
+    "216": {
+      "arm": "prdu_auto_original_c2_k13_2",
+      "bits": 32,
+      "threads": 4,
+      "required_mib": 214,
+      "predicted_peak_mib": 209.22265625,
+      "predicted_products_s": 54.12269428566065,
+      "source": "local slope and nearest M07 scaling",
+      "training_job": 153105137290,
+      "training_arm": "prdu_auto_original_c2_k13_2",
+      "distance": 0.6454541888568572
+    },
+    "224": {
+      "arm": "prdu_auto_original_c2_k13_2",
+      "bits": 32,
+      "threads": 4,
+      "required_mib": 214,
+      "predicted_peak_mib": 209.22265625,
+      "predicted_products_s": 54.12269428566065,
+      "source": "local slope and nearest M07 scaling",
+      "training_job": 153105137290,
+      "training_arm": "prdu_auto_original_c2_k13_2",
+      "distance": 0.6454541888568572
+    },
+    "256": {
+      "arm": "prdu_auto_original_c2_k13_2",
+      "bits": 32,
+      "threads": 4,
+      "required_mib": 214,
+      "predicted_peak_mib": 209.22265625,
+      "predicted_products_s": 54.12269428566065,
+      "source": "local slope and nearest M07 scaling",
+      "training_job": 153105137290,
+      "training_arm": "prdu_auto_original_c2_k13_2",
+      "distance": 0.6454541888568572
+    },
+    "384": {
+      "arm": "prdu_auto_original_c2_k13_2",
+      "bits": 32,
+      "threads": 4,
+      "required_mib": 214,
+      "predicted_peak_mib": 209.22265625,
+      "predicted_products_s": 54.12269428566065,
+      "source": "local slope and nearest M07 scaling",
+      "training_job": 153105137290,
+      "training_arm": "prdu_auto_original_c2_k13_2",
+      "distance": 0.6454541888568572
+    }
+  },
+  "historical_only": {
+    "128": {
+      "arm": "prdu_auto_original_c0_k13_0",
+      "bits": 32,
+      "threads": 1,
+      "required_mib": 114,
+      "predicted_peak_mib": 109.12109375,
+      "predicted_products_s": 22.39763587331739,
+      "source": "local calibration"
+    },
+    "144": {
+      "arm": "prdu_auto_original_c0_k13_0",
+      "bits": 32,
+      "threads": 1,
+      "required_mib": 114,
+      "predicted_peak_mib": 109.12109375,
+      "predicted_products_s": 22.39763587331739,
+      "source": "local calibration"
+    },
+    "160": {
+      "arm": "prdu_auto_original_c0_k13_0",
+      "bits": 32,
+      "threads": 2,
+      "required_mib": 150,
+      "predicted_peak_mib": 145.61328125,
+      "predicted_products_s": 27.325167862685788,
+      "source": "local calibration"
+    },
+    "180": {
+      "arm": "prdu_auto_original_c0_k13_0",
+      "bits": 32,
+      "threads": 2,
+      "required_mib": 150,
+      "predicted_peak_mib": 145.61328125,
+      "predicted_products_s": 27.325167862685788,
+      "source": "local calibration"
+    },
+    "184": {
+      "arm": "prdu_auto_original_c0_k13_0",
+      "bits": 32,
+      "threads": 2,
+      "required_mib": 150,
+      "predicted_peak_mib": 145.61328125,
+      "predicted_products_s": 27.325167862685788,
+      "source": "local calibration"
+    },
+    "188": {
+      "arm": "prdu_auto_original_c0_k13_0",
+      "bits": 32,
+      "threads": 2,
+      "required_mib": 150,
+      "predicted_peak_mib": 145.61328125,
+      "predicted_products_s": 27.325167862685788,
+      "source": "local calibration"
+    },
+    "192": {
+      "arm": "prdu_auto_original_c0_k13_0",
+      "bits": 32,
+      "threads": 2,
+      "required_mib": 150,
+      "predicted_peak_mib": 145.61328125,
+      "predicted_products_s": 27.325167862685788,
+      "source": "local calibration"
+    },
+    "208": {
+      "arm": "prdu_auto_original_c0_k13_0",
+      "bits": 32,
+      "threads": 2,
+      "required_mib": 150,
+      "predicted_peak_mib": 145.61328125,
+      "predicted_products_s": 27.325167862685788,
+      "source": "local calibration"
+    },
+    "212": {
+      "arm": "prdu_auto_original_c0_k13_0",
+      "bits": 32,
+      "threads": 2,
+      "required_mib": 150,
+      "predicted_peak_mib": 145.61328125,
+      "predicted_products_s": 27.325167862685788,
+      "source": "local calibration"
+    },
+    "216": {
+      "arm": "prdu_auto_original_c0_k13_0",
+      "bits": 32,
+      "threads": 2,
+      "required_mib": 150,
+      "predicted_peak_mib": 145.61328125,
+      "predicted_products_s": 27.325167862685788,
+      "source": "local calibration"
+    },
+    "224": {
+      "arm": "prdu_auto_original_c0_k13_0",
+      "bits": 32,
+      "threads": 4,
+      "required_mib": 223,
+      "predicted_peak_mib": 218.59765625,
+      "predicted_products_s": 53.115472837571566,
+      "source": "local slope and nearest M07 scaling",
+      "training_job": 153105137290,
+      "training_arm": "prdu_auto_original_c0_k13_0",
+      "distance": 0.4867410836569128
+    },
+    "256": {
+      "arm": "prdu_auto_original_c0_k13_0",
+      "bits": 32,
+      "threads": 4,
+      "required_mib": 223,
+      "predicted_peak_mib": 218.59765625,
+      "predicted_products_s": 53.115472837571566,
+      "source": "local slope and nearest M07 scaling",
+      "training_job": 153105137290,
+      "training_arm": "prdu_auto_original_c0_k13_0",
+      "distance": 0.4867410836569128
+    },
+    "384": {
+      "arm": "prdu_auto_original_c0_k13_0",
+      "bits": 32,
+      "threads": 4,
+      "required_mib": 223,
+      "predicted_peak_mib": 218.59765625,
+      "predicted_products_s": 53.115472837571566,
+      "source": "local slope and nearest M07 scaling",
+      "training_job": 153105137290,
+      "training_arm": "prdu_auto_original_c0_k13_0",
+      "distance": 0.4867410836569128
+    }
+  },
+  "boundary_shortlists": {
+    "128": [],
+    "144": [
+      {
+        "arm": "prdu_auto_original_c2_k13_0",
+        "threads": 1
+      },
+      {
+        "arm": "prdu_auto_original_c2_k13_2",
+        "threads": 2
+      },
+      {
+        "arm": "prdu_auto_original_c0_k13_2",
+        "threads": 2
+      },
+      {
+        "arm": "prdu_auto_original_c2_k13_0",
+        "threads": 2
+      },
+      {
+        "arm": "prdu_auto_original_c0_k13_0",
+        "threads": 2
+      }
+    ],
+    "160": [],
+    "180": [],
+    "184": [],
+    "188": [],
+    "192": [],
+    "208": [
+      {
+        "arm": "prdu_auto_original_c2_k13_2",
+        "threads": 2
+      },
+      {
+        "arm": "prdu_auto_original_c2_k13_2",
+        "threads": 4
+      },
+      {
+        "arm": "prdu_auto_original_c2_k13_0",
+        "threads": 4
+      },
+      {
+        "arm": "prdu_auto_shifted_c2_k13_2",
+        "threads": 4
+      },
+      {
+        "arm": "prdu_auto_original_c1_k13_0",
+        "threads": 4
+      }
+    ],
+    "212": [
+      {
+        "arm": "prdu_auto_original_c2_k13_2",
+        "threads": 2
+      },
+      {
+        "arm": "prdu_auto_original_c2_k13_2",
+        "threads": 4
+      },
+      {
+        "arm": "prdu_auto_original_c0_k13_2",
+        "threads": 4
+      },
+      {
+        "arm": "prdu_auto_original_c2_k13_0",
+        "threads": 4
+      },
+      {
+        "arm": "prdu_auto_original_c0_k13_0",
+        "threads": 4
+      }
+    ],
+    "216": [],
+    "224": [],
+    "256": [],
+    "384": []
+  }
+}
