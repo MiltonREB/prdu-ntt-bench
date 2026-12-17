@@ -1,0 +1,147 @@
+name: Vector16c lane contract on public R4A
+on:
+  push:
+    branches: ['ci/ib10-g6f-default-20261217']
+    paths: ['formal_algebra/f04/FormalAlgebra/NTTUnifiedR4Arithmetic.lean', '.github/workflows/ib10-veclean2.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: be67afe9da513770af88f600aae9240e0c9ca34e
+      - name: Pin public Lean and Mathlib versions
+        working-directory: formal_algebra/f04
+        run: |
+          echo 'leanprover/lean4:v4.34.1' > lean-toolchain
+          cat > lakefile.toml <<'TOML'
+          name = "nttFormal"
+          version = "0.1.0"
+          defaultTargets = ["FormalAlgebra"]
+          
+          [[require]]
+          name = "mathlib"
+          git = "https://github.com/leanprover-community/mathlib4"
+          rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
+          
+          [[lean_lib]]
+          name = "FormalAlgebra"
+          TOML
+          cat > lake-manifest.json <<'JSON'
+          {"version":"1.2.0","packagesDir":".lake/packages","packages":[{"url":"https://github.com/leanprover-community/mathlib4","type":"git","subDir":null,"scope":"","rev":"d13f23b723b8a846827a245b89c10fc7d3f11612","name":"mathlib","manifestFile":"lake-manifest.json","inputRev":"d13f23b723b8a846827a245b89c10fc7d3f11612","inherited":false,"configFile":"lakefile.lean"},{"url":"https://github.com/leanprover-community/plausible","type":"git","subDir":null,"scope":"leanprover-community","rev":"118aa17ee84656b8bd727fef7c458ee8c833385c","name":"plausible","manifestFile":"lake-manifest.json","inputRev":"main","inherited":true,"configFile":"lakefile.toml"},{"url":"https://github.com/leanprover-community/LeanSearchClient","type":"git","subDir":null,"scope":"leanprover-community","rev":"ddf04cf3949fa556442341e87d47f9f6e6074707","name":"LeanSearchClient","manifestFile":"lake-manifest.json","inputRev":"main","inherited":true,"configFile":"lakefile.toml"},{"url":"https://github.com/leanprover-community/import-graph","type":"git","subDir":null,"scope":"leanprover-community","rev":"e928b72544873815af278d38681b31c0293588e3","name":"importGraph","manifestFile":"lake-manifest.json","inputRev":"main","inherited":true,"configFile":"lakefile.toml"},{"url":"https://github.com/leanprover-community/ProofWidgets4","type":"git","subDir":null,"scope":"leanprover-community","rev":"106ff4fafc74ef4ac99d81dbf3ab399118f497a5","name":"proofwidgets","manifestFile":"lake-manifest.json","inputRev":"main","inherited":true,"configFile":"lakefile.lean"},{"url":"https://github.com/leanprover-community/aesop","type":"git","subDir":null,"scope":"leanprover-community","rev":"355695d523e41d0554926416cba2a2b3544fbbc9","name":"aesop","manifestFile":"lake-manifest.json","inputRev":"master","inherited":true,"configFile":"lakefile.toml"},{"url":"https://github.com/leanprover-community/quote4","type":"git","subDir":null,"scope":"leanprover-community","rev":"6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259","name":"Qq","manifestFile":"lake-manifest.json","inputRev":"master","inherited":true,"configFile":"lakefile.toml"},{"url":"https://github.com/leanprover-community/batteries","type":"git","subDir":null,"scope":"leanprover-community","rev":"f2effa3d803fda822b1f97b806c47cf2adfbcbc2","name":"batteries","manifestFile":"lake-manifest.json","inputRev":"main","inherited":true,"configFile":"lakefile.toml"},{"url":"https://github.com/leanprover/lean4-cli","type":"git","subDir":null,"scope":"leanprover","rev":"e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204","name":"Cli","manifestFile":"lake-manifest.json","inputRev":"v4.34.0","inherited":true,"configFile":"lakefile.toml"}],"name":"nttFormal","lakeDir":".lake","fixedToolchain":false}
+          JSON
+      - name: Record preflight
+        run: |
+          mkdir -p "$RUNNER_TEMP/r4a"
+          git rev-parse HEAD > "$RUNNER_TEMP/r4a/commit.txt"
+          uname -a > "$RUNNER_TEMP/r4a/host.txt"
+          df -h > "$RUNNER_TEMP/r4a/disk.txt"
+          cat formal_algebra/f04/lean-toolchain > "$RUNNER_TEMP/r4a/toolchain.txt"
+      - uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64
+        with:
+          lake-package-directory: formal_algebra/f04
+          auto-config: false
+          build: false
+          use-github-cache: false
+          use-mathlib-cache: true
+      - name: Confirm proof candidate
+        run: test "$(git hash-object formal_algebra/f04/FormalAlgebra/NTTUnifiedR4Arithmetic.lean)" = 444cd26a7c1a50e8683e3c4dbfb805267aeef4c6
+      - name: Check arithmetic module and axioms
+        working-directory: formal_algebra/f04
+        run: |
+          set -euo pipefail
+          src=FormalAlgebra/NTTUnifiedR4Arithmetic.lean
+          mkdir -p "$RUNNER_TEMP/r4a"
+          cp "$src" "$RUNNER_TEMP/r4a/Audit.lean"
+          cat >> "$RUNNER_TEMP/r4a/Audit.lean" <<'LEAN'
+
+          namespace PRDUFormalAlgebra.UnifiedR4
+          -- Unsigned minimum of a word and its wrapping subtraction.
+          def cutWord (x d : Nat) : Nat := min x ((x+B-d)%B)
+          theorem cutWord_eq (x d : Nat) (hx : x < B) (hd : d < B) :
+              cutWord x d = if d ≤ x then x-d else x := by
+            unfold cutWord
+            simp only [B] at *
+            simp only [min_def]
+            split_ifs <;> omega
+
+          def reduce16 (y : Nat) := cutWord (cutWord (cutWord y (4*P)) (2*P)) P
+          theorem reduce16_eq (y : Nat) (hy : y < B) : reduce16 y = y % P := by
+            unfold reduce16
+            have h1 : cutWord y (4*P) < B := lt_of_le_of_lt (min_le_left _ _) hy
+            have h2 : cutWord (cutWord y (4*P)) (2*P) < B := lt_of_le_of_lt (min_le_left _ _) h1
+            rw [cutWord_eq _ _ h2 (by decide), cutWord_eq _ _ h1 (by decide), cutWord_eq _ _ hy (by decide)]
+            simp only [P,B] at *
+            split_ifs <;> omega
+
+          theorem lowSub16 (a b : Nat) (h : b ≤ a) (hr : a-b < 2*P) :
+              (a%B + B - b%B)%B = a-b := by
+            simp only [P,B] at *
+            omega
+
+          def lane16 (x y : Nat) : Nat :=
+            let w := reduce16 y
+            let t := x * compactQuot w / B
+            cutWord ((x*w%B + B - t*P%B)%B) P
+
+          theorem lane16_exact (x y : Nat) (hx : x < B) (hy : y < B) :
+              lane16 x y = x*y % P := by
+            let w := reduce16 y
+            have hw : w < P := by
+              change reduce16 y < P
+              rw [reduce16_eq y hy]
+              exact Nat.mod_lt _ (by decide)
+            have h := lazyShoup_bounds x w hx hw
+            have hr : lazyShoupR x w < B := lt_trans h.2 (by decide)
+            change cutWord ((x*w%B+B-(x*compactQuot w/B)*P%B)%B) P = _
+            rw [compactQuot_exact w hw]
+            change cutWord ((x*w%B+B-lazyShoupQ x w*P%B)%B) P = _
+            rw [lowSub16 _ _ h.1 h.2]
+            change cutWord (lazyShoupR x w) P = _
+            rw [cutWord_eq _ _ hr (by decide)]
+            have hc := lazyShoup_congruent x w hx hw
+            have he : (x*w)%P = (x*y)%P := by
+              change (x*reduce16 y)%P = _
+              rw [reduce16_eq y hy, Nat.mul_mod x (y%P) P, Nat.mod_mod, ← Nat.mul_mod]
+            rw [← he, ← hc]
+            have hl := h.2
+            simp only [P] at hl ⊢
+            split <;> omega
+
+          theorem point16_exact (x y : Fin 16 → Nat)
+              (hx : ∀ i, x i < B) (hy : ∀ i, y i < B) :
+              (fun i => lane16 (x i) (y i)) = (fun i => x i*y i%P) := by
+            funext i
+            exact lane16_exact _ _ (hx i) (hy i)
+          end PRDUFormalAlgebra.UnifiedR4
+          LEAN
+          if grep -En '\b(sorry|admit|native_decide|axiom)\b' "$RUNNER_TEMP/r4a/Audit.lean"; then exit 1; fi
+          for t in cutWord_eq reduce16_eq lowSub16 lane16_exact point16_exact lazyWordBound lazyShoup_bounds lazyShoup_congruent lazyRed2_bound lazyRed2_congruent lazyButterfly_bounds lazyButterfly_congruent compactConstants compactQ0_eq compactQ0_bounds compactResidue_bound compactLowWord_eq compactQuot_exact compactQuot_word; do
+            printf '\n#print axioms PRDUFormalAlgebra.UnifiedR4.%s\n' "$t" >> "$RUNNER_TEMP/r4a/Audit.lean"
+          done
+          if grep -En '\b(sorry|admit|native_decide|axiom)\b' "$src"; then exit 1; fi
+          lean --version | tee "$RUNNER_TEMP/r4a/lean-version.txt"
+          lake --version | tee "$RUNNER_TEMP/r4a/lake-version.txt"
+          lake env lean "$RUNNER_TEMP/r4a/Audit.lean" 2>&1 | tee "$RUNNER_TEMP/r4a/lean.log"
+          python - "$RUNNER_TEMP/r4a/lean.log" <<'PY'
+          import re,sys
+          s=open(sys.argv[1]).read()
+          rows=re.findall(r"'PRDUFormalAlgebra\.UnifiedR4\.\w+' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",s)
+          assert len(rows)==19,(len(rows),s)
+          for row in rows:
+              assert set(x.strip() for x in row.split(',') if x.strip()) <= {'propext','Classical.choice','Quot.sound'},row
+          print('PASS_VECTOR_LANE_AXIOM_AUDIT: 19 targets')
+          PY
+          sha256sum "$src" "$RUNNER_TEMP/r4a/Audit.lean" > "$RUNNER_TEMP/r4a/sources.sha256"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: unified-r4a-lean-evidence
+          path: ${{ runner.temp }}/r4a/
+          if-no-files-found: warn
+
