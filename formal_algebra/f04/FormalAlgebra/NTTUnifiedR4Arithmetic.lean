@@ -36,6 +36,7 @@ theorem lazyShoup_bounds (x w : Nat) (hx : x < B) (hw : w < P) :
       _ = P * (B * q + s) + x * r := by rw [hq]
       _ = _ := by ring
   change q * P ≤ x * w ∧ x * w - q * P < 2 * P
+  simp only [P, B] at *
   omega
 
 theorem lazyShoup_congruent (x w : Nat) (hx : x < B) (hw : w < P) :
@@ -60,12 +61,14 @@ theorem lazyRed2_bound (r : Nat) (hr : r < 4 * P) :
 theorem lazyRed2_congruent (r : Nat) (hr : r < 4 * P) :
     lazyRed2 r % P = r % P := by
   unfold lazyRed2
+  simp only [P] at *
   split <;> omega
 
 /-- Exact unsigned-add and biased-subtraction ranges before min reduction. -/
 theorem lazyButterfly_bounds (u v : Nat) (hu : u < 2 * P) (hv : v < 2 * P) :
     u + v < B ∧ v ≤ u + 2 * P ∧ u + 2 * P - v < B ∧
     lazyRed2 (u + v) < 2 * P ∧ lazyRed2 (u + 2 * P - v) < 2 * P := by
+  simp only [P, B] at *
   refine ⟨by omega, by omega, by omega, lazyRed2_bound _ (by omega), lazyRed2_bound _ (by omega)⟩
 
 theorem lazyButterfly_congruent (u v : Nat) (hu : u < 2 * P) (hv : v < 2 * P) :
@@ -85,6 +88,7 @@ theorem compactConstants : M = 4 * B + C ∧ B * B = M * P + 932051910 := by dec
 
 theorem compactQ0_eq (w : Nat) : compactQ0 w = w * M / B := by
   unfold compactQ0
+  simp only [B, C, M] at *
   omega
 
 /-- K14: the reciprocal estimate is exact or one below the quotient. -/
@@ -93,12 +97,14 @@ theorem compactQ0_bounds (w : Nat) (hw : w < P) :
   have h := compactQ0_eq w
   have hd : B * (w * M / B) + w * M % B = w * M := Nat.div_add_mod _ _
   have hr : w * M % B < B := Nat.mod_lt _ (by decide)
+  simp only [P, B, M] at *
   omega
 
 theorem compactResidue_bound (w : Nat) (hw : w < P) :
     compactResidue w < 2 * P := by
   have h := compactQ0_bounds w hw
   unfold compactResidue
+  simp only [P, B] at *
   omega
 
 /-- The AVX2 low-word remainder (0 - q0*P modulo B) is the exact residual. -/
@@ -107,6 +113,7 @@ theorem compactLowWord_eq (w : Nat) (hw : w < P) :
   have h := compactQ0_bounds w hw
   have hr := compactResidue_bound w hw
   unfold compactResidue at *
+  simp only [P, B] at *
   omega
 
 theorem compactQuot_exact (w : Nat) (hw : w < P) :
@@ -115,11 +122,13 @@ theorem compactQuot_exact (w : Nat) (hw : w < P) :
   have hr := compactResidue_bound w hw
   unfold compactQuot compactResidue
   unfold compactResidue at hr
+  simp only [P, B] at *
   split <;> omega
 
 theorem compactQuot_word (w : Nat) (hw : w < P) :
     compactQuot w < B := by
   rw [compactQuot_exact w hw]
+  simp only [P, B] at *
   omega
 
 end PRDUFormalAlgebra.UnifiedR4
