@@ -69,7 +69,7 @@ theorem lazyButterfly_bounds (u v : Nat) (hu : u < 2 * P) (hv : v < 2 * P) :
     u + v < B ∧ v ≤ u + 2 * P ∧ u + 2 * P - v < B ∧
     lazyRed2 (u + v) < 2 * P ∧ lazyRed2 (u + 2 * P - v) < 2 * P := by
   simp only [P, B] at *
-  refine ⟨by omega, by omega, by omega, lazyRed2_bound _ (by omega), lazyRed2_bound _ (by omega)⟩
+  refine ⟨by omega, by omega, by omega, lazyRed2_bound _ (by unfold P; omega), lazyRed2_bound _ (by unfold P; omega)⟩
 
 theorem lazyButterfly_congruent (u v : Nat) (hu : u < 2 * P) (hv : v < 2 * P) :
     lazyRed2 (u + v) % P = (u + v) % P ∧
