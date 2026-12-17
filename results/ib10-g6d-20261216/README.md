@@ -122,3 +122,42 @@ the 4,096/512 engine gap (≈0.5 pp on 9V45, up to ~2.2 pp on Xeon 8573C);
 **G6g** scale beyond four workers only on ≥8-core hardware with real 8/16/32/64
 measurements, p95 latency and products/s/GiB; then G7–G9. Keep aggregate and
 equal-worker metrics separate in every report.
+
+## Hybrid control, sensitivity and G6e diagnostic (2026-12-17 audit)
+
+The attached `Estado_G6_2026-12-17.md` and `Verificacion_G6.zip` were checked
+against the G6d archives. Running `verificar_g6.py` on the two original ZIPs
+reproduces the supplied `verificacion.csv` **byte-for-byte** (SHA-256
+`3b4df217…88bd`), including the 350 full decisions and 1,750 leave-one-replica
+recalculations.
+
+- **Hybrid control** (`hybrid_control`, external candidates selectable) passes
+  G5 on both hosts: EPYC 9V45 0.00% median / **4.76%** max; EPYC 9V74 0.35% /
+  2.61%. The worst gap falls from 10.11% to 4.76% (52.9% relative reduction).
+  It uses **HEXL in 14 of 70 scenarios** (all on 9V45), PRDU in 56. Relative to
+  `balanced_prdu32`: 13 improvements, 1 regression, 56 unchanged; median gain
+  over the 14 modified scenarios is **3.79%**. **This is an external-control
+  result, not a PRDU-only G5 pass.**
+- **Leave-one-replica sensitivity** reproduces exactly: EPYC 9V45 max becomes
+  6.34% (omit 0), 3.80% (1), 7.58% (2), 4.33% (3), 6.03% (4); EPYC 9V74 stays
+  ≤2.61%. All three favorable/negative flips on 9V45 are the **16,384/160**
+  scenario. Subsets overlap; this is not a probability of passing.
+- **4096/512 distance:** current 23,603.58 products/s, G5 requires at least
+  23,724.17 (5% below the HEXL oracle 24,972.80), i.e. **+0.51%**. Margin for
+  run-to-run variation is still missing.
+- **G6e diagnostic (4096 with 224 MiB):** the totals in the narrative reproduce
+  from G6d raw: selected 22,083.94/s → 45.28 µs/product (181.13 µs per 4),
+  best API32 23,536.92/s → 42.49 µs (169.95 per 4), HEXL 24,566.84/s →
+  40.70 µs (162.82 per 4). Sample-derived calculation medians are ≈32.98 /
+  32.96 / 25.23 µs; the report's 33.44 / 33.46 / 25.87 µs are consistent with a
+  slightly different per-sample aggregation. Thus the two PRDU variants have
+  nearly identical calculation time; the selected one loses **≈2.8 µs/product
+  in outside-calculation overhead** versus the best API32. HEXL's calculation
+  is ≈7.5 µs faster, partly offset by PRDU's lower overhead. The 3,360-record
+  G6e diagnostic file and its script were **not attached**; only the summary
+  table was available, so the exact 3,360-record decomposition still needs its
+  own archive if it is to be audited independently.
+
+Verified: the project is technically viable and the memory-capacity advantage
+is real; **G6 is still pending** (PRDU-only fails EPYC 9V45; no AVX2 G6d leg;
+no SEAL/OpenFHE/IBM; no >4 workers; R4A unverified).
