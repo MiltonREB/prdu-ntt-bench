@@ -89,3 +89,10 @@ not a G6 gate**. R4A is now PASS on the public branch: run 49972737299,
 - **R4A** is now verified separately: run 49972737299, commit `be67afe`,
   `PASS_R4A_LEAN_AXIOM_AUDIT: 14 targets`; 14 scalar contracts, R4B/NT08
   pending. See `analysis/ib10-r4a-20261217` (`237413e`).
+- **G6e calibration at 9V74 16,384/192:** baseline K13_0 cal 3,747.24 /
+  K13_2 3,765.03; holdout 3,788.90 / 3,789.62. Profile K13_0 cal 3,639.56 /
+  K13_2 3,697.22; holdout 3,491.26 / 3,742.44. Profile calibration spreads:
+  K13_0 32.09% vs K13_2 52.34% (CV 11.21% vs 20.37%): K13_0 has lower
+  dispersion yet loses the holdout, so a naive dispersion penalty would pick
+  the worse arm. This reinforces using **recalibration-on-tie** with
+  precommitted thresholds rather than a simple stability penalty.
