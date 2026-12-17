@@ -1,0 +1,4789 @@
+{
+  "counts": {
+    "calibration": 910,
+    "fresh": 560,
+    "holdout": 910
+  },
+  "isa": 512,
+  "policies": {
+    "balanced": {
+      "eligible": 14,
+      "evaluations": [
+        {
+          "best_prdu32": {
+            "key": [
+              4096,
+              128,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.87890625,
+            "product_us": 49.8405,
+            "verified_products_s": 17333.26887925202
+          },
+          "cap_mib": 128,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 1.7692714584301439,
+          "n": 4096,
+          "oracle": {
+            "key": [
+              4096,
+              128,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.87890625,
+            "product_us": 49.8405,
+            "verified_products_s": 17333.26887925202
+          },
+          "prediction": {
+            "key": [
+              4096,
+              128,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 1.7734375,
+            "product_us": 55.4815,
+            "verified_products_s": 17031.823844577037
+          },
+          "regret_pct": 1.7692714584301439,
+          "selected": {
+            "key": [
+              4096,
+              128,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 1.9296875,
+            "product_us": 54.326,
+            "verified_products_s": 17026.59630015846
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              4096,
+              160,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 51.0485,
+            "verified_products_s": 17348.778886921624
+          },
+          "cap_mib": 160,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 1.966178876430269,
+          "n": 4096,
+          "oracle": {
+            "key": [
+              4096,
+              160,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 51.0485,
+            "verified_products_s": 17348.778886921624
+          },
+          "prediction": {
+            "key": [
+              4096,
+              160,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 2.18359375,
+            "product_us": 55.4955,
+            "verified_products_s": 16818.582852193387
+          },
+          "regret_pct": 1.966178876430269,
+          "selected": {
+            "key": [
+              4096,
+              160,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 1.9140625,
+            "product_us": 55.498,
+            "verified_products_s": 17007.670861128376
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              4096,
+              192,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 51.054,
+            "verified_products_s": 17275.51955945122
+          },
+          "cap_mib": 192,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 1.431755089414477,
+          "n": 4096,
+          "oracle": {
+            "key": [
+              4096,
+              192,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 51.054,
+            "verified_products_s": 17275.51955945122
+          },
+          "prediction": {
+            "key": [
+              4096,
+              192,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 1.80859375,
+            "product_us": 55.53,
+            "verified_products_s": 16998.772712219583
+          },
+          "regret_pct": 1.431755089414477,
+          "selected": {
+            "key": [
+              4096,
+              192,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 1.90234375,
+            "product_us": 55.481,
+            "verified_products_s": 17028.17642893598
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              4096,
+              224,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.83203125,
+            "product_us": 50.978,
+            "verified_products_s": 17330.67419812836
+          },
+          "cap_mib": 224,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 2.2162574961557047,
+          "n": 4096,
+          "oracle": {
+            "key": [
+              4096,
+              224,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.83203125,
+            "product_us": 50.978,
+            "verified_products_s": 17330.67419812836
+          },
+          "prediction": {
+            "key": [
+              4096,
+              224,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 1.84375,
+            "product_us": 55.482,
+            "verified_products_s": 16873.82450083536
+          },
+          "regret_pct": 2.2162574961557047,
+          "selected": {
+            "key": [
+              4096,
+              224,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 1.90625,
+            "product_us": 55.2835,
+            "verified_products_s": 16946.581832078016
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              4096,
+              256,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 50.973,
+            "verified_products_s": 17385.841246164942
+          },
+          "cap_mib": 256,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 2.286259881589736,
+          "n": 4096,
+          "oracle": {
+            "key": [
+              4096,
+              256,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 50.973,
+            "verified_products_s": 17385.841246164942
+          },
+          "prediction": {
+            "key": [
+              4096,
+              256,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 1.8203125,
+            "product_us": 55.4125,
+            "verified_products_s": 17041.095026684226
+          },
+          "regret_pct": 2.286259881589736,
+          "selected": {
+            "key": [
+              4096,
+              256,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 1.91796875,
+            "product_us": 55.4575,
+            "verified_products_s": 16988.35573267699
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              4096,
+              384,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 50.9675,
+            "verified_products_s": 17388.047658899828
+          },
+          "cap_mib": 384,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 2.1697220342439594,
+          "n": 4096,
+          "oracle": {
+            "key": [
+              4096,
+              384,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 50.9675,
+            "verified_products_s": 17388.047658899828
+          },
+          "prediction": {
+            "key": [
+              4096,
+              384,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 1.79296875,
+            "product_us": 55.4535,
+            "verified_products_s": 16955.9137528969
+          },
+          "regret_pct": 2.1697220342439594,
+          "selected": {
+            "key": [
+              4096,
+              384,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 1.8359375,
+            "product_us": 55.444,
+            "verified_products_s": 17010.775357519837
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              4096,
+              512,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.8359375,
+            "product_us": 50.996,
+            "verified_products_s": 17336.90749734083
+          },
+          "cap_mib": 512,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 1.6363390599219874,
+          "n": 4096,
+          "oracle": {
+            "key": [
+              4096,
+              512,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.8359375,
+            "product_us": 50.996,
+            "verified_products_s": 17336.90749734083
+          },
+          "prediction": {
+            "key": [
+              4096,
+              512,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 1.75,
+            "product_us": 55.456,
+            "verified_products_s": 16962.267553620495
+          },
+          "regret_pct": 1.6363390599219874,
+          "selected": {
+            "key": [
+              4096,
+              512,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 1.83203125,
+            "product_us": 55.4575,
+            "verified_products_s": 17053.2169081793
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              16384,
+              128,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 5.02734375,
+            "product_us": 226.7705,
+            "verified_products_s": 4306.086431886474
+          },
+          "cap_mib": 128,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 2.3842020740757364,
+          "n": 16384,
+          "oracle": {
+            "key": [
+              16384,
+              128,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 5.02734375,
+            "product_us": 226.7705,
+            "verified_products_s": 4306.086431886474
+          },
+          "prediction": {
+            "key": [
+              16384,
+              128,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 4.7421875,
+            "product_us": 254.5365,
+            "verified_products_s": 4192.0200793103995
+          },
+          "regret_pct": 2.3842020740757364,
+          "selected": {
+            "key": [
+              16384,
+              128,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 4.8671875,
+            "product_us": 248.592,
+            "verified_products_s": 4203.420629865943
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              16384,
+              160,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 5.03515625,
+            "product_us": 226.9055,
+            "verified_products_s": 4314.80376811813
+          },
+          "cap_mib": 160,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 2.379382683961795,
+          "n": 16384,
+          "oracle": {
+            "key": [
+              16384,
+              160,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 5.03515625,
+            "product_us": 226.9055,
+            "verified_products_s": 4314.80376811813
+          },
+          "prediction": {
+            "key": [
+              16384,
+              160,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 4.74609375,
+            "product_us": 253.317,
+            "verified_products_s": 4180.493018315378
+          },
+          "regret_pct": 2.379382683961795,
+          "selected": {
+            "key": [
+              16384,
+              160,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 4.890625,
+            "product_us": 249.5285,
+            "verified_products_s": 4212.138074412596
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              16384,
+              192,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.97265625,
+            "product_us": 227.2015,
+            "verified_products_s": 4291.65983118011
+          },
+          "cap_mib": 192,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 1.8939378766260284,
+          "n": 16384,
+          "oracle": {
+            "key": [
+              16384,
+              192,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.97265625,
+            "product_us": 227.2015,
+            "verified_products_s": 4291.65983118011
+          },
+          "prediction": {
+            "key": [
+              16384,
+              192,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 4.72265625,
+            "product_us": 252.392,
+            "verified_products_s": 4189.640041402372
+          },
+          "regret_pct": 1.8939378766260284,
+          "selected": {
+            "key": [
+              16384,
+              192,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 4.82421875,
+            "product_us": 248.0715,
+            "verified_products_s": 4210.378460101445
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              16384,
+              224,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.98828125,
+            "product_us": 227.445,
+            "verified_products_s": 4301.404811927796
+          },
+          "cap_mib": 224,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 2.6456600345532766,
+          "n": 16384,
+          "oracle": {
+            "key": [
+              16384,
+              224,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.98828125,
+            "product_us": 227.445,
+            "verified_products_s": 4301.404811927796
+          },
+          "prediction": {
+            "key": [
+              16384,
+              224,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 4.74609375,
+            "product_us": 253.745,
+            "verified_products_s": 4192.592501364886
+          },
+          "regret_pct": 2.6456600345532766,
+          "selected": {
+            "key": [
+              16384,
+              224,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 4.828125,
+            "product_us": 248.534,
+            "verified_products_s": 4187.604263894271
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              16384,
+              256,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.9921875,
+            "product_us": 226.33,
+            "verified_products_s": 4311.578366439968
+          },
+          "cap_mib": 256,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 2.280616406345981,
+          "n": 16384,
+          "oracle": {
+            "key": [
+              16384,
+              256,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.9921875,
+            "product_us": 226.33,
+            "verified_products_s": 4311.578366439968
+          },
+          "prediction": {
+            "key": [
+              16384,
+              256,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 4.8125,
+            "product_us": 254.175,
+            "verified_products_s": 4174.031670668205
+          },
+          "regret_pct": 2.280616406345981,
+          "selected": {
+            "key": [
+              16384,
+              256,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 4.82421875,
+            "product_us": 248.1325,
+            "verified_products_s": 4213.247802842474
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              16384,
+              384,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.96875,
+            "product_us": 227.259,
+            "verified_products_s": 4316.087207980733
+          },
+          "cap_mib": 384,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 2.8164287240731722,
+          "n": 16384,
+          "oracle": {
+            "key": [
+              16384,
+              384,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.96875,
+            "product_us": 227.259,
+            "verified_products_s": 4316.087207980733
+          },
+          "prediction": {
+            "key": [
+              16384,
+              384,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 4.74609375,
+            "product_us": 251.848,
+            "verified_products_s": 4179.364994828761
+          },
+          "regret_pct": 2.8164287240731722,
+          "selected": {
+            "key": [
+              16384,
+              384,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 4.83203125,
+            "product_us": 248.7045,
+            "verified_products_s": 4194.527688099116
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              16384,
+              512,
+              4,
+              "prdu_auto_original_c0_k13_2",
+              32
+            ],
+            "peak_mib": 4.87890625,
+            "product_us": 247.5565,
+            "verified_products_s": 4221.25620597948
+          },
+          "cap_mib": 512,
+          "catalog_gap_pct": 0.5783516744961137,
+          "internal_regret_pct": 0.22861561199259972,
+          "n": 16384,
+          "oracle": {
+            "key": [
+              16384,
+              512,
+              4,
+              "hexl_shared",
+              64
+            ],
+            "peak_mib": 6.6640625,
+            "product_us": 216.4395,
+            "verified_products_s": 4245.811930374758
+          },
+          "prediction": {
+            "key": [
+              16384,
+              512,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 4.74609375,
+            "product_us": 253.715,
+            "verified_products_s": 4176.496539497084
+          },
+          "regret_pct": 0.8056450842685914,
+          "selected": {
+            "key": [
+              16384,
+              512,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 4.80859375,
+            "product_us": 250.056,
+            "verified_products_s": 4211.605755270404
+          },
+          "status": "PASS"
+        }
+      ],
+      "external_choices": 0,
+      "max_pct": 2.8164287240731722,
+      "median_pct": 2.1929897651998322,
+      "passes": 14,
+      "thresholds_met": false
+    },
+    "blocked": {
+      "eligible": 14,
+      "evaluations": [
+        {
+          "best_prdu32": {
+            "key": [
+              4096,
+              128,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.87890625,
+            "product_us": 49.8405,
+            "verified_products_s": 17333.26887925202
+          },
+          "cap_mib": 128,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 1.5021493829191046,
+          "n": 4096,
+          "oracle": {
+            "key": [
+              4096,
+              128,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.87890625,
+            "product_us": 49.8405,
+            "verified_products_s": 17333.26887925202
+          },
+          "prediction": {
+            "blocked_score": 1.0294395118753044,
+            "key": [
+              4096,
+              128,
+              4,
+              "prdu_auto_original_c0_k13_2",
+              32
+            ],
+            "peak_mib": 2.07421875,
+            "product_us": 54.935,
+            "verified_products_s": 17053.681816478602
+          },
+          "regret_pct": 1.5021493829191046,
+          "selected": {
+            "key": [
+              4096,
+              128,
+              4,
+              "prdu_auto_original_c0_k13_2",
+              32
+            ],
+            "peak_mib": 1.8828125,
+            "product_us": 53.722,
+            "verified_products_s": 17072.897287742628
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              4096,
+              160,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 51.0485,
+            "verified_products_s": 17348.778886921624
+          },
+          "cap_mib": 160,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 2.1941961371950147,
+          "n": 4096,
+          "oracle": {
+            "key": [
+              4096,
+              160,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 51.0485,
+            "verified_products_s": 17348.778886921624
+          },
+          "prediction": {
+            "blocked_score": 1.0252144930319071,
+            "key": [
+              4096,
+              160,
+              4,
+              "prdu_auto_original_c0_k13_2",
+              32
+            ],
+            "peak_mib": 1.796875,
+            "product_us": 54.9285,
+            "verified_products_s": 16962.761884429026
+          },
+          "regret_pct": 2.1941961371950147,
+          "selected": {
+            "key": [
+              4096,
+              160,
+              4,
+              "prdu_auto_original_c0_k13_2",
+              32
+            ],
+            "peak_mib": 1.85546875,
+            "product_us": 54.2645,
+            "verified_products_s": 16968.112650734285
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              4096,
+              192,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 51.054,
+            "verified_products_s": 17275.51955945122
+          },
+          "cap_mib": 192,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 1.302665934474967,
+          "n": 4096,
+          "oracle": {
+            "key": [
+              4096,
+              192,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 51.054,
+            "verified_products_s": 17275.51955945122
+          },
+          "prediction": {
+            "blocked_score": 1.0248029868144026,
+            "key": [
+              4096,
+              192,
+              4,
+              "prdu_auto_original_c0_k13_2",
+              32
+            ],
+            "peak_mib": 1.9375,
+            "product_us": 54.7555,
+            "verified_products_s": 17031.642544617287
+          },
+          "regret_pct": 1.302665934474967,
+          "selected": {
+            "key": [
+              4096,
+              192,
+              4,
+              "prdu_auto_original_c0_k13_2",
+              32
+            ],
+            "peak_mib": 1.91015625,
+            "product_us": 54.8535,
+            "verified_products_s": 17050.477251146687
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              4096,
+              224,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.83203125,
+            "product_us": 50.978,
+            "verified_products_s": 17330.67419812836
+          },
+          "cap_mib": 224,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 1.7086067025509077,
+          "n": 4096,
+          "oracle": {
+            "key": [
+              4096,
+              224,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.83203125,
+            "product_us": 50.978,
+            "verified_products_s": 17330.67419812836
+          },
+          "prediction": {
+            "blocked_score": 1.0259471993430112,
+            "key": [
+              4096,
+              224,
+              4,
+              "prdu_auto_original_c0_k13_2",
+              32
+            ],
+            "peak_mib": 1.875,
+            "product_us": 54.9355,
+            "verified_products_s": 17011.97711709507
+          },
+          "regret_pct": 1.7086067025509077,
+          "selected": {
+            "key": [
+              4096,
+              224,
+              4,
+              "prdu_auto_original_c0_k13_2",
+              32
+            ],
+            "peak_mib": 1.8203125,
+            "product_us": 54.7685,
+            "verified_products_s": 17034.561137181878
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              4096,
+              256,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 50.973,
+            "verified_products_s": 17385.841246164942
+          },
+          "cap_mib": 256,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 2.286259881589736,
+          "n": 4096,
+          "oracle": {
+            "key": [
+              4096,
+              256,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 50.973,
+            "verified_products_s": 17385.841246164942
+          },
+          "prediction": {
+            "blocked_score": 1.0262137247748602,
+            "key": [
+              4096,
+              256,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 1.8203125,
+            "product_us": 55.4125,
+            "verified_products_s": 17041.095026684226
+          },
+          "regret_pct": 2.286259881589736,
+          "selected": {
+            "key": [
+              4096,
+              256,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 1.91796875,
+            "product_us": 55.4575,
+            "verified_products_s": 16988.35573267699
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              4096,
+              384,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 50.9675,
+            "verified_products_s": 17388.047658899828
+          },
+          "cap_mib": 384,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 1.7594179476654648,
+          "n": 4096,
+          "oracle": {
+            "key": [
+              4096,
+              384,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 50.9675,
+            "verified_products_s": 17388.047658899828
+          },
+          "prediction": {
+            "blocked_score": 1.0303815186058647,
+            "key": [
+              4096,
+              384,
+              4,
+              "prdu_auto_original_c0_k13_2",
+              32
+            ],
+            "peak_mib": 1.796875,
+            "product_us": 54.348,
+            "verified_products_s": 17098.597423426603
+          },
+          "regret_pct": 1.7594179476654648,
+          "selected": {
+            "key": [
+              4096,
+              384,
+              4,
+              "prdu_auto_original_c0_k13_2",
+              32
+            ],
+            "peak_mib": 1.90625,
+            "product_us": 54.8455,
+            "verified_products_s": 17082.11922764052
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              4096,
+              512,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.8359375,
+            "product_us": 50.996,
+            "verified_products_s": 17336.90749734083
+          },
+          "cap_mib": 512,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 1.845857817668095,
+          "n": 4096,
+          "oracle": {
+            "key": [
+              4096,
+              512,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.8359375,
+            "product_us": 50.996,
+            "verified_products_s": 17336.90749734083
+          },
+          "prediction": {
+            "blocked_score": 1.0281381708634822,
+            "key": [
+              4096,
+              512,
+              4,
+              "prdu_auto_original_c0_k13_2",
+              32
+            ],
+            "peak_mib": 2.0703125,
+            "product_us": 54.914,
+            "verified_products_s": 17085.669778900516
+          },
+          "regret_pct": 1.845857817668095,
+          "selected": {
+            "key": [
+              4096,
+              512,
+              4,
+              "prdu_auto_original_c0_k13_2",
+              32
+            ],
+            "peak_mib": 1.83984375,
+            "product_us": 54.828,
+            "verified_products_s": 17016.89283495928
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              16384,
+              128,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 5.02734375,
+            "product_us": 226.7705,
+            "verified_products_s": 4306.086431886474
+          },
+          "cap_mib": 128,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 2.116803314226834,
+          "n": 16384,
+          "oracle": {
+            "key": [
+              16384,
+              128,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 5.02734375,
+            "product_us": 226.7705,
+            "verified_products_s": 4306.086431886474
+          },
+          "prediction": {
+            "blocked_score": 1.0267200893031383,
+            "key": [
+              16384,
+              128,
+              4,
+              "prdu_auto_original_c0_k13_2",
+              32
+            ],
+            "peak_mib": 4.7421875,
+            "product_us": 251.7595,
+            "verified_products_s": 4205.830849982497
+          },
+          "regret_pct": 2.116803314226834,
+          "selected": {
+            "key": [
+              16384,
+              128,
+              4,
+              "prdu_auto_original_c0_k13_2",
+              32
+            ],
+            "peak_mib": 4.8125,
+            "product_us": 246.492,
+            "verified_products_s": 4214.935051582829
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              16384,
+              160,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 5.03515625,
+            "product_us": 226.9055,
+            "verified_products_s": 4314.80376811813
+          },
+          "cap_mib": 160,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 2.0700706189929585,
+          "n": 16384,
+          "oracle": {
+            "key": [
+              16384,
+              160,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 5.03515625,
+            "product_us": 226.9055,
+            "verified_products_s": 4314.80376811813
+          },
+          "prediction": {
+            "blocked_score": 1.0257182783325318,
+            "key": [
+              16384,
+              160,
+              4,
+              "prdu_auto_original_c0_k13_2",
+              32
+            ],
+            "peak_mib": 4.8828125,
+            "product_us": 250.352,
+            "verified_products_s": 4209.4530283506665
+          },
+          "regret_pct": 2.0700706189929585,
+          "selected": {
+            "key": [
+              16384,
+              160,
+              4,
+              "prdu_auto_original_c0_k13_2",
+              32
+            ],
+            "peak_mib": 4.83203125,
+            "product_us": 246.295,
+            "verified_products_s": 4225.484283047116
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              16384,
+              192,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.97265625,
+            "product_us": 227.2015,
+            "verified_products_s": 4291.65983118011
+          },
+          "cap_mib": 192,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 1.816489021805845,
+          "n": 16384,
+          "oracle": {
+            "key": [
+              16384,
+              192,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.97265625,
+            "product_us": 227.2015,
+            "verified_products_s": 4291.65983118011
+          },
+          "prediction": {
+            "blocked_score": 1.0252425757714747,
+            "key": [
+              16384,
+              192,
+              4,
+              "prdu_auto_original_c0_k13_2",
+              32
+            ],
+            "peak_mib": 4.74609375,
+            "product_us": 247.875,
+            "verified_products_s": 4205.653230310406
+          },
+          "regret_pct": 1.816489021805845,
+          "selected": {
+            "key": [
+              16384,
+              192,
+              4,
+              "prdu_auto_original_c0_k13_2",
+              32
+            ],
+            "peak_mib": 4.83203125,
+            "product_us": 245.593,
+            "verified_products_s": 4213.702301493472
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              16384,
+              224,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.98828125,
+            "product_us": 227.445,
+            "verified_products_s": 4301.404811927796
+          },
+          "cap_mib": 224,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 1.6748987695923478,
+          "n": 16384,
+          "oracle": {
+            "key": [
+              16384,
+              224,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.98828125,
+            "product_us": 227.445,
+            "verified_products_s": 4301.404811927796
+          },
+          "prediction": {
+            "blocked_score": 1.0225642703245055,
+            "key": [
+              16384,
+              224,
+              4,
+              "prdu_auto_original_c0_k13_2",
+              32
+            ],
+            "peak_mib": 4.74609375,
+            "product_us": 250.7325,
+            "verified_products_s": 4188.586085464667
+          },
+          "regret_pct": 1.6748987695923478,
+          "selected": {
+            "key": [
+              16384,
+              224,
+              4,
+              "prdu_auto_original_c0_k13_2",
+              32
+            ],
+            "peak_mib": 4.82421875,
+            "product_us": 245.4765,
+            "verified_products_s": 4229.360635657631
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              16384,
+              256,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.9921875,
+            "product_us": 226.33,
+            "verified_products_s": 4311.578366439968
+          },
+          "cap_mib": 256,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 2.078653449482859,
+          "n": 16384,
+          "oracle": {
+            "key": [
+              16384,
+              256,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.9921875,
+            "product_us": 226.33,
+            "verified_products_s": 4311.578366439968
+          },
+          "prediction": {
+            "blocked_score": 1.0192771453593257,
+            "key": [
+              16384,
+              256,
+              4,
+              "prdu_auto_original_c0_k13_2",
+              32
+            ],
+            "peak_mib": 4.87890625,
+            "product_us": 250.7645,
+            "verified_products_s": 4198.012923058032
+          },
+          "regret_pct": 2.078653449482859,
+          "selected": {
+            "key": [
+              16384,
+              256,
+              4,
+              "prdu_auto_original_c0_k13_2",
+              32
+            ],
+            "peak_mib": 4.7421875,
+            "product_us": 245.842,
+            "verified_products_s": 4221.955593998807
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              16384,
+              384,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.96875,
+            "product_us": 227.259,
+            "verified_products_s": 4316.087207980733
+          },
+          "cap_mib": 384,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 2.190600549978594,
+          "n": 16384,
+          "oracle": {
+            "key": [
+              16384,
+              384,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.96875,
+            "product_us": 227.259,
+            "verified_products_s": 4316.087207980733
+          },
+          "prediction": {
+            "blocked_score": 1.0203648344911884,
+            "key": [
+              16384,
+              384,
+              4,
+              "prdu_auto_original_c0_k13_2",
+              32
+            ],
+            "peak_mib": 4.72265625,
+            "product_us": 250.6725,
+            "verified_products_s": 4191.1815009048805
+          },
+          "regret_pct": 2.190600549978594,
+          "selected": {
+            "key": [
+              16384,
+              384,
+              4,
+              "prdu_auto_original_c0_k13_2",
+              32
+            ],
+            "peak_mib": 4.83203125,
+            "product_us": 245.5255,
+            "verified_products_s": 4221.5389778651515
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              16384,
+              512,
+              4,
+              "prdu_auto_original_c0_k13_2",
+              32
+            ],
+            "peak_mib": 4.87890625,
+            "product_us": 247.5565,
+            "verified_products_s": 4221.25620597948
+          },
+          "cap_mib": 512,
+          "catalog_gap_pct": 0.5783516744961137,
+          "internal_regret_pct": 0.0,
+          "n": 16384,
+          "oracle": {
+            "key": [
+              16384,
+              512,
+              4,
+              "hexl_shared",
+              64
+            ],
+            "peak_mib": 6.6640625,
+            "product_us": 216.4395,
+            "verified_products_s": 4245.811930374758
+          },
+          "prediction": {
+            "blocked_score": 1.0267540233501147,
+            "key": [
+              16384,
+              512,
+              4,
+              "prdu_auto_original_c0_k13_2",
+              32
+            ],
+            "peak_mib": 4.7265625,
+            "product_us": 251.9195,
+            "verified_products_s": 4194.538867689475
+          },
+          "regret_pct": 0.5783516744961137,
+          "selected": {
+            "key": [
+              16384,
+              512,
+              4,
+              "prdu_auto_original_c0_k13_2",
+              32
+            ],
+            "peak_mib": 4.87890625,
+            "product_us": 247.5565,
+            "verified_products_s": 4221.25620597948
+          },
+          "status": "PASS"
+        }
+      ],
+      "external_choices": 0,
+      "max_pct": 2.286259881589736,
+      "median_pct": 1.83117341973697,
+      "passes": 14,
+      "thresholds_met": true
+    },
+    "fused_guard": {
+      "eligible": 14,
+      "evaluations": [
+        {
+          "best_prdu32": {
+            "key": [
+              4096,
+              128,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.87890625,
+            "product_us": 49.8405,
+            "verified_products_s": 17333.26887925202
+          },
+          "cap_mib": 128,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 0.0,
+          "n": 4096,
+          "oracle": {
+            "key": [
+              4096,
+              128,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.87890625,
+            "product_us": 49.8405,
+            "verified_products_s": 17333.26887925202
+          },
+          "prediction": {
+            "key": [
+              4096,
+              128,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.0,
+            "product_us": 50.61825,
+            "verified_products_s": 17312.962825674695
+          },
+          "regret_pct": 0.0,
+          "selected": {
+            "key": [
+              4096,
+              128,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.87890625,
+            "product_us": 49.8405,
+            "verified_products_s": 17333.26887925202
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              4096,
+              160,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 51.0485,
+            "verified_products_s": 17348.778886921624
+          },
+          "cap_mib": 160,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 0.0,
+          "n": 4096,
+          "oracle": {
+            "key": [
+              4096,
+              160,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 51.0485,
+            "verified_products_s": 17348.778886921624
+          },
+          "prediction": {
+            "key": [
+              4096,
+              160,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.9375,
+            "product_us": 51.02375,
+            "verified_products_s": 17351.480675821214
+          },
+          "regret_pct": 0.0,
+          "selected": {
+            "key": [
+              4096,
+              160,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 51.0485,
+            "verified_products_s": 17348.778886921624
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              4096,
+              192,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 51.054,
+            "verified_products_s": 17275.51955945122
+          },
+          "cap_mib": 192,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 0.0,
+          "n": 4096,
+          "oracle": {
+            "key": [
+              4096,
+              192,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 51.054,
+            "verified_products_s": 17275.51955945122
+          },
+          "prediction": {
+            "key": [
+              4096,
+              192,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.97265625,
+            "product_us": 50.8745,
+            "verified_products_s": 17284.111963909898
+          },
+          "regret_pct": 0.0,
+          "selected": {
+            "key": [
+              4096,
+              192,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 51.054,
+            "verified_products_s": 17275.51955945122
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              4096,
+              224,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.83203125,
+            "product_us": 50.978,
+            "verified_products_s": 17330.67419812836
+          },
+          "cap_mib": 224,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 0.0,
+          "n": 4096,
+          "oracle": {
+            "key": [
+              4096,
+              224,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.83203125,
+            "product_us": 50.978,
+            "verified_products_s": 17330.67419812836
+          },
+          "prediction": {
+            "key": [
+              4096,
+              224,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.90625,
+            "product_us": 51.0415,
+            "verified_products_s": 17354.601976907164
+          },
+          "regret_pct": 0.0,
+          "selected": {
+            "key": [
+              4096,
+              224,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.83203125,
+            "product_us": 50.978,
+            "verified_products_s": 17330.67419812836
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              4096,
+              256,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 50.973,
+            "verified_products_s": 17385.841246164942
+          },
+          "cap_mib": 256,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 2.286259881589736,
+          "n": 4096,
+          "oracle": {
+            "key": [
+              4096,
+              256,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 50.973,
+            "verified_products_s": 17385.841246164942
+          },
+          "prediction": {
+            "key": [
+              4096,
+              256,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 1.8203125,
+            "product_us": 55.4125,
+            "verified_products_s": 17041.095026684226
+          },
+          "regret_pct": 2.286259881589736,
+          "selected": {
+            "key": [
+              4096,
+              256,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 1.91796875,
+            "product_us": 55.4575,
+            "verified_products_s": 16988.35573267699
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              4096,
+              384,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 50.9675,
+            "verified_products_s": 17388.047658899828
+          },
+          "cap_mib": 384,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 0.0,
+          "n": 4096,
+          "oracle": {
+            "key": [
+              4096,
+              384,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 50.9675,
+            "verified_products_s": 17388.047658899828
+          },
+          "prediction": {
+            "key": [
+              4096,
+              384,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 51.068,
+            "verified_products_s": 17289.675305374134
+          },
+          "regret_pct": 0.0,
+          "selected": {
+            "key": [
+              4096,
+              384,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 50.9675,
+            "verified_products_s": 17388.047658899828
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              4096,
+              512,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.8359375,
+            "product_us": 50.996,
+            "verified_products_s": 17336.90749734083
+          },
+          "cap_mib": 512,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 0.0,
+          "n": 4096,
+          "oracle": {
+            "key": [
+              4096,
+              512,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.8359375,
+            "product_us": 50.996,
+            "verified_products_s": 17336.90749734083
+          },
+          "prediction": {
+            "key": [
+              4096,
+              512,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.0,
+            "product_us": 50.4565,
+            "verified_products_s": 17349.3938350226
+          },
+          "regret_pct": 0.0,
+          "selected": {
+            "key": [
+              4096,
+              512,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.8359375,
+            "product_us": 50.996,
+            "verified_products_s": 17336.90749734083
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              16384,
+              128,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 5.02734375,
+            "product_us": 226.7705,
+            "verified_products_s": 4306.086431886474
+          },
+          "cap_mib": 128,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 0.0,
+          "n": 16384,
+          "oracle": {
+            "key": [
+              16384,
+              128,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 5.02734375,
+            "product_us": 226.7705,
+            "verified_products_s": 4306.086431886474
+          },
+          "prediction": {
+            "key": [
+              16384,
+              128,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.9921875,
+            "product_us": 230.96825,
+            "verified_products_s": 4278.599957219774
+          },
+          "regret_pct": 0.0,
+          "selected": {
+            "key": [
+              16384,
+              128,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 5.02734375,
+            "product_us": 226.7705,
+            "verified_products_s": 4306.086431886474
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              16384,
+              160,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 5.03515625,
+            "product_us": 226.9055,
+            "verified_products_s": 4314.80376811813
+          },
+          "cap_mib": 160,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 2.379382683961795,
+          "n": 16384,
+          "oracle": {
+            "key": [
+              16384,
+              160,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 5.03515625,
+            "product_us": 226.9055,
+            "verified_products_s": 4314.80376811813
+          },
+          "prediction": {
+            "key": [
+              16384,
+              160,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 4.74609375,
+            "product_us": 253.317,
+            "verified_products_s": 4180.493018315378
+          },
+          "regret_pct": 2.379382683961795,
+          "selected": {
+            "key": [
+              16384,
+              160,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 4.890625,
+            "product_us": 249.5285,
+            "verified_products_s": 4212.138074412596
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              16384,
+              192,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.97265625,
+            "product_us": 227.2015,
+            "verified_products_s": 4291.65983118011
+          },
+          "cap_mib": 192,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 0.0,
+          "n": 16384,
+          "oracle": {
+            "key": [
+              16384,
+              192,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.97265625,
+            "product_us": 227.2015,
+            "verified_products_s": 4291.65983118011
+          },
+          "prediction": {
+            "key": [
+              16384,
+              192,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.9921875,
+            "product_us": 231.90375,
+            "verified_products_s": 4293.66565186773
+          },
+          "regret_pct": 0.0,
+          "selected": {
+            "key": [
+              16384,
+              192,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.97265625,
+            "product_us": 227.2015,
+            "verified_products_s": 4291.65983118011
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              16384,
+              224,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.98828125,
+            "product_us": 227.445,
+            "verified_products_s": 4301.404811927796
+          },
+          "cap_mib": 224,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 0.0,
+          "n": 16384,
+          "oracle": {
+            "key": [
+              16384,
+              224,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.98828125,
+            "product_us": 227.445,
+            "verified_products_s": 4301.404811927796
+          },
+          "prediction": {
+            "key": [
+              16384,
+              224,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 5.01953125,
+            "product_us": 227.51425,
+            "verified_products_s": 4293.994751168952
+          },
+          "regret_pct": 0.0,
+          "selected": {
+            "key": [
+              16384,
+              224,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.98828125,
+            "product_us": 227.445,
+            "verified_products_s": 4301.404811927796
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              16384,
+              256,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.9921875,
+            "product_us": 226.33,
+            "verified_products_s": 4311.578366439968
+          },
+          "cap_mib": 256,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 0.0,
+          "n": 16384,
+          "oracle": {
+            "key": [
+              16384,
+              256,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.9921875,
+            "product_us": 226.33,
+            "verified_products_s": 4311.578366439968
+          },
+          "prediction": {
+            "key": [
+              16384,
+              256,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.9921875,
+            "product_us": 228.9955,
+            "verified_products_s": 4296.045230544883
+          },
+          "regret_pct": 0.0,
+          "selected": {
+            "key": [
+              16384,
+              256,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.9921875,
+            "product_us": 226.33,
+            "verified_products_s": 4311.578366439968
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              16384,
+              384,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.96875,
+            "product_us": 227.259,
+            "verified_products_s": 4316.087207980733
+          },
+          "cap_mib": 384,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 0.0,
+          "n": 16384,
+          "oracle": {
+            "key": [
+              16384,
+              384,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.96875,
+            "product_us": 227.259,
+            "verified_products_s": 4316.087207980733
+          },
+          "prediction": {
+            "key": [
+              16384,
+              384,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.88671875,
+            "product_us": 227.9385,
+            "verified_products_s": 4304.690871449962
+          },
+          "regret_pct": 0.0,
+          "selected": {
+            "key": [
+              16384,
+              384,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.96875,
+            "product_us": 227.259,
+            "verified_products_s": 4316.087207980733
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              16384,
+              512,
+              4,
+              "prdu_auto_original_c0_k13_2",
+              32
+            ],
+            "peak_mib": 4.87890625,
+            "product_us": 247.5565,
+            "verified_products_s": 4221.25620597948
+          },
+          "cap_mib": 512,
+          "catalog_gap_pct": 0.5783516744961137,
+          "internal_regret_pct": 0.0292163322213157,
+          "n": 16384,
+          "oracle": {
+            "key": [
+              16384,
+              512,
+              4,
+              "hexl_shared",
+              64
+            ],
+            "peak_mib": 6.6640625,
+            "product_us": 216.4395,
+            "verified_products_s": 4245.811930374758
+          },
+          "prediction": {
+            "key": [
+              16384,
+              512,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.98828125,
+            "product_us": 229.01225,
+            "verified_products_s": 4295.057269765472
+          },
+          "regret_pct": 0.607399033570799,
+          "selected": {
+            "key": [
+              16384,
+              512,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.8828125,
+            "product_us": 226.6735,
+            "verified_products_s": 4220.022909742428
+          },
+          "status": "PASS"
+        }
+      ],
+      "external_choices": 0,
+      "max_pct": 2.379382683961795,
+      "median_pct": 0.0,
+      "passes": 14,
+      "thresholds_met": true
+    },
+    "fused_only": {
+      "eligible": 14,
+      "evaluations": [
+        {
+          "best_prdu32": {
+            "key": [
+              4096,
+              128,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.87890625,
+            "product_us": 49.8405,
+            "verified_products_s": 17333.26887925202
+          },
+          "cap_mib": 128,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 0.0,
+          "n": 4096,
+          "oracle": {
+            "key": [
+              4096,
+              128,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.87890625,
+            "product_us": 49.8405,
+            "verified_products_s": 17333.26887925202
+          },
+          "prediction": {
+            "key": [
+              4096,
+              128,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 50.1685,
+            "verified_products_s": 17286.594351720538
+          },
+          "regret_pct": 0.0,
+          "selected": {
+            "key": [
+              4096,
+              128,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.87890625,
+            "product_us": 49.8405,
+            "verified_products_s": 17333.26887925202
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              4096,
+              160,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 51.0485,
+            "verified_products_s": 17348.778886921624
+          },
+          "cap_mib": 160,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 0.0,
+          "n": 4096,
+          "oracle": {
+            "key": [
+              4096,
+              160,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 51.0485,
+            "verified_products_s": 17348.778886921624
+          },
+          "prediction": {
+            "key": [
+              4096,
+              160,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.99609375,
+            "product_us": 51.0745,
+            "verified_products_s": 17174.43397538126
+          },
+          "regret_pct": 0.0,
+          "selected": {
+            "key": [
+              4096,
+              160,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 51.0485,
+            "verified_products_s": 17348.778886921624
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              4096,
+              192,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 51.054,
+            "verified_products_s": 17275.51955945122
+          },
+          "cap_mib": 192,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 0.0,
+          "n": 4096,
+          "oracle": {
+            "key": [
+              4096,
+              192,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 51.054,
+            "verified_products_s": 17275.51955945122
+          },
+          "prediction": {
+            "key": [
+              4096,
+              192,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 51.139,
+            "verified_products_s": 17285.604546133203
+          },
+          "regret_pct": 0.0,
+          "selected": {
+            "key": [
+              4096,
+              192,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 51.054,
+            "verified_products_s": 17275.51955945122
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              4096,
+              224,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.83203125,
+            "product_us": 50.978,
+            "verified_products_s": 17330.67419812836
+          },
+          "cap_mib": 224,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 0.0,
+          "n": 4096,
+          "oracle": {
+            "key": [
+              4096,
+              224,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.83203125,
+            "product_us": 50.978,
+            "verified_products_s": 17330.67419812836
+          },
+          "prediction": {
+            "key": [
+              4096,
+              224,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.97265625,
+            "product_us": 50.9865,
+            "verified_products_s": 17311.683982518276
+          },
+          "regret_pct": 0.0,
+          "selected": {
+            "key": [
+              4096,
+              224,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.83203125,
+            "product_us": 50.978,
+            "verified_products_s": 17330.67419812836
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              4096,
+              256,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 50.973,
+            "verified_products_s": 17385.841246164942
+          },
+          "cap_mib": 256,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 0.0,
+          "n": 4096,
+          "oracle": {
+            "key": [
+              4096,
+              256,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 50.973,
+            "verified_products_s": 17385.841246164942
+          },
+          "prediction": {
+            "key": [
+              4096,
+              256,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 50.958,
+            "verified_products_s": 17234.851032719456
+          },
+          "regret_pct": 0.0,
+          "selected": {
+            "key": [
+              4096,
+              256,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 50.973,
+            "verified_products_s": 17385.841246164942
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              4096,
+              384,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 50.9675,
+            "verified_products_s": 17388.047658899828
+          },
+          "cap_mib": 384,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 0.0,
+          "n": 4096,
+          "oracle": {
+            "key": [
+              4096,
+              384,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 50.9675,
+            "verified_products_s": 17388.047658899828
+          },
+          "prediction": {
+            "key": [
+              4096,
+              384,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.98046875,
+            "product_us": 51.1025,
+            "verified_products_s": 17320.456568197384
+          },
+          "regret_pct": 0.0,
+          "selected": {
+            "key": [
+              4096,
+              384,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 50.9675,
+            "verified_products_s": 17388.047658899828
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              4096,
+              512,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.8359375,
+            "product_us": 50.996,
+            "verified_products_s": 17336.90749734083
+          },
+          "cap_mib": 512,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 0.0,
+          "n": 4096,
+          "oracle": {
+            "key": [
+              4096,
+              512,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.8359375,
+            "product_us": 50.996,
+            "verified_products_s": 17336.90749734083
+          },
+          "prediction": {
+            "key": [
+              4096,
+              512,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.9765625,
+            "product_us": 51.097,
+            "verified_products_s": 17298.718181800927
+          },
+          "regret_pct": 0.0,
+          "selected": {
+            "key": [
+              4096,
+              512,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.8359375,
+            "product_us": 50.996,
+            "verified_products_s": 17336.90749734083
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              16384,
+              128,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 5.02734375,
+            "product_us": 226.7705,
+            "verified_products_s": 4306.086431886474
+          },
+          "cap_mib": 128,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 0.0,
+          "n": 16384,
+          "oracle": {
+            "key": [
+              16384,
+              128,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 5.02734375,
+            "product_us": 226.7705,
+            "verified_products_s": 4306.086431886474
+          },
+          "prediction": {
+            "key": [
+              16384,
+              128,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.9609375,
+            "product_us": 231.5565,
+            "verified_products_s": 4295.295351070597
+          },
+          "regret_pct": 0.0,
+          "selected": {
+            "key": [
+              16384,
+              128,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 5.02734375,
+            "product_us": 226.7705,
+            "verified_products_s": 4306.086431886474
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              16384,
+              160,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 5.03515625,
+            "product_us": 226.9055,
+            "verified_products_s": 4314.80376811813
+          },
+          "cap_mib": 160,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 0.0,
+          "n": 16384,
+          "oracle": {
+            "key": [
+              16384,
+              160,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 5.03515625,
+            "product_us": 226.9055,
+            "verified_products_s": 4314.80376811813
+          },
+          "prediction": {
+            "key": [
+              16384,
+              160,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.96484375,
+            "product_us": 231.3285,
+            "verified_products_s": 4290.596435363543
+          },
+          "regret_pct": 0.0,
+          "selected": {
+            "key": [
+              16384,
+              160,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 5.03515625,
+            "product_us": 226.9055,
+            "verified_products_s": 4314.80376811813
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              16384,
+              192,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.97265625,
+            "product_us": 227.2015,
+            "verified_products_s": 4291.65983118011
+          },
+          "cap_mib": 192,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 0.0,
+          "n": 16384,
+          "oracle": {
+            "key": [
+              16384,
+              192,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.97265625,
+            "product_us": 227.2015,
+            "verified_products_s": 4291.65983118011
+          },
+          "prediction": {
+            "key": [
+              16384,
+              192,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.96875,
+            "product_us": 231.3945,
+            "verified_products_s": 4296.256032156044
+          },
+          "regret_pct": 0.0,
+          "selected": {
+            "key": [
+              16384,
+              192,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.97265625,
+            "product_us": 227.2015,
+            "verified_products_s": 4291.65983118011
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              16384,
+              224,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.98828125,
+            "product_us": 227.445,
+            "verified_products_s": 4301.404811927796
+          },
+          "cap_mib": 224,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 0.0,
+          "n": 16384,
+          "oracle": {
+            "key": [
+              16384,
+              224,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.98828125,
+            "product_us": 227.445,
+            "verified_products_s": 4301.404811927796
+          },
+          "prediction": {
+            "key": [
+              16384,
+              224,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.96484375,
+            "product_us": 231.7975,
+            "verified_products_s": 4294.58439189371
+          },
+          "regret_pct": 0.0,
+          "selected": {
+            "key": [
+              16384,
+              224,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.98828125,
+            "product_us": 227.445,
+            "verified_products_s": 4301.404811927796
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              16384,
+              256,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.9921875,
+            "product_us": 226.33,
+            "verified_products_s": 4311.578366439968
+          },
+          "cap_mib": 256,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 0.0,
+          "n": 16384,
+          "oracle": {
+            "key": [
+              16384,
+              256,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.9921875,
+            "product_us": 226.33,
+            "verified_products_s": 4311.578366439968
+          },
+          "prediction": {
+            "key": [
+              16384,
+              256,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.9921875,
+            "product_us": 228.5455,
+            "verified_products_s": 4280.585290966617
+          },
+          "regret_pct": 0.0,
+          "selected": {
+            "key": [
+              16384,
+              256,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.9921875,
+            "product_us": 226.33,
+            "verified_products_s": 4311.578366439968
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              16384,
+              384,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.96875,
+            "product_us": 227.259,
+            "verified_products_s": 4316.087207980733
+          },
+          "cap_mib": 384,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 0.0,
+          "n": 16384,
+          "oracle": {
+            "key": [
+              16384,
+              384,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.96875,
+            "product_us": 227.259,
+            "verified_products_s": 4316.087207980733
+          },
+          "prediction": {
+            "key": [
+              16384,
+              384,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.9921875,
+            "product_us": 231.5905,
+            "verified_products_s": 4294.915503055251
+          },
+          "regret_pct": 0.0,
+          "selected": {
+            "key": [
+              16384,
+              384,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.96875,
+            "product_us": 227.259,
+            "verified_products_s": 4316.087207980733
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              16384,
+              512,
+              4,
+              "prdu_auto_original_c0_k13_2",
+              32
+            ],
+            "peak_mib": 4.87890625,
+            "product_us": 247.5565,
+            "verified_products_s": 4221.25620597948
+          },
+          "cap_mib": 512,
+          "catalog_gap_pct": 0.5783516744961137,
+          "internal_regret_pct": 0.0292163322213157,
+          "n": 16384,
+          "oracle": {
+            "key": [
+              16384,
+              512,
+              4,
+              "hexl_shared",
+              64
+            ],
+            "peak_mib": 6.6640625,
+            "product_us": 216.4395,
+            "verified_products_s": 4245.811930374758
+          },
+          "prediction": {
+            "key": [
+              16384,
+              512,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.96484375,
+            "product_us": 232.5875,
+            "verified_products_s": 4261.031815068023
+          },
+          "regret_pct": 0.607399033570799,
+          "selected": {
+            "key": [
+              16384,
+              512,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.8828125,
+            "product_us": 226.6735,
+            "verified_products_s": 4220.022909742428
+          },
+          "status": "PASS"
+        }
+      ],
+      "external_choices": 0,
+      "max_pct": 0.607399033570799,
+      "median_pct": 0.0,
+      "passes": 14,
+      "thresholds_met": true
+    },
+    "stability": {
+      "eligible": 14,
+      "evaluations": [
+        {
+          "best_prdu32": {
+            "key": [
+              4096,
+              128,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.87890625,
+            "product_us": 49.8405,
+            "verified_products_s": 17333.26887925202
+          },
+          "cap_mib": 128,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 1.7692714584301439,
+          "n": 4096,
+          "oracle": {
+            "key": [
+              4096,
+              128,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.87890625,
+            "product_us": 49.8405,
+            "verified_products_s": 17333.26887925202
+          },
+          "prediction": {
+            "key": [
+              4096,
+              128,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 1.7734375,
+            "product_us": 55.4815,
+            "verified_products_s": 17031.823844577037
+          },
+          "regret_pct": 1.7692714584301439,
+          "selected": {
+            "key": [
+              4096,
+              128,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 1.9296875,
+            "product_us": 54.326,
+            "verified_products_s": 17026.59630015846
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              4096,
+              160,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 51.0485,
+            "verified_products_s": 17348.778886921624
+          },
+          "cap_mib": 160,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 1.966178876430269,
+          "n": 4096,
+          "oracle": {
+            "key": [
+              4096,
+              160,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 51.0485,
+            "verified_products_s": 17348.778886921624
+          },
+          "prediction": {
+            "key": [
+              4096,
+              160,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 2.18359375,
+            "product_us": 55.4955,
+            "verified_products_s": 16818.582852193387
+          },
+          "regret_pct": 1.966178876430269,
+          "selected": {
+            "key": [
+              4096,
+              160,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 1.9140625,
+            "product_us": 55.498,
+            "verified_products_s": 17007.670861128376
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              4096,
+              192,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 51.054,
+            "verified_products_s": 17275.51955945122
+          },
+          "cap_mib": 192,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 1.431755089414477,
+          "n": 4096,
+          "oracle": {
+            "key": [
+              4096,
+              192,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 51.054,
+            "verified_products_s": 17275.51955945122
+          },
+          "prediction": {
+            "key": [
+              4096,
+              192,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 1.80859375,
+            "product_us": 55.53,
+            "verified_products_s": 16998.772712219583
+          },
+          "regret_pct": 1.431755089414477,
+          "selected": {
+            "key": [
+              4096,
+              192,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 1.90234375,
+            "product_us": 55.481,
+            "verified_products_s": 17028.17642893598
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              4096,
+              224,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.83203125,
+            "product_us": 50.978,
+            "verified_products_s": 17330.67419812836
+          },
+          "cap_mib": 224,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 2.2162574961557047,
+          "n": 4096,
+          "oracle": {
+            "key": [
+              4096,
+              224,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.83203125,
+            "product_us": 50.978,
+            "verified_products_s": 17330.67419812836
+          },
+          "prediction": {
+            "key": [
+              4096,
+              224,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 1.84375,
+            "product_us": 55.482,
+            "verified_products_s": 16873.82450083536
+          },
+          "regret_pct": 2.2162574961557047,
+          "selected": {
+            "key": [
+              4096,
+              224,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 1.90625,
+            "product_us": 55.2835,
+            "verified_products_s": 16946.581832078016
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              4096,
+              256,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 50.973,
+            "verified_products_s": 17385.841246164942
+          },
+          "cap_mib": 256,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 2.286259881589736,
+          "n": 4096,
+          "oracle": {
+            "key": [
+              4096,
+              256,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 50.973,
+            "verified_products_s": 17385.841246164942
+          },
+          "prediction": {
+            "key": [
+              4096,
+              256,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 1.8203125,
+            "product_us": 55.4125,
+            "verified_products_s": 17041.095026684226
+          },
+          "regret_pct": 2.286259881589736,
+          "selected": {
+            "key": [
+              4096,
+              256,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 1.91796875,
+            "product_us": 55.4575,
+            "verified_products_s": 16988.35573267699
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              4096,
+              384,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 50.9675,
+            "verified_products_s": 17388.047658899828
+          },
+          "cap_mib": 384,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 2.1697220342439594,
+          "n": 4096,
+          "oracle": {
+            "key": [
+              4096,
+              384,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 50.9675,
+            "verified_products_s": 17388.047658899828
+          },
+          "prediction": {
+            "key": [
+              4096,
+              384,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 1.79296875,
+            "product_us": 55.4535,
+            "verified_products_s": 16955.9137528969
+          },
+          "regret_pct": 2.1697220342439594,
+          "selected": {
+            "key": [
+              4096,
+              384,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 1.8359375,
+            "product_us": 55.444,
+            "verified_products_s": 17010.775357519837
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              4096,
+              512,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.8359375,
+            "product_us": 50.996,
+            "verified_products_s": 17336.90749734083
+          },
+          "cap_mib": 512,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 1.6363390599219874,
+          "n": 4096,
+          "oracle": {
+            "key": [
+              4096,
+              512,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.8359375,
+            "product_us": 50.996,
+            "verified_products_s": 17336.90749734083
+          },
+          "prediction": {
+            "key": [
+              4096,
+              512,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 1.75,
+            "product_us": 55.456,
+            "verified_products_s": 16962.267553620495
+          },
+          "regret_pct": 1.6363390599219874,
+          "selected": {
+            "key": [
+              4096,
+              512,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 1.83203125,
+            "product_us": 55.4575,
+            "verified_products_s": 17053.2169081793
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              16384,
+              128,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 5.02734375,
+            "product_us": 226.7705,
+            "verified_products_s": 4306.086431886474
+          },
+          "cap_mib": 128,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 2.3842020740757364,
+          "n": 16384,
+          "oracle": {
+            "key": [
+              16384,
+              128,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 5.02734375,
+            "product_us": 226.7705,
+            "verified_products_s": 4306.086431886474
+          },
+          "prediction": {
+            "key": [
+              16384,
+              128,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 4.7421875,
+            "product_us": 254.5365,
+            "verified_products_s": 4192.0200793103995
+          },
+          "regret_pct": 2.3842020740757364,
+          "selected": {
+            "key": [
+              16384,
+              128,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 4.8671875,
+            "product_us": 248.592,
+            "verified_products_s": 4203.420629865943
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              16384,
+              160,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 5.03515625,
+            "product_us": 226.9055,
+            "verified_products_s": 4314.80376811813
+          },
+          "cap_mib": 160,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 2.379382683961795,
+          "n": 16384,
+          "oracle": {
+            "key": [
+              16384,
+              160,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 5.03515625,
+            "product_us": 226.9055,
+            "verified_products_s": 4314.80376811813
+          },
+          "prediction": {
+            "key": [
+              16384,
+              160,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 4.74609375,
+            "product_us": 253.317,
+            "verified_products_s": 4180.493018315378
+          },
+          "regret_pct": 2.379382683961795,
+          "selected": {
+            "key": [
+              16384,
+              160,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 4.890625,
+            "product_us": 249.5285,
+            "verified_products_s": 4212.138074412596
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              16384,
+              192,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.97265625,
+            "product_us": 227.2015,
+            "verified_products_s": 4291.65983118011
+          },
+          "cap_mib": 192,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 1.8939378766260284,
+          "n": 16384,
+          "oracle": {
+            "key": [
+              16384,
+              192,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.97265625,
+            "product_us": 227.2015,
+            "verified_products_s": 4291.65983118011
+          },
+          "prediction": {
+            "key": [
+              16384,
+              192,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 4.72265625,
+            "product_us": 252.392,
+            "verified_products_s": 4189.640041402372
+          },
+          "regret_pct": 1.8939378766260284,
+          "selected": {
+            "key": [
+              16384,
+              192,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 4.82421875,
+            "product_us": 248.0715,
+            "verified_products_s": 4210.378460101445
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              16384,
+              224,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.98828125,
+            "product_us": 227.445,
+            "verified_products_s": 4301.404811927796
+          },
+          "cap_mib": 224,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 2.6456600345532766,
+          "n": 16384,
+          "oracle": {
+            "key": [
+              16384,
+              224,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.98828125,
+            "product_us": 227.445,
+            "verified_products_s": 4301.404811927796
+          },
+          "prediction": {
+            "key": [
+              16384,
+              224,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 4.74609375,
+            "product_us": 253.745,
+            "verified_products_s": 4192.592501364886
+          },
+          "regret_pct": 2.6456600345532766,
+          "selected": {
+            "key": [
+              16384,
+              224,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 4.828125,
+            "product_us": 248.534,
+            "verified_products_s": 4187.604263894271
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              16384,
+              256,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.9921875,
+            "product_us": 226.33,
+            "verified_products_s": 4311.578366439968
+          },
+          "cap_mib": 256,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 2.280616406345981,
+          "n": 16384,
+          "oracle": {
+            "key": [
+              16384,
+              256,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.9921875,
+            "product_us": 226.33,
+            "verified_products_s": 4311.578366439968
+          },
+          "prediction": {
+            "key": [
+              16384,
+              256,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 4.8125,
+            "product_us": 254.175,
+            "verified_products_s": 4174.031670668205
+          },
+          "regret_pct": 2.280616406345981,
+          "selected": {
+            "key": [
+              16384,
+              256,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 4.82421875,
+            "product_us": 248.1325,
+            "verified_products_s": 4213.247802842474
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              16384,
+              384,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.96875,
+            "product_us": 227.259,
+            "verified_products_s": 4316.087207980733
+          },
+          "cap_mib": 384,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 2.8164287240731722,
+          "n": 16384,
+          "oracle": {
+            "key": [
+              16384,
+              384,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.96875,
+            "product_us": 227.259,
+            "verified_products_s": 4316.087207980733
+          },
+          "prediction": {
+            "key": [
+              16384,
+              384,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 4.74609375,
+            "product_us": 251.848,
+            "verified_products_s": 4179.364994828761
+          },
+          "regret_pct": 2.8164287240731722,
+          "selected": {
+            "key": [
+              16384,
+              384,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 4.83203125,
+            "product_us": 248.7045,
+            "verified_products_s": 4194.527688099116
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              16384,
+              512,
+              4,
+              "prdu_auto_original_c0_k13_2",
+              32
+            ],
+            "peak_mib": 4.87890625,
+            "product_us": 247.5565,
+            "verified_products_s": 4221.25620597948
+          },
+          "cap_mib": 512,
+          "catalog_gap_pct": 0.5783516744961137,
+          "internal_regret_pct": 0.22861561199259972,
+          "n": 16384,
+          "oracle": {
+            "key": [
+              16384,
+              512,
+              4,
+              "hexl_shared",
+              64
+            ],
+            "peak_mib": 6.6640625,
+            "product_us": 216.4395,
+            "verified_products_s": 4245.811930374758
+          },
+          "prediction": {
+            "key": [
+              16384,
+              512,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 4.74609375,
+            "product_us": 253.715,
+            "verified_products_s": 4176.496539497084
+          },
+          "regret_pct": 0.8056450842685914,
+          "selected": {
+            "key": [
+              16384,
+              512,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 4.80859375,
+            "product_us": 250.056,
+            "verified_products_s": 4211.605755270404
+          },
+          "status": "PASS"
+        }
+      ],
+      "external_choices": 0,
+      "max_pct": 2.8164287240731722,
+      "median_pct": 2.1929897651998322,
+      "passes": 14,
+      "thresholds_met": false
+    },
+    "tie": {
+      "eligible": 14,
+      "evaluations": [
+        {
+          "best_prdu32": {
+            "key": [
+              4096,
+              128,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.87890625,
+            "product_us": 49.8405,
+            "verified_products_s": 17333.26887925202
+          },
+          "cap_mib": 128,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 0.0,
+          "n": 4096,
+          "oracle": {
+            "key": [
+              4096,
+              128,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.87890625,
+            "product_us": 49.8405,
+            "verified_products_s": 17333.26887925202
+          },
+          "prediction": {
+            "key": [
+              4096,
+              128,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.0,
+            "product_us": 50.61825,
+            "verified_products_s": 17312.962825674695
+          },
+          "regret_pct": 0.0,
+          "selected": {
+            "key": [
+              4096,
+              128,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.87890625,
+            "product_us": 49.8405,
+            "verified_products_s": 17333.26887925202
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              4096,
+              160,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 51.0485,
+            "verified_products_s": 17348.778886921624
+          },
+          "cap_mib": 160,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 0.0,
+          "n": 4096,
+          "oracle": {
+            "key": [
+              4096,
+              160,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 51.0485,
+            "verified_products_s": 17348.778886921624
+          },
+          "prediction": {
+            "key": [
+              4096,
+              160,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.9375,
+            "product_us": 51.02375,
+            "verified_products_s": 17351.480675821214
+          },
+          "regret_pct": 0.0,
+          "selected": {
+            "key": [
+              4096,
+              160,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 51.0485,
+            "verified_products_s": 17348.778886921624
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              4096,
+              192,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 51.054,
+            "verified_products_s": 17275.51955945122
+          },
+          "cap_mib": 192,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 0.0,
+          "n": 4096,
+          "oracle": {
+            "key": [
+              4096,
+              192,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 51.054,
+            "verified_products_s": 17275.51955945122
+          },
+          "prediction": {
+            "key": [
+              4096,
+              192,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.97265625,
+            "product_us": 50.8745,
+            "verified_products_s": 17284.111963909898
+          },
+          "regret_pct": 0.0,
+          "selected": {
+            "key": [
+              4096,
+              192,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 51.054,
+            "verified_products_s": 17275.51955945122
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              4096,
+              224,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.83203125,
+            "product_us": 50.978,
+            "verified_products_s": 17330.67419812836
+          },
+          "cap_mib": 224,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 0.0,
+          "n": 4096,
+          "oracle": {
+            "key": [
+              4096,
+              224,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.83203125,
+            "product_us": 50.978,
+            "verified_products_s": 17330.67419812836
+          },
+          "prediction": {
+            "key": [
+              4096,
+              224,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.90625,
+            "product_us": 51.0415,
+            "verified_products_s": 17354.601976907164
+          },
+          "regret_pct": 0.0,
+          "selected": {
+            "key": [
+              4096,
+              224,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.83203125,
+            "product_us": 50.978,
+            "verified_products_s": 17330.67419812836
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              4096,
+              256,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 50.973,
+            "verified_products_s": 17385.841246164942
+          },
+          "cap_mib": 256,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 2.286259881589736,
+          "n": 4096,
+          "oracle": {
+            "key": [
+              4096,
+              256,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 50.973,
+            "verified_products_s": 17385.841246164942
+          },
+          "prediction": {
+            "key": [
+              4096,
+              256,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 1.8203125,
+            "product_us": 55.4125,
+            "verified_products_s": 17041.095026684226
+          },
+          "regret_pct": 2.286259881589736,
+          "selected": {
+            "key": [
+              4096,
+              256,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 1.91796875,
+            "product_us": 55.4575,
+            "verified_products_s": 16988.35573267699
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              4096,
+              384,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 50.9675,
+            "verified_products_s": 17388.047658899828
+          },
+          "cap_mib": 384,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 0.0,
+          "n": 4096,
+          "oracle": {
+            "key": [
+              4096,
+              384,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 50.9675,
+            "verified_products_s": 17388.047658899828
+          },
+          "prediction": {
+            "key": [
+              4096,
+              384,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 51.068,
+            "verified_products_s": 17289.675305374134
+          },
+          "regret_pct": 0.0,
+          "selected": {
+            "key": [
+              4096,
+              384,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.00390625,
+            "product_us": 50.9675,
+            "verified_products_s": 17388.047658899828
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              4096,
+              512,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.8359375,
+            "product_us": 50.996,
+            "verified_products_s": 17336.90749734083
+          },
+          "cap_mib": 512,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 0.0,
+          "n": 4096,
+          "oracle": {
+            "key": [
+              4096,
+              512,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.8359375,
+            "product_us": 50.996,
+            "verified_products_s": 17336.90749734083
+          },
+          "prediction": {
+            "key": [
+              4096,
+              512,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 2.0,
+            "product_us": 50.4565,
+            "verified_products_s": 17349.3938350226
+          },
+          "regret_pct": 0.0,
+          "selected": {
+            "key": [
+              4096,
+              512,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 1.8359375,
+            "product_us": 50.996,
+            "verified_products_s": 17336.90749734083
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              16384,
+              128,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 5.02734375,
+            "product_us": 226.7705,
+            "verified_products_s": 4306.086431886474
+          },
+          "cap_mib": 128,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 2.3842020740757364,
+          "n": 16384,
+          "oracle": {
+            "key": [
+              16384,
+              128,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 5.02734375,
+            "product_us": 226.7705,
+            "verified_products_s": 4306.086431886474
+          },
+          "prediction": {
+            "key": [
+              16384,
+              128,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 4.7421875,
+            "product_us": 254.5365,
+            "verified_products_s": 4192.0200793103995
+          },
+          "regret_pct": 2.3842020740757364,
+          "selected": {
+            "key": [
+              16384,
+              128,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 4.8671875,
+            "product_us": 248.592,
+            "verified_products_s": 4203.420629865943
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              16384,
+              160,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 5.03515625,
+            "product_us": 226.9055,
+            "verified_products_s": 4314.80376811813
+          },
+          "cap_mib": 160,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 2.379382683961795,
+          "n": 16384,
+          "oracle": {
+            "key": [
+              16384,
+              160,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 5.03515625,
+            "product_us": 226.9055,
+            "verified_products_s": 4314.80376811813
+          },
+          "prediction": {
+            "key": [
+              16384,
+              160,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 4.74609375,
+            "product_us": 253.317,
+            "verified_products_s": 4180.493018315378
+          },
+          "regret_pct": 2.379382683961795,
+          "selected": {
+            "key": [
+              16384,
+              160,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 4.890625,
+            "product_us": 249.5285,
+            "verified_products_s": 4212.138074412596
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              16384,
+              192,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.97265625,
+            "product_us": 227.2015,
+            "verified_products_s": 4291.65983118011
+          },
+          "cap_mib": 192,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 1.8939378766260284,
+          "n": 16384,
+          "oracle": {
+            "key": [
+              16384,
+              192,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.97265625,
+            "product_us": 227.2015,
+            "verified_products_s": 4291.65983118011
+          },
+          "prediction": {
+            "key": [
+              16384,
+              192,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 4.72265625,
+            "product_us": 252.392,
+            "verified_products_s": 4189.640041402372
+          },
+          "regret_pct": 1.8939378766260284,
+          "selected": {
+            "key": [
+              16384,
+              192,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 4.82421875,
+            "product_us": 248.0715,
+            "verified_products_s": 4210.378460101445
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              16384,
+              224,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.98828125,
+            "product_us": 227.445,
+            "verified_products_s": 4301.404811927796
+          },
+          "cap_mib": 224,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 2.6456600345532766,
+          "n": 16384,
+          "oracle": {
+            "key": [
+              16384,
+              224,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.98828125,
+            "product_us": 227.445,
+            "verified_products_s": 4301.404811927796
+          },
+          "prediction": {
+            "key": [
+              16384,
+              224,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 4.74609375,
+            "product_us": 253.745,
+            "verified_products_s": 4192.592501364886
+          },
+          "regret_pct": 2.6456600345532766,
+          "selected": {
+            "key": [
+              16384,
+              224,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 4.828125,
+            "product_us": 248.534,
+            "verified_products_s": 4187.604263894271
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              16384,
+              256,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.9921875,
+            "product_us": 226.33,
+            "verified_products_s": 4311.578366439968
+          },
+          "cap_mib": 256,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 0.0,
+          "n": 16384,
+          "oracle": {
+            "key": [
+              16384,
+              256,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.9921875,
+            "product_us": 226.33,
+            "verified_products_s": 4311.578366439968
+          },
+          "prediction": {
+            "key": [
+              16384,
+              256,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.9921875,
+            "product_us": 228.9955,
+            "verified_products_s": 4296.045230544883
+          },
+          "regret_pct": 0.0,
+          "selected": {
+            "key": [
+              16384,
+              256,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.9921875,
+            "product_us": 226.33,
+            "verified_products_s": 4311.578366439968
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              16384,
+              384,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.96875,
+            "product_us": 227.259,
+            "verified_products_s": 4316.087207980733
+          },
+          "cap_mib": 384,
+          "catalog_gap_pct": 0.0,
+          "internal_regret_pct": 2.8164287240731722,
+          "n": 16384,
+          "oracle": {
+            "key": [
+              16384,
+              384,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.96875,
+            "product_us": 227.259,
+            "verified_products_s": 4316.087207980733
+          },
+          "prediction": {
+            "key": [
+              16384,
+              384,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 4.74609375,
+            "product_us": 251.848,
+            "verified_products_s": 4179.364994828761
+          },
+          "regret_pct": 2.8164287240731722,
+          "selected": {
+            "key": [
+              16384,
+              384,
+              4,
+              "prdu_auto_original_c0_k13_0",
+              32
+            ],
+            "peak_mib": 4.83203125,
+            "product_us": 248.7045,
+            "verified_products_s": 4194.527688099116
+          },
+          "status": "PASS"
+        },
+        {
+          "best_prdu32": {
+            "key": [
+              16384,
+              512,
+              4,
+              "prdu_auto_original_c0_k13_2",
+              32
+            ],
+            "peak_mib": 4.87890625,
+            "product_us": 247.5565,
+            "verified_products_s": 4221.25620597948
+          },
+          "cap_mib": 512,
+          "catalog_gap_pct": 0.5783516744961137,
+          "internal_regret_pct": 0.0292163322213157,
+          "n": 16384,
+          "oracle": {
+            "key": [
+              16384,
+              512,
+              4,
+              "hexl_shared",
+              64
+            ],
+            "peak_mib": 6.6640625,
+            "product_us": 216.4395,
+            "verified_products_s": 4245.811930374758
+          },
+          "prediction": {
+            "key": [
+              16384,
+              512,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.98828125,
+            "product_us": 229.01225,
+            "verified_products_s": 4295.057269765472
+          },
+          "regret_pct": 0.607399033570799,
+          "selected": {
+            "key": [
+              16384,
+              512,
+              4,
+              "prdu_auto_fused",
+              32
+            ],
+            "peak_mib": 4.8828125,
+            "product_us": 226.6735,
+            "verified_products_s": 4220.022909742428
+          },
+          "status": "PASS"
+        }
+      ],
+      "external_choices": 0,
+      "max_pct": 2.8164287240731722,
+      "median_pct": 0.3036995167853995,
+      "passes": 14,
+      "thresholds_met": true
+    }
+  },
+  "status": "G6F_PRODUCT_T4"
+}
