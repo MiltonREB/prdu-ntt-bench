@@ -1,0 +1,36 @@
+2-17159831921.zip Intel(R) Xeon(R) 6975P-C 512
+['gcc@sha256:923dc680fad02d5dd652b722bd0db26a616aa017d6674389bcaa6141c2e0e872', 'g++ (GCC) 13.5.0']
+calibration 1050 75.75
+fresh 672 48.31
+holdout 1050 77.01
+13 4096 direct gap 0.43408082469609255
+13 16384 direct gap 0.45706516732305635
+15 4096 direct gap 0.018525974892524832
+15 16384 direct gap 0.0
+balanced 3.579 4.015 0 0 0 []
+blocked 3.371 3.991 0 6 3 []
+default32 1.142 3.944 0 13 0 []
+fused_guard 1.299 3.944 0 12 0 []
+fused_only 1.142 1.681 0 14 0 []
+stability 3.502 4.015 1 1 0 []
+tie 0.0 0.753 14 14 0 []
+tuned13 0.446 1.736 0 14 0 []
+tuned15 0.0 0.939 0 14 0 []
+2-17161163871.zip INTEL(R) XEON(R) PLATINUM 8573C 512
+['gcc@sha256:923dc680fad02d5dd652b722bd0db26a616aa017d6674389bcaa6141c2e0e872', 'g++ (GCC) 13.5.0']
+calibration 1050 89.33
+fresh 672 57.16
+holdout 1050 91.26
+13 4096 direct gap 2.029075883634268
+13 16384 direct gap 0.3433184492194763
+15 4096 direct gap 1.7968023915329812
+15 16384 direct gap 0.3138844591175416
+balanced 2.715 3.667 0 0 0 []
+blocked 2.692 3.738 0 3 4 []
+default32 1.055 2.456 0 14 0 []
+fused_guard 1.249 3.579 0 12 0 []
+fused_only 1.055 2.456 0 14 0 []
+stability 2.715 3.667 2 2 0 []
+tie 1.043 2.943 14 13 0 []
+tuned13 1.235 2.241 0 14 0 []
+tuned15 1.027 2.553 0 14 0 []

@@ -1,0 +1,25 @@
+series,file,cpu,n,arm,pps,us,reference,paired_pct,calc_reduction_pct,wins36,wins6,best_HEXL,vs_HEXL_pct
+first,x-17158489333.zip,AMD EPYC 9V74 80-Core Processor,4096,13-fused,16416.8,43.188,13-fused,0.0,-0.0,0,0,hexl_shared,0.851
+first,x-17158489333.zip,AMD EPYC 9V74 80-Core Processor,4096,13-candidate,16540.5,41.961,13-fused,0.825,2.899,27,5,hexl_shared,1.611
+first,x-17158489333.zip,AMD EPYC 9V74 80-Core Processor,4096,15-fused,16519.04,42.802,13-fused,0.871,0.927,25,6,hexl_shared,1.479
+first,x-17158489333.zip,AMD EPYC 9V74 80-Core Processor,4096,15-candidate,16646.13,41.492,15-fused,0.555,3.09,29,5,hexl_shared,2.26
+first,x-17158489333.zip,AMD EPYC 9V74 80-Core Processor,4096,hexl,16194.42,45.238,13-fused,-1.61,-4.683,8,0,hexl_shared,-0.515
+first,x-17158489333.zip,AMD EPYC 9V74 80-Core Processor,4096,hexl_shared,16278.26,45.175,13-fused,-0.721,-4.648,10,2,hexl_shared,0.0
+first,x-17158489333.zip,AMD EPYC 9V74 80-Core Processor,16384,13-fused,4064.2,192.821,13-fused,0.0,-0.0,0,0,hexl_shared,1.869
+first,x-17158489333.zip,AMD EPYC 9V74 80-Core Processor,16384,13-candidate,4084.35,188.269,13-fused,0.505,2.375,26,5,hexl_shared,2.374
+first,x-17158489333.zip,AMD EPYC 9V74 80-Core Processor,16384,15-fused,4083.45,188.674,13-fused,0.567,2.164,28,6,hexl_shared,2.352
+first,x-17158489333.zip,AMD EPYC 9V74 80-Core Processor,16384,15-candidate,4109.28,183.542,15-fused,0.549,2.679,27,5,hexl_shared,2.999
+first,x-17158489333.zip,AMD EPYC 9V74 80-Core Processor,16384,hexl,3978.74,206.239,13-fused,-2.028,-7.258,7,0,hexl_shared,-0.273
+first,x-17158489333.zip,AMD EPYC 9V74 80-Core Processor,16384,hexl_shared,3989.62,204.561,13-fused,-1.881,-6.262,5,0,hexl_shared,0.0
+first,x-17160641725.zip,Intel(R) Xeon(R) 6975P-C,4096,13-fused,17436.38,48.947,13-fused,0.0,-0.0,0,0,hexl_shared,-0.062
+first,x-17160641725.zip,Intel(R) Xeon(R) 6975P-C,4096,13-candidate,17605.92,47.026,13-fused,0.912,3.924,33,6,hexl_shared,0.91
+first,x-17160641725.zip,Intel(R) Xeon(R) 6975P-C,4096,15-fused,17478.39,48.253,13-fused,0.203,1.44,26,5,hexl_shared,0.179
+first,x-17160641725.zip,Intel(R) Xeon(R) 6975P-C,4096,15-candidate,17669.26,46.294,15-fused,1.015,3.975,29,6,hexl_shared,1.273
+first,x-17160641725.zip,Intel(R) Xeon(R) 6975P-C,4096,hexl,17402.3,44.956,13-fused,-0.165,8.144,14,1,hexl_shared,-0.257
+first,x-17160641725.zip,Intel(R) Xeon(R) 6975P-C,4096,hexl_shared,17447.21,44.611,13-fused,0.129,8.825,23,4,hexl_shared,0.0
+first,x-17160641725.zip,Intel(R) Xeon(R) 6975P-C,16384,13-fused,4313.55,218.811,13-fused,0.0,-0.0,0,0,hexl_shared,1.392
+first,x-17160641725.zip,Intel(R) Xeon(R) 6975P-C,16384,13-candidate,4358.38,208.107,13-fused,1.06,4.833,29,6,hexl_shared,2.446
+first,x-17160641725.zip,Intel(R) Xeon(R) 6975P-C,16384,15-fused,4350.49,212.984,13-fused,0.909,2.671,31,6,hexl_shared,2.26
+first,x-17160641725.zip,Intel(R) Xeon(R) 6975P-C,16384,15-candidate,4395.53,204.004,15-fused,1.063,4.211,29,5,hexl_shared,3.319
+first,x-17160641725.zip,Intel(R) Xeon(R) 6975P-C,16384,hexl,4217.81,213.043,13-fused,-2.261,2.693,2,0,hexl_shared,-0.859
+first,x-17160641725.zip,Intel(R) Xeon(R) 6975P-C,16384,hexl_shared,4254.34,208.501,13-fused,-1.348,4.711,6,0,hexl_shared,0.0
