@@ -49,7 +49,7 @@ jobs:
           use-github-cache: false
           use-mathlib-cache: true
       - name: Confirm proof candidate
-        run: test "$(git hash-object formal_algebra/f04/FormalAlgebra/NTTUnifiedR4Arithmetic.lean)" = 46a1c86876dedb1d9871cafaa77098baa388eff4
+        run: test "$(git hash-object formal_algebra/f04/FormalAlgebra/NTTUnifiedR4Arithmetic.lean)" = 444cd26a7c1a50e8683e3c4dbfb805267aeef4c6
       - name: Check arithmetic module and axioms
         working-directory: formal_algebra/f04
         run: |
