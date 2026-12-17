@@ -200,5 +200,38 @@ guard only if it is validated independently.
 G6f should therefore evaluate four precommitted policies on fresh independent
 seeds: balanced, blocked, stability-penalized, and recalibration-on-tie, while
 keeping engines frozen and never using holdout results to choose the winner.
-Priority scenarios: 9V45 4,096/224, 4,096/512, 16,384/384, 16,384/160; 9V74
-16,384/192 (K13_0 vs K13_2); Xeon 8573C as independent control.
+Priority scenarios: 9V45 4,096/224, 4,096/512, 16,384/384, 16,384/160,
+**4,096/160 (watch)**, 9V74 16,384/192 (K13_0 vs K13_2); Xeon 8573C as
+independent control.
+
+## Retrospective G6f simulation (2026-12-17): ranking audit
+
+The narrative's rank claims were checked directly on the G6d calibration
+records (PRDU API32 arms at T4; first 3 calibration replicas vs all 5; holdout
+rank):
+
+| Scenario 9V45 | K13_2 cal3 rank | K13_2 cal5 rank | K13_2 holdout rank |
+|---|---:|---:|---:|
+| 4,096/224 | **4th** | **3rd** | **1st** (K13_0 is 6th) |
+| 16,384/384 | **2nd** | **2nd** | **1st** (K13_0 is 6th) |
+
+Thus “recalibrate only the top two candidates” cannot fix 4,096/224 (K13_2 is
+4th with three replicas and 3rd with five, and its holdout is 1st). Repeating
+the **same inputs** preserves the bias: the 2%-band recalibration reproduces
+the five-replica median (0.43%) and leaves the worst case at 10.11%. That is
+consistent with the reported simulation; the full 3,500-combination package
+and its scripts were not attached locally and are not independently reproduced
+here, so the 52/84/36/252 additional-trial counts and policy medians remain
+reported results, while the rank/bias mechanics are verified.
+
+**4,096/160 watchdog confirmed from G6d:** balanced (K13_0) 3.98%, while
+blocked/g6b (c1_0) 6.72%; K13_2 is 4th in cal5 and 6th in holdout there. A
+recalibration rule that selects c1_0/K13_2 can therefore lose 6.72% where
+balanced gets 3.98%.
+
+The practical consequence is that **diversity of calibration operands matters
+as much as the number of repetitions**. G6f should use fresh independent
+operands for every recalibration round (not extra replicas of the same input),
+make the paired K13_0 vs K13_2 comparison mandatory when both are available
+(alternating execution order), and precommit the band/threshold before any
+holdout. The added 4,096/160 watch scenario is now in the priority list.
