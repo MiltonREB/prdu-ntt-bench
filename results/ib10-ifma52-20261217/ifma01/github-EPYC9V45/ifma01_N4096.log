@@ -1,0 +1,7 @@
+ifma01 N=4096 passes=10000 NTT_prime_p50=1125899831345153 (p50 mod 2^22=1)
+correctness: v16_p30_mismatch=0 ifma_p30_mismatch=0 ifma_p50_mismatch=0
+bench v16_p30        ns_per_elem=0.1631 Melem_s=6132.41 checksum=7738853923
+bench ifma_p30       ns_per_elem=0.3222 Melem_s=3103.35 checksum=0
+bench ifma_p50       ns_per_elem=0.3310 Melem_s=3020.89 checksum=4594477319596839375
+bench scalar_p30     ns_per_elem=1.1491 Melem_s=870.21 checksum=4594477307545514584
+bench scalar_p50     ns_per_elem=1.1374 Melem_s=879.16 checksum=4599958809058325326

@@ -1,0 +1,2 @@
+P30 998244353 prime True bits 30
+P50 1125899831345153 prime True bits 50 P50 % 2^22 = 1 P50 < 2^50 = True
