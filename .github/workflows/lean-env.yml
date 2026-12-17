@@ -1,0 +1,222 @@
+name: Lean 4.34.1 Mathlib public environment
+on:
+  push:
+    branches: ['ci/r4a-lean-20261217']
+    paths: ['.github/workflows/lean-env.yml']
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Fetch pinned public Mathlib
+        run: |
+          set -euo pipefail
+          git init mathlib
+          cd mathlib
+          git remote add origin https://github.com/leanprover-community/mathlib4.git
+          git fetch --depth=1 origin d13f23b723b8a846827a245b89c10fc7d3f11612
+          git checkout --detach FETCH_HEAD
+          cat lean-toolchain
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Prepare Lean and compiled modules
+        working-directory: mathlib
+        run: |
+          set -euo pipefail
+          lean --version
+          lake exe cache get
+          echo 'import Mathlib' > Check.lean
+          lake env lean Check.lean
+          mkdir -p ../dist/lean/bin ../dist/lean/lib ../dist/math
+          prefix=$(lean --print-prefix)
+          cp "$prefix/bin/lean" ../dist/lean/bin/
+          cp -a "$prefix"/lib/lean ../dist/lean/lib/
+          cp -a "$prefix"/lib/*.so* ../dist/lean/lib/ || true
+          rsync -a --prune-empty-dirs --include='*/' --include='*.olean*' --include='*.ir' --include='*.so' --exclude='*' .lake/build/lib/lean/ ../dist/math/
+          for d in .lake/packages/*/.lake/build/lib/lean; do
+            rsync -a --prune-empty-dirs --include='*/' --include='*.olean*' --include='*.ir' --include='*.so' --exclude='*' "$d/" ../dist/math/
+          done
+          cd ../dist
+          find lean -type f \( -name '*.a' -o -name '*.ilean' \) -delete
+          env -u LEAN_SYSROOT LEAN_PATH="$PWD/math" ./lean/bin/lean ../mathlib/Check.lean
+          du -sh *
+          tar -cf - lean math | zstd -T2 -3 | split -b 80M - ../lean.zst.
+          cd ..
+          sha256sum lean.zst.* > lean.sha256
+          mkdir -p chunks
+          for f in lean.zst.*; do mv "$f" "chunks/$f"; done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: hashFiles('chunks/lean.zst.aa') != ''
+        with:
+          name: part-aa
+          compression-level: 0
+          path: chunks/lean.zst.aa
+          retention-days: 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: hashFiles('chunks/lean.zst.ab') != ''
+        with:
+          name: part-ab
+          compression-level: 0
+          path: chunks/lean.zst.ab
+          retention-days: 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: hashFiles('chunks/lean.zst.ac') != ''
+        with:
+          name: part-ac
+          compression-level: 0
+          path: chunks/lean.zst.ac
+          retention-days: 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: hashFiles('chunks/lean.zst.ad') != ''
+        with:
+          name: part-ad
+          compression-level: 0
+          path: chunks/lean.zst.ad
+          retention-days: 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: hashFiles('chunks/lean.zst.ae') != ''
+        with:
+          name: part-ae
+          compression-level: 0
+          path: chunks/lean.zst.ae
+          retention-days: 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: hashFiles('chunks/lean.zst.af') != ''
+        with:
+          name: part-af
+          compression-level: 0
+          path: chunks/lean.zst.af
+          retention-days: 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: hashFiles('chunks/lean.zst.ag') != ''
+        with:
+          name: part-ag
+          compression-level: 0
+          path: chunks/lean.zst.ag
+          retention-days: 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: hashFiles('chunks/lean.zst.ah') != ''
+        with:
+          name: part-ah
+          compression-level: 0
+          path: chunks/lean.zst.ah
+          retention-days: 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: hashFiles('chunks/lean.zst.ai') != ''
+        with:
+          name: part-ai
+          compression-level: 0
+          path: chunks/lean.zst.ai
+          retention-days: 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: hashFiles('chunks/lean.zst.aj') != ''
+        with:
+          name: part-aj
+          compression-level: 0
+          path: chunks/lean.zst.aj
+          retention-days: 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: hashFiles('chunks/lean.zst.ak') != ''
+        with:
+          name: part-ak
+          compression-level: 0
+          path: chunks/lean.zst.ak
+          retention-days: 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: hashFiles('chunks/lean.zst.al') != ''
+        with:
+          name: part-al
+          compression-level: 0
+          path: chunks/lean.zst.al
+          retention-days: 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: hashFiles('chunks/lean.zst.am') != ''
+        with:
+          name: part-am
+          compression-level: 0
+          path: chunks/lean.zst.am
+          retention-days: 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: hashFiles('chunks/lean.zst.an') != ''
+        with:
+          name: part-an
+          compression-level: 0
+          path: chunks/lean.zst.an
+          retention-days: 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: hashFiles('chunks/lean.zst.ao') != ''
+        with:
+          name: part-ao
+          compression-level: 0
+          path: chunks/lean.zst.ao
+          retention-days: 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: hashFiles('chunks/lean.zst.ap') != ''
+        with:
+          name: part-ap
+          compression-level: 0
+          path: chunks/lean.zst.ap
+          retention-days: 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: hashFiles('chunks/lean.zst.aq') != ''
+        with:
+          name: part-aq
+          compression-level: 0
+          path: chunks/lean.zst.aq
+          retention-days: 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: hashFiles('chunks/lean.zst.ar') != ''
+        with:
+          name: part-ar
+          compression-level: 0
+          path: chunks/lean.zst.ar
+          retention-days: 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: hashFiles('chunks/lean.zst.as') != ''
+        with:
+          name: part-as
+          compression-level: 0
+          path: chunks/lean.zst.as
+          retention-days: 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: hashFiles('chunks/lean.zst.at') != ''
+        with:
+          name: part-at
+          compression-level: 0
+          path: chunks/lean.zst.at
+          retention-days: 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: hashFiles('chunks/lean.zst.au') != ''
+        with:
+          name: part-au
+          compression-level: 0
+          path: chunks/lean.zst.au
+          retention-days: 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: hashFiles('chunks/lean.zst.av') != ''
+        with:
+          name: part-av
+          compression-level: 0
+          path: chunks/lean.zst.av
+          retention-days: 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: hashFiles('chunks/lean.zst.aw') != ''
+        with:
+          name: part-aw
+          compression-level: 0
+          path: chunks/lean.zst.aw
+          retention-days: 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: hashFiles('chunks/lean.zst.ax') != ''
+        with:
+          name: part-ax
+          compression-level: 0
+          path: chunks/lean.zst.ax
+          retention-days: 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: checksums
+          path: lean.sha256
+          retention-days: 1
