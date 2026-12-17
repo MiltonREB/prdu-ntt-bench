@@ -1,0 +1,56 @@
+name: IB10 G6f product replication on 9V45 or 8573C
+on:
+  push:
+    branches: ['ci/ib10-g6f-paired-20261217']
+    paths: ['.github/workflows/ib10-g6fp-target.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-22.04, role: target, slot: a}
+          - {os: ubuntu-24.04, role: target, slot: b}
+          - {os: ubuntu-latest, role: target, slot: c}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Identify runner
+        id: cpu
+        run: |
+          lscpu | grep 'Model name'
+          if [[ "${{ matrix.role }}" != target ]] || grep -Eq '9V45|8573C' /proc/cpuinfo; then
+            echo active=yes >> "$GITHUB_OUTPUT"
+          fi
+      - name: Dependencies
+        if: steps.cpu.outputs.active == 'yes'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential cmake patch unzip
+          python -m pip install numpy==2.3.5
+      - name: Syntax and policy selftest
+        if: steps.cpu.outputs.active == 'yes'
+        run: |
+          bash -n ib10/g6b_full/run_g6d.sh
+          python -m py_compile ib10/g6b_full/g6d_native.py ib10/g6b_full/prepare_g6d.py
+          python ib10/g6b_full/g6d_native.py --selftest
+      - name: Evaluate frozen selectors on fresh batches
+        if: steps.cpu.outputs.active == 'yes'
+        run: python ib10/g6f_product.py "$RUNNER_TEMP/g6f"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.cpu.outputs.active == 'yes'
+        with:
+          name: ib10-g6fp-target-${{ matrix.slot }}
+          path: ${{ runner.temp }}/g6f/
+          if-no-files-found: warn
+          retention-days: 14
