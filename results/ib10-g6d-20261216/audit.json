@@ -1,0 +1,61 @@
+{
+  "run": 49893465762,
+  "branch": "ci/ib10-g6d-blocked-fresh",
+  "commit": "079a35c",
+  "status": "COMPLETE_G6D_BLOCKED_EXPERIMENT",
+  "scope": "New independent operand salts; 5 sizes (4k, 16k, 131k, 262k, 1M); 5 replicas; 5 policies; randomized blocks; inner repetitions 60/24/9/6/3; G6 pending; no promotion.",
+  "hosts": [
+    {
+      "leg": "ubuntu-22.04",
+      "host": "AMD EPYC 9V45",
+      "isa": 512,
+      "trials": 12600,
+      "calibration": {"rows": 6300, "PASS_EXACTNESS": 5940, "OOM_KILLED": 360},
+      "holdout": {"rows": 6300, "PASS_EXACTNESS": 5940, "OOM_KILLED": 360},
+      "decisions_per_policy": 35,
+      "policies": {
+        "balanced_prdu32": {"passes": 35, "median_pct": 1.5505745083739253, "max_pct": 10.106695198303528, "external_choices": 0, "g5": false},
+        "blocked_hybrid": {"passes": 35, "median_pct": 0.4545647259656116, "max_pct": 5.63774987339738, "external_choices": 14, "g5": false},
+        "blocked_prdu32": {"passes": 35, "median_pct": 2.319217768268611, "max_pct": 9.538257496901226, "external_choices": 0, "g5": false},
+        "g6b_control": {"passes": 35, "median_pct": 2.7401919815214115, "max_pct": 10.106695198303528, "external_choices": 0, "g5": false},
+        "hybrid_control": {"passes": 35, "median_pct": 0.0, "max_pct": 4.758808833405004, "external_choices": 14, "g5": true}
+      },
+      "calibration_dispersion_spread_median_pct": {"4096": 7.09, "16384": 8.03, "131072": 7.84, "262144": 6.96, "1048576": 6.88}
+    },
+    {
+      "leg": "ubuntu-24.04",
+      "host": "AMD EPYC 9V74",
+      "isa": 512,
+      "trials": 12600,
+      "calibration": {"rows": 6300, "PASS_EXACTNESS": 5915, "OOM_KILLED": 385},
+      "holdout": {"rows": 6300, "PASS_EXACTNESS": 5915, "OOM_KILLED": 385},
+      "decisions_per_policy": 35,
+      "policies": {
+        "balanced_prdu32": {"passes": 35, "median_pct": 0.3520272501493338, "max_pct": 2.612663400465831, "external_choices": 0, "g5": true},
+        "blocked_hybrid": {"passes": 35, "median_pct": 0.01414612510380886, "max_pct": 2.2088243823060516, "external_choices": 0, "g5": true},
+        "blocked_prdu32": {"passes": 35, "median_pct": 0.01414612510380886, "max_pct": 2.2088243823060516, "external_choices": 0, "g5": true},
+        "g6b_control": {"passes": 35, "median_pct": 0.0, "max_pct": 2.2088243823060516, "external_choices": 0, "g5": true},
+        "hybrid_control": {"passes": 35, "median_pct": 0.3520272501493338, "max_pct": 2.612663400465831, "external_choices": 0, "g5": true}
+      },
+      "calibration_dispersion_spread_median_pct": {"4096": 0.86, "16384": 0.80, "131072": 2.16, "262144": 2.23, "1048576": 1.71}
+    }
+  ],
+  "totals": {
+    "hosts": 2,
+    "trials": 25200,
+    "exactness_confirmed": 23710,
+    "oom_killed": 1490,
+    "decisions_per_policy": 70,
+    "policy_decisions_total": 350,
+    "all_selected_pass": true,
+    "g5_met_for_prdu_policies_on_both_hosts": false,
+    "avx2_hosts": 0
+  },
+  "reading": [
+    "Both G6d hosts exposed AVX-512; the planned AVX2 9,450-trial leg did not run, so G6d confirms only AVX-512 behavior (EPYC 9V45 and EPYC 9V74).",
+    "On EPYC 9V74 every policy meets G5; blocked PRDU32 median 0.014% / max 2.21%.",
+    "On EPYC 9V45 only hybrid_control (14 external choices) meets G5; PRDU-only policies fail max (blocked 9.54%, balanced 10.11%, g6b control 10.11%); blocked_hybrid uses 14 external choices and still reaches max 5.64%.",
+    "Calibration spread fell strongly on EPYC 9V74 (0.8-2.2% median) but remained 6.9-8.0% on EPYC 9V45; the longer/blocked protocol did not stabilize the first host.",
+    "G6 remains pending; no promotion; hybrid external choices are not PRDU engine improvements."
+  ]
+}
