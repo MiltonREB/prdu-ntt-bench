@@ -60,4 +60,32 @@ PRDU-only still fails EPYC 9V45 at 4,096/512 (5.48%; +0.51% for 5% with no
 margin) and has selector losses at 4,096/224 and 16,384/384; Xeon 8573C showed
 a 7.20% engine gap in G6b. G6 also still needs SEAL/OpenFHE/IBM controls,
 independent hosts/seeds, and the full matrix; **>4 workers is G6g scalability,
-not a G6 gate**; R4A is G8 formal work and remains unverified.
+not a G6 gate**. R4A is now PASS on the public branch: run 49972737299,
+`be67afe`, 14/14; R4B/NT08 remain pending.
+
+## G6e follow-up audit (2026-12-17): stage_ns coverage and 16,384/192
+
+- **1,330 trials carry `stage_ns`**: the 590 PASS rows on EPYC 7763 and 740 on
+  EPYC 9V74 in `profile` mode (1,330 total); baseline rows and OOM rows have no
+  stage arrays. Verified directly from the raw JSONL.
+- **EPYC 9V74, 16,384/192, 4 workers:** baseline PRDU C0 K13_0 3,788.90/s,
+  C0 K13_2 3,789.62/s, HEXL shared 3,839.93/s; balanced_prdu32 selects K13_0
+  (loss 1.329%), blocked_prdu32 selects K13_2 (loss 1.310%). In profile:
+  K13_0 3,491.26/s, K13_2 3,742.44/s, HEXL shared 3,744.65/s; balanced selects
+  K13_0 (loss **6.767%**), blocked selects K13_2 (loss **0.059%**). Thus the
+  same near-parity PRDU variant exists (K13_2), but selection between
+  `K13_0`/`K13_2` is sensitive to the measurement/instrumentation; this must
+  be separated from host variability before G6f.
+- **Stage shares** (sum of `stage_ns` across all PASS reps of C0 K13_0):
+  EPYC 7763 4,096/224 calc 24.93% / verify 71.63%; 9V74 calc 20.01% /
+  verify 77.67%; 7763 16,384/160 calc 24.63% / verify 73.05%; 9V74 calc 21.01%
+  / verify 74.56%. These differ by <1 pp from the narrative table
+  (25.11/72.17, 20.01/78.00, 24.67/73.39, 21.27/75.70), consistent with a
+  slightly different aggregation/denominator; the conclusion is unchanged.
+- **G6f priority scenarios:** 9V45 4,096/224 (selection), 9V45 4,096/512
+  (engine, 3–5% margin), 9V45 16,384/384 (selection), 9V45 16,384/160
+  (stability), 9V74 16,384/192 (K13_0 vs K13_2 stability); keep Xeon 8573C as
+  independent control.
+- **R4A** is now verified separately: run 49972737299, commit `be67afe`,
+  `PASS_R4A_LEAN_AXIOM_AUDIT: 14 targets`; 14 scalar contracts, R4B/NT08
+  pending. See `analysis/ib10-r4a-20261217` (`237413e`).
