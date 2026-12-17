@@ -42,6 +42,14 @@ evaluation.
   2.22%/4.29% FAIL. The runs used different compilers and instances; the
   compiler/instance/patch contribution is not isolated. Do not treat the
   first-run PASS as a stable Xeon 8573C G5 pass.
+- **Compiler correlation (from artifact `compiler.txt`):** Xeon 8573C first
+  PASS used Ubuntu 24.04 **g++ 15.2.0**; corrected FAILs used Ubuntu 22.04
+  **g++ 11.4.0** (3.59%/4.37%) and Ubuntu 24.04 **g++ 13.3.0** (2.43%/4.07%).
+  EPYC 9V45 passed with g++13.3.0 (0.47%/2.64%) and g++15.2.0 (0.00%/1.86%).
+  This points to compiler/codegen sensitivity of the small Intel 4,096 path
+  (consistent with the 3.28–4.06% 4,096 losses), but CPU/instance is still
+  confounded. The next experiment should hold host and inputs fixed while
+  comparing g++ 11/13/15.
 
 ## 3. G7 race fix — verified
 
