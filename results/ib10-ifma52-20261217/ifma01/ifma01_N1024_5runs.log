@@ -1,0 +1,35 @@
+ifma01 N=1024 passes=50000 NTT_prime_p50=1125899831345153 (p50 mod 2^22=1)
+correctness: v16_p30_mismatch=0 ifma_p30_mismatch=0 ifma_p50_mismatch=0
+bench v16_p30        ns_per_elem=0.2525 Melem_s=3960.65 checksum=67947623360
+bench ifma_p30       ns_per_elem=0.5488 Melem_s=1822.14 checksum=0
+bench ifma_p50       ns_per_elem=0.4509 Melem_s=2217.71 checksum=14436793331380185
+bench scalar_p30     ns_per_elem=1.3913 Melem_s=718.76 checksum=14436776129437365
+bench scalar_p50     ns_per_elem=1.5041 Melem_s=664.86 checksum=1127534443084180248
+ifma01 N=1024 passes=50000 NTT_prime_p50=1125899831345153 (p50 mod 2^22=1)
+correctness: v16_p30_mismatch=0 ifma_p30_mismatch=0 ifma_p50_mismatch=0
+bench v16_p30        ns_per_elem=0.2464 Melem_s=4058.16 checksum=67947623360
+bench ifma_p30       ns_per_elem=0.5528 Melem_s=1808.84 checksum=0
+bench ifma_p50       ns_per_elem=0.4550 Melem_s=2197.70 checksum=14436793331380185
+bench scalar_p30     ns_per_elem=1.3967 Melem_s=715.96 checksum=14436776129437365
+bench scalar_p50     ns_per_elem=1.5023 Melem_s=665.66 checksum=1127534443084180248
+ifma01 N=1024 passes=50000 NTT_prime_p50=1125899831345153 (p50 mod 2^22=1)
+correctness: v16_p30_mismatch=0 ifma_p30_mismatch=0 ifma_p50_mismatch=0
+bench v16_p30        ns_per_elem=0.2688 Melem_s=3719.58 checksum=67947623360
+bench ifma_p30       ns_per_elem=0.5421 Melem_s=1844.83 checksum=0
+bench ifma_p50       ns_per_elem=0.4715 Melem_s=2120.92 checksum=14436793331380185
+bench scalar_p30     ns_per_elem=1.3800 Melem_s=724.65 checksum=14436776129437365
+bench scalar_p50     ns_per_elem=1.5709 Melem_s=636.60 checksum=1127534443084180248
+ifma01 N=1024 passes=50000 NTT_prime_p50=1125899831345153 (p50 mod 2^22=1)
+correctness: v16_p30_mismatch=0 ifma_p30_mismatch=0 ifma_p50_mismatch=0
+bench v16_p30        ns_per_elem=0.2544 Melem_s=3930.47 checksum=67947623360
+bench ifma_p30       ns_per_elem=0.6317 Melem_s=1582.93 checksum=0
+bench ifma_p50       ns_per_elem=0.4596 Melem_s=2175.98 checksum=14436793331380185
+bench scalar_p30     ns_per_elem=1.3764 Melem_s=726.51 checksum=14436776129437365
+bench scalar_p50     ns_per_elem=1.4962 Melem_s=668.37 checksum=1127534443084180248
+ifma01 N=1024 passes=50000 NTT_prime_p50=1125899831345153 (p50 mod 2^22=1)
+correctness: v16_p30_mismatch=0 ifma_p30_mismatch=0 ifma_p50_mismatch=0
+bench v16_p30        ns_per_elem=0.2490 Melem_s=4015.78 checksum=67947623360
+bench ifma_p30       ns_per_elem=0.5407 Melem_s=1849.60 checksum=0
+bench ifma_p50       ns_per_elem=0.6681 Melem_s=1496.86 checksum=14436793331380185
+bench scalar_p30     ns_per_elem=1.3872 Melem_s=720.86 checksum=14436776129437365
+bench scalar_p50     ns_per_elem=1.5583 Melem_s=641.72 checksum=1127534443084180248
