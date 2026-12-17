@@ -1,0 +1,81 @@
+name: G7 focused product memory checks
+on:
+  push:
+    branches: ['ci/ib10-g6f-replica-20261217']
+    paths: ['.github/workflows/ib10-g7-memory.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Restore pinned public G6f candidate and headers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          gh api repos/MiltonREB/prdu-ntt-bench/actions/artifacts/17081966585/zip > original.zip
+          echo 'eb22522f6fab4814a4553ecd7fac2764d819abe5e6edd057c7c6d140e8511f12  original.zip' | sha256sum -c -
+          unzip -j original.zip native/build/fused.cpp
+          unzip -j original.zip 'native/build/build/F1/fwork/ME032B/deps/*.inc' -d deps
+          cp ib03/adapters/common.hpp .
+          echo 'fda9cecbf9cdb352da665bb0bc0a681abde964fc23c5090ad03be8d09da6f8ed  fused.cpp' | sha256sum -c -
+      - name: ASan UBSan LSan shared plans
+        run: |
+          cat > test.cpp <<'EOF'
+          #include "fused.cpp"
+          #include <cassert>
+          #include <thread>
+          #include <random>
+          #include <iostream>
+          int main(){
+           using bridge_exp::g6f_product32;
+           for(int cycle=0;cycle<3;cycle++)for(int n:{4096,16384}){
+            auto h=d_create(n,P,n==4096?730033:968855178);assert(h);
+            std::vector<uint32_t> z(n);
+            assert(g6f_product32(nullptr,z.data(),z.data())==1);
+            assert(g6f_product32(h,nullptr,z.data())==1);
+            assert(g6f_product32(h,z.data(),nullptr)==1);
+            assert(g6f_product32(h,z.data(),z.data())==1);
+            assert(!d_run32(h,z.data(),0));
+            assert(g6f_product32(h,z.data(),z.data())==1);
+            assert(!d_run32(h,z.data(),1));
+            for(int t:{1,2,4}){
+             std::vector<std::thread> pool;
+             for(int k=0;k<t;k++)pool.emplace_back([=]{
+              std::mt19937 rng(20261217+n+cycle*100+t*10+k);
+              for(int rep=0;rep<12;rep++){
+               std::vector<uint32_t> a(n),b(n),ref(n);
+               for(auto& x:a)x=rng()%P;
+               int j=rep==0?n-1:rng()%n;
+               b[j]=rep==0?P-1:rng()%P;
+               for(int i=0;i<n;i++){
+                auto x=uint64_t(a[i])*b[j]%P;
+                ref[(i+j)%n]=i+j<n?x:(P-x)%P;
+               }
+               auto orig=a,copy=b;
+               (rep%2?a:b)[(rep*1531)%n]=rep%3?P:UINT32_MAX;
+               auto bad=a;
+               assert(g6f_product32(h,a.data(),b.data())==2 && a==bad);
+               a=orig; b=copy;
+               assert(!g6f_product32(h,a.data(),b.data()) && a==ref && b==copy);
+              }
+             });
+             for(auto& x:pool)x.join();
+            }
+            d_destroy(h);
+           }
+           std::cout<<"PASS shared prewarmed plans, 504 products, 504 invalid, 30 state checks, force="<<K11_FORCE_AVX2<<"\n";
+          }
+          EOF
+          set -euo pipefail
+          export OMP_NUM_THREADS=1 ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1
+          for mode in 0 1;do
+           g++ -std=c++17 -O1 -g -pthread -fopenmp -mavx2 -no-pie -fsanitize=address,undefined -fno-omit-frame-pointer -DK5_SHARED=1 -DK4_MODE=0 -DK11_FORCE_AVX2="$mode" -DK13_MODE=0 -DK14_MODE=0 -DN03_FUSED=1 -DN03_VEC_SEPARATE=0 -DN10_VECTOR_IO=1 -Ideps -I. test.cpp -o "check$mode"
+           ./check$mode
+          done
