@@ -1,0 +1,105 @@
+name: G7 integrated lifetime sanitizers
+on:
+  push:
+    branches: ['ci/ib10-g6f-default-20261217']
+    paths: ['.github/workflows/ib10-g7-safe.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  check:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Restore pinned public G6f candidate and headers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          gh api repos/MiltonREB/prdu-ntt-bench/actions/artifacts/17081966585/zip > original.zip
+          echo 'eb22522f6fab4814a4553ecd7fac2764d819abe5e6edd057c7c6d140e8511f12  original.zip' | sha256sum -c -
+          unzip -j original.zip native/build/fused.cpp
+          unzip -j original.zip 'native/build/build/F1/fwork/ME032B/deps/*.inc' -d deps
+          cp ib03/adapters/common.hpp .
+          echo 'fda9cecbf9cdb352da665bb0bc0a681abde964fc23c5090ad03be8d09da6f8ed  fused.cpp' | sha256sum -c -
+      - name: Verify fixed source with TSan, ASan, UBSan and leaks
+        run: |
+          cat > life.cpp <<'EOF'
+          #include "fused.cpp"
+          #include <atomic>
+          #include <cassert>
+          #include <iostream>
+          #include <thread>
+          using Handle=std::shared_ptr<void>;
+          static Handle prepare(int n) {
+           Handle p(d_create(n,P,n==4096?730033:968855178),d_destroy);
+           assert(p);
+           std::vector<uint32_t> a(n);
+           assert(d_run32(p.get(),a.data(),0)==0);
+           assert(d_run32(p.get(),a.data(),1)==0);
+           return p;
+          }
+          static void exercise(const Handle& p,int n,int seed) {
+           std::vector<uint32_t> a(n),b(n);
+           for(int i=0;i<n;++i)a[i]=(uint64_t(i+seed)*31337)%P;
+           auto original=a;
+           b[n-1]=1;
+           assert(bridge_exp::g6f_product32(p.get(),a.data(),b.data())==0);
+           for(int i=0;i<n-1;i++)assert(a[i]==(P-original[i+1])%P);
+           assert(a[n-1]==original[0]);
+          }
+          int main(){
+           for(int n:{4096,16384})for(int k=0;k<5;k++){
+            auto shared=prepare(n);
+            std::weak_ptr<void> watch(shared);
+            std::atomic<int> ready{0};
+            std::vector<std::thread> pool;
+            for(int t=0;t<4;t++)pool.emplace_back([&,h=shared,t](){
+             ++ready;
+             while(ready.load()<5)std::this_thread::yield();
+             for(int j=0;j<5;j++){
+              auto own=prepare(n);
+              exercise(own,n,1+t+j);
+              exercise(h,n,1+k+t);
+             }
+            });
+            while(ready.load()!=4)std::this_thread::yield();
+            shared.reset();assert(!watch.expired());
+            ++ready;
+            for(auto& t:pool)t.join();
+            assert(watch.expired());
+           }
+           std::cout<<"PASS 210 plans 400 products 10 shared owner releases force="<<K11_FORCE_AVX2<<std::endl;
+          }
+          EOF
+          python3 ib10/g7_fix_dispatch.py
+          set -euo pipefail
+          export OMP_NUM_THREADS=1 TSAN_OPTIONS=halt_on_error=1:exitcode=77
+          run_test(){
+           g++ -std=c++17 -O1 -g -pthread -fopenmp -mavx2 -no-pie -fsanitize=thread -fno-omit-frame-pointer -DK5_SHARED=1 -DK4_MODE=0 -DK11_FORCE_AVX2="$1" -DK13_MODE=0 -DK14_MODE=0 -DN03_FUSED=1 -DN03_VEC_SEPARATE=0 -DN10_VECTOR_IO=1 -Ideps -I. life.cpp -o check
+           for i in {1..12}; do
+             if ./check > result.txt 2>&1; then cat result.txt; return 0; fi
+             if ! grep -q 'unexpected memory mapping' result.txt; then cat result.txt; return 1; fi
+           done
+           cat result.txt; return 2
+          }
+          run_test 0
+          run_test 1
+          set -euo pipefail
+          export OMP_NUM_THREADS=1 TSAN_OPTIONS=halt_on_error=1:exitcode=77
+          run_test(){
+           g++ -std=c++17 -O1 -g -pthread -fopenmp -mavx2 -no-pie -fsanitize=address,undefined -fno-omit-frame-pointer -DK5_SHARED=1 -DK4_MODE=0 -DK11_FORCE_AVX2="$1" -DK13_MODE=0 -DK14_MODE=0 -DN03_FUSED=1 -DN03_VEC_SEPARATE=0 -DN10_VECTOR_IO=1 -Ideps -I. life.cpp -o check
+           for i in {1..12}; do
+             if ./check > result.txt 2>&1; then cat result.txt; return 0; fi
+             if ! grep -q 'unexpected memory mapping' result.txt; then cat result.txt; return 1; fi
+           done
+           cat result.txt; return 2
+          }
+          
+          export UBSAN_OPTIONS=halt_on_error=1
+          export ASAN_OPTIONS=detect_leaks=1:halt_on_error=1
+          run_test 0
+          run_test 1
