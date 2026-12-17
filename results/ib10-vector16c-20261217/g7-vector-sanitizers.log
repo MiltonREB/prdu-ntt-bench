@@ -1,0 +1,256 @@
+﻿2026-12-17T20:48:35.7853896Z Current runner version: '2.338.2'
+2026-12-17T20:48:35.7870940Z ##[group]Runner Image Provisioner
+2026-12-17T20:48:35.7871441Z Hosted Compute Agent
+2026-12-17T20:48:35.7871760Z Version: 20261207.648
+2026-12-17T20:48:35.7872128Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-17T20:48:35.7872513Z Build Date: 2026-12-07T12:11:09Z
+2026-12-17T20:48:35.7872886Z Worker ID: {72009cb8-d9a7-4531-b4ed-964705823694}
+2026-12-17T20:48:35.7873263Z Region: centralus
+2026-12-17T20:48:35.7873565Z Cloud: Azure
+2026-12-17T20:48:35.7873863Z ##[endgroup]
+2026-12-17T20:48:35.7874688Z ##[group]Operating System
+2026-12-17T20:48:35.7875004Z Ubuntu
+2026-12-17T20:48:35.7875325Z 22.04.5
+2026-12-17T20:48:35.7875596Z LTS
+2026-12-17T20:48:35.7875903Z ##[endgroup]
+2026-12-17T20:48:35.7876199Z ##[group]Runner Image
+2026-12-17T20:48:35.7876502Z Image: ubuntu-22.04
+2026-12-17T20:48:35.7876833Z Version: 20261213.390.1
+2026-12-17T20:48:35.7877750Z Included Software: https://github.com/actions/runner-images/blob/ubuntu22/20261213.390/images/ubuntu/Ubuntu2204-Readme.md
+2026-12-17T20:48:35.7878575Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu22%2F20261213.390
+2026-12-17T20:48:35.7879065Z ##[endgroup]
+2026-12-17T20:48:35.7879901Z ##[group]GITHUB_TOKEN Permissions
+2026-12-17T20:48:35.7881187Z Actions: read
+2026-12-17T20:48:35.7881518Z Contents: read
+2026-12-17T20:48:35.7881818Z Metadata: read
+2026-12-17T20:48:35.7882118Z ##[endgroup]
+2026-12-17T20:48:35.7883408Z Secret source: Actions
+2026-12-17T20:48:35.7883920Z Cache mode: write
+2026-12-17T20:48:35.7884298Z Prepare workflow directory
+2026-12-17T20:48:35.8089558Z Prepare all required actions
+2026-12-17T20:48:35.8135022Z Getting action download info
+2026-12-17T20:48:36.0333927Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2026-12-17T20:48:36.2402146Z Complete job name: check (b)
+2026-12-17T20:48:36.2949115Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-12-17T20:48:36.2949638Z with:
+2026-12-17T20:48:36.2949884Z   persist-credentials: false
+2026-12-17T20:48:36.2950179Z   repository: MiltonREB/prdu-ntt-bench
+2026-12-17T20:48:36.2952374Z   token: ***
+2026-12-17T20:48:36.2952609Z   ssh-strict: true
+2026-12-17T20:48:36.2952848Z   ssh-user: git
+2026-12-17T20:48:36.2953140Z   clean: true
+2026-12-17T20:48:36.2953383Z   sparse-checkout-cone-mode: true
+2026-12-17T20:48:36.2953666Z   fetch-depth: 1
+2026-12-17T20:48:36.2953905Z   fetch-tags: false
+2026-12-17T20:48:36.2954152Z   show-progress: true
+2026-12-17T20:48:36.2954396Z   lfs: false
+2026-12-17T20:48:36.2954624Z   submodules: false
+2026-12-17T20:48:36.2954874Z   set-safe-directory: true
+2026-12-17T20:48:36.2955232Z ##[endgroup]
+2026-12-17T20:48:36.3598655Z Syncing repository: MiltonREB/prdu-ntt-bench
+2026-12-17T20:48:36.3599914Z ##[group]Getting Git version info
+2026-12-17T20:48:36.3600419Z Working directory is '/home/runner/work/prdu-ntt-bench/prdu-ntt-bench'
+2026-12-17T20:48:36.3601147Z [command]/usr/bin/git version
+2026-12-17T20:48:36.3624145Z git version 2.56.1
+2026-12-17T20:48:36.3636274Z ##[endgroup]
+2026-12-17T20:48:36.3647284Z Temporarily overriding HOME='/home/runner/work/_temp/671602f7-ec3f-4af4-b168-00cbd1d574bc' before making global git config changes
+2026-12-17T20:48:36.3648886Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-17T20:48:36.3652526Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/prdu-ntt-bench/prdu-ntt-bench
+2026-12-17T20:48:36.3677642Z Deleting the contents of '/home/runner/work/prdu-ntt-bench/prdu-ntt-bench'
+2026-12-17T20:48:36.3680089Z ##[group]Initializing the repository
+2026-12-17T20:48:36.3683590Z [command]/usr/bin/git init /home/runner/work/prdu-ntt-bench/prdu-ntt-bench
+2026-12-17T20:48:36.3744549Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-17T20:48:36.3745297Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-17T20:48:36.3746246Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-17T20:48:36.3746668Z hint: call:
+2026-12-17T20:48:36.3746890Z hint:
+2026-12-17T20:48:36.3747701Z hint: 	git config --global init.defaultBranch <name>
+2026-12-17T20:48:36.3748024Z hint:
+2026-12-17T20:48:36.3748333Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-17T20:48:36.3748822Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-17T20:48:36.3749220Z hint:
+2026-12-17T20:48:36.3749446Z hint: 	git branch -m <name>
+2026-12-17T20:48:36.3749700Z hint:
+2026-12-17T20:48:36.3750041Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-17T20:48:36.3750634Z Initialized empty Git repository in /home/runner/work/prdu-ntt-bench/prdu-ntt-bench/.git/
+2026-12-17T20:48:36.3752904Z [command]/usr/bin/git remote add origin https://github.com/MiltonREB/prdu-ntt-bench
+2026-12-17T20:48:36.3789658Z ##[endgroup]
+2026-12-17T20:48:36.3790329Z ##[group]Disabling automatic garbage collection
+2026-12-17T20:48:36.3790956Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-17T20:48:36.3809702Z ##[endgroup]
+2026-12-17T20:48:36.3810346Z ##[group]Setting up auth
+2026-12-17T20:48:36.3819034Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-17T20:48:36.3865459Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-17T20:48:36.4042294Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-17T20:48:36.4066127Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-17T20:48:36.4174324Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-17T20:48:36.4198507Z ##[endgroup]
+2026-12-17T20:48:36.4199061Z ##[group]Fetching the repository
+2026-12-17T20:48:36.4204024Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +1beb6732e39af293c7b5ea8d57c7abeda830f26c:refs/remotes/origin/ci/ib10-g6f-default-20261217
+2026-12-17T20:48:36.7989586Z From https://github.com/MiltonREB/prdu-ntt-bench
+2026-12-17T20:48:36.7990717Z  * [new ref]         1beb6732e39af293c7b5ea8d57c7abeda830f26c -> origin/ci/ib10-g6f-default-20261217
+2026-12-17T20:48:36.7992718Z ##[endgroup]
+2026-12-17T20:48:36.7993403Z ##[group]Determining the checkout info
+2026-12-17T20:48:36.7994614Z ##[endgroup]
+2026-12-17T20:48:36.7998725Z [command]/usr/bin/git sparse-checkout disable
+2026-12-17T20:48:36.8023186Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-17T20:48:36.8038436Z ##[group]Checking out the ref
+2026-12-17T20:48:36.8040903Z [command]/usr/bin/git checkout --progress --force -B ci/ib10-g6f-default-20261217 refs/remotes/origin/ci/ib10-g6f-default-20261217
+2026-12-17T20:48:36.8103242Z Switched to a new branch 'ci/ib10-g6f-default-20261217'
+2026-12-17T20:48:36.8104883Z branch 'ci/ib10-g6f-default-20261217' set up to track 'origin/ci/ib10-g6f-default-20261217'.
+2026-12-17T20:48:36.8106859Z ##[endgroup]
+2026-12-17T20:48:36.8130072Z [command]/usr/bin/git log -1 --format=%H
+2026-12-17T20:48:36.8150453Z 1beb6732e39af293c7b5ea8d57c7abeda830f26c
+2026-12-17T20:48:36.8159701Z ##[group]Removing auth
+2026-12-17T20:48:36.8160176Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-17T20:48:36.8177613Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-17T20:48:36.8295405Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-17T20:48:36.8310236Z http.https://github.com/.extraheader
+2026-12-17T20:48:36.8320899Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-17T20:48:36.8339458Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-17T20:48:36.8454937Z ##[endgroup]
+2026-12-17T20:48:36.8599609Z ##[group]Run set -eu
+2026-12-17T20:48:36.8600000Z [36;1mset -eu[0m
+2026-12-17T20:48:36.8600471Z [36;1mgh api repos/MiltonREB/prdu-ntt-bench/actions/artifacts/17081966585/zip > original.zip[0m
+2026-12-17T20:48:36.8601260Z [36;1mecho 'eb22522f6fab4814a4553ecd7fac2764d819abe5e6edd057c7c6d140e8511f12  original.zip' | sha256sum -c -[0m
+2026-12-17T20:48:36.8601895Z [36;1munzip -j original.zip native/build/fused.cpp[0m
+2026-12-17T20:48:36.8602430Z [36;1munzip -j original.zip 'native/build/build/F1/fwork/ME032B/deps/*.inc' -d deps[0m
+2026-12-17T20:48:36.8602938Z [36;1mcp ib03/adapters/common.hpp .[0m
+2026-12-17T20:48:36.8603526Z [36;1mecho 'fda9cecbf9cdb352da665bb0bc0a681abde964fc23c5090ad03be8d09da6f8ed  fused.cpp' | sha256sum -c -[0m
+2026-12-17T20:48:36.8648838Z shell: /usr/bin/bash -e {0}
+2026-12-17T20:48:36.8649156Z env:
+2026-12-17T20:48:36.8651291Z   GH_TOKEN: ***
+2026-12-17T20:48:36.8651847Z ##[endgroup]
+2026-12-17T20:48:37.8545959Z original.zip: OK
+2026-12-17T20:48:37.8558191Z Archive:  original.zip
+2026-12-17T20:48:37.8560060Z   inflating: fused.cpp               
+2026-12-17T20:48:37.8566037Z Archive:  original.zip
+2026-12-17T20:48:37.8567336Z   inflating: deps/lanes.inc          
+2026-12-17T20:48:37.8568458Z   inflating: deps/n0921.inc          
+2026-12-17T20:48:37.8569432Z   inflating: deps/n0921e.inc         
+2026-12-17T20:48:37.8570445Z   inflating: deps/n0921h.inc         
+2026-12-17T20:48:37.8571387Z   inflating: deps/n0921i.inc         
+2026-12-17T20:48:37.8572354Z   inflating: deps/n0921root.inc      
+2026-12-17T20:48:37.8573271Z   inflating: deps/overlap_ntt.inc    
+2026-12-17T20:48:37.8574170Z   inflating: deps/wide.inc           
+2026-12-17T20:48:37.8598885Z fused.cpp: OK
+2026-12-17T20:48:37.8661848Z ##[group]Run cat > life.cpp <<'EOF'
+2026-12-17T20:48:37.8662758Z [36;1mcat > life.cpp <<'EOF'[0m
+2026-12-17T20:48:37.8663563Z [36;1m#include "candidate.cpp"[0m
+2026-12-17T20:48:37.8664330Z [36;1m#include <atomic>[0m
+2026-12-17T20:48:37.8665029Z [36;1m#include <cassert>[0m
+2026-12-17T20:48:37.8665743Z [36;1m#include <iostream>[0m
+2026-12-17T20:48:37.8666452Z [36;1m#include <thread>[0m
+2026-12-17T20:48:37.8667190Z [36;1musing Handle=std::shared_ptr<void>;[0m
+2026-12-17T20:48:37.8668234Z [36;1mstatic Handle prepare(int n) {[0m
+2026-12-17T20:48:37.8669203Z [36;1m Handle p(d_create(n,P,n==4096?730033:968855178),d_destroy);[0m
+2026-12-17T20:48:37.8670177Z [36;1m assert(p);[0m
+2026-12-17T20:48:37.8670831Z [36;1m std::vector<uint32_t> a(n);[0m
+2026-12-17T20:48:37.8671662Z [36;1m assert(d_run32(p.get(),a.data(),0)==0);[0m
+2026-12-17T20:48:37.8672588Z [36;1m assert(d_run32(p.get(),a.data(),1)==0);[0m
+2026-12-17T20:48:37.8673420Z [36;1m return p;[0m
+2026-12-17T20:48:37.8674058Z [36;1m}[0m
+2026-12-17T20:48:37.8674836Z [36;1mstatic void exercise(const Handle& p,int n,int seed) {[0m
+2026-12-17T20:48:37.8675887Z [36;1m std::vector<uint32_t> a(n),b(n);[0m
+2026-12-17T20:48:37.8676804Z [36;1m for(int i=0;i<n;++i)a[i]=(uint64_t(i+seed)*31337)%P;[0m
+2026-12-17T20:48:37.8677858Z [36;1m auto original=a;[0m
+2026-12-17T20:48:37.8678538Z [36;1m b[n-1]=1;[0m
+2026-12-17T20:48:37.8679403Z [36;1m assert(bridge_exp::g6f_product32(p.get(),a.data(),b.data())==0);[0m
+2026-12-17T20:48:37.8680597Z [36;1m for(int i=0;i<n-1;i++)assert(a[i]==(P-original[i+1])%P);[0m
+2026-12-17T20:48:37.8681558Z [36;1m assert(a[n-1]==original[0]);[0m
+2026-12-17T20:48:37.8682303Z [36;1m}[0m
+2026-12-17T20:48:37.8682870Z [36;1mint main(){[0m
+2026-12-17T20:48:37.8683718Z [36;1m std::cout<<"ISA "<<d_k11_isa()<<" force="<<K11_FORCE_AVX2<<std::endl;[0m
+2026-12-17T20:48:37.8684929Z [36;1m if(K11_FORCE_AVX2)assert(d_k11_isa()==2);[0m
+2026-12-17T20:48:37.8685751Z [36;1m[0m
+2026-12-17T20:48:37.8686412Z [36;1m for(int n:{4096,16384})for(int k=0;k<5;k++){[0m
+2026-12-17T20:48:37.8687281Z [36;1m  auto shared=prepare(n);[0m
+2026-12-17T20:48:37.8688139Z [36;1m  std::weak_ptr<void> watch(shared);[0m
+2026-12-17T20:48:37.8688997Z [36;1m  std::vector<uint32_t> a(n),b(n);[0m
+2026-12-17T20:48:37.8690278Z [36;1m  for(int side=0;side<2;side++)for(int j:{0,n/2,n-1})for(uint32_t w:{uint32_t(P),uint32_t(P+1),UINT32_MAX}){[0m
+2026-12-17T20:48:37.8691539Z [36;1m    (side?a:b)[j]=w;[0m
+2026-12-17T20:48:37.8692510Z [36;1m    assert(bridge_exp::g6f_product32(shared.get(),a.data(),b.data())==2);[0m
+2026-12-17T20:48:37.8693572Z [36;1m    (side?a:b)[j]=0;[0m
+2026-12-17T20:48:37.8694255Z [36;1m  }[0m
+2026-12-17T20:48:37.8694852Z [36;1m  std::atomic<int> ready{0};[0m
+2026-12-17T20:48:37.8695620Z [36;1m  std::vector<std::thread> pool;[0m
+2026-12-17T20:48:37.8696524Z [36;1m  for(int t=0;t<4;t++)pool.emplace_back([&,h=shared,t](){[0m
+2026-12-17T20:48:37.8697439Z [36;1m   ++ready;[0m
+2026-12-17T20:48:37.8698151Z [36;1m   while(ready.load()<5)std::this_thread::yield();[0m
+2026-12-17T20:48:37.8698993Z [36;1m   for(int j=0;j<5;j++){[0m
+2026-12-17T20:48:37.8699689Z [36;1m    auto own=prepare(n);[0m
+2026-12-17T20:48:37.8700394Z [36;1m    exercise(own,n,1+t+j);[0m
+2026-12-17T20:48:37.8701099Z [36;1m    exercise(h,n,1+k+t);[0m
+2026-12-17T20:48:37.8701777Z [36;1m   }[0m
+2026-12-17T20:48:37.8702298Z [36;1m  });[0m
+2026-12-17T20:48:37.8702966Z [36;1m  while(ready.load()!=4)std::this_thread::yield();[0m
+2026-12-17T20:48:37.8703918Z [36;1m  shared.reset();assert(!watch.expired());[0m
+2026-12-17T20:48:37.8704706Z [36;1m  ++ready;[0m
+2026-12-17T20:48:37.8705304Z [36;1m  for(auto& t:pool)t.join();[0m
+2026-12-17T20:48:37.8706054Z [36;1m  assert(watch.expired());[0m
+2026-12-17T20:48:37.8706725Z [36;1m }[0m
+2026-12-17T20:48:37.8707980Z [36;1m std::cout<<"PASS 210 plans 400 products 180 invalid 10 shared owner releases force="<<K11_FORCE_AVX2<<std::endl;[0m
+2026-12-17T20:48:37.8709283Z [36;1m}[0m
+2026-12-17T20:48:37.8709850Z [36;1m[0m
+2026-12-17T20:48:37.8710336Z [36;1mEOF[0m
+2026-12-17T20:48:37.8710917Z [36;1mpython3 ib10/g7_fix_dispatch.py[0m
+2026-12-17T20:48:37.8711644Z [36;1mcp ib10/vector.inc .[0m
+2026-12-17T20:48:37.8712299Z [36;1mlscpu | grep "Model name"[0m
+2026-12-17T20:48:37.8713168Z [36;1msed '/^extern "C" int g6f_product32/i #include "vector.inc"[0m
+2026-12-17T20:48:37.8714647Z [36;1m /dif_rest(z,x);dif_rest(z,y);/a\  if(!force_avx2 && __builtin_cpu_supports("avx512f"))point16(x.data(),y.data(),z.n);else[0m
+2026-12-17T20:48:37.8715966Z [36;1m' fused.cpp > candidate.cpp[0m
+2026-12-17T20:48:37.8717299Z [36;1mecho '422bcf6caa54d3736c486b5dc882f10b0c9d702fd28a113966e3973faf6414be  candidate.cpp' | sha256sum -c -[0m
+2026-12-17T20:48:37.8719326Z [36;1mecho '57bfd472a5753a0fdb4035ad55086366124460a772a2dcbc3c47151638fdbddf  vector.inc' | sha256sum -c -[0m
+2026-12-17T20:48:37.8720626Z [36;1m[0m
+2026-12-17T20:48:37.8721147Z [36;1mset -euo pipefail[0m
+2026-12-17T20:48:37.8722039Z [36;1mexport OMP_NUM_THREADS=1 TSAN_OPTIONS=halt_on_error=1:exitcode=77[0m
+2026-12-17T20:48:37.8722999Z [36;1mrun_test(){[0m
+2026-12-17T20:48:37.8725203Z [36;1m g++ -std=c++17 -O1 -g -pthread -fopenmp -mavx2 -no-pie -fsanitize=thread -fno-omit-frame-pointer -DK5_SHARED=1 -DK4_MODE=0 -DK11_FORCE_AVX2="$1" -DK13_MODE=0 -DK14_MODE=0 -DN03_FUSED=1 -DN03_VEC_SEPARATE=0 -DN10_VECTOR_IO=1 -Ideps -I. life.cpp -o check[0m
+2026-12-17T20:48:37.8727593Z [36;1m for i in {1..12}; do[0m
+2026-12-17T20:48:37.8728459Z [36;1m   if ./check > result.txt 2>&1; then cat result.txt; return 0; fi[0m
+2026-12-17T20:48:37.8729810Z [36;1m   if ! grep -q 'unexpected memory mapping' result.txt; then cat result.txt; return 1; fi[0m
+2026-12-17T20:48:37.8730936Z [36;1m done[0m
+2026-12-17T20:48:37.8731494Z [36;1m cat result.txt; return 2[0m
+2026-12-17T20:48:37.8732159Z [36;1m}[0m
+2026-12-17T20:48:37.8732711Z [36;1mrun_test 0[0m
+2026-12-17T20:48:37.8733273Z [36;1mrun_test 1[0m
+2026-12-17T20:48:37.8733861Z [36;1mset -euo pipefail[0m
+2026-12-17T20:48:37.8734751Z [36;1mexport OMP_NUM_THREADS=1 TSAN_OPTIONS=halt_on_error=1:exitcode=77[0m
+2026-12-17T20:48:37.8735713Z [36;1mrun_test(){[0m
+2026-12-17T20:48:37.8738075Z [36;1m g++ -std=c++17 -O1 -g -pthread -fopenmp -mavx2 -no-pie -fsanitize=address,undefined -fno-omit-frame-pointer -DK5_SHARED=1 -DK4_MODE=0 -DK11_FORCE_AVX2="$1" -DK13_MODE=0 -DK14_MODE=0 -DN03_FUSED=1 -DN03_VEC_SEPARATE=0 -DN10_VECTOR_IO=1 -Ideps -I. life.cpp -o check[0m
+2026-12-17T20:48:37.8740613Z [36;1m for i in {1..12}; do[0m
+2026-12-17T20:48:37.8741450Z [36;1m   if ./check > result.txt 2>&1; then cat result.txt; return 0; fi[0m
+2026-12-17T20:48:37.8742799Z [36;1m   if ! grep -q 'unexpected memory mapping' result.txt; then cat result.txt; return 1; fi[0m
+2026-12-17T20:48:37.8743915Z [36;1m done[0m
+2026-12-17T20:48:37.8744462Z [36;1m cat result.txt; return 2[0m
+2026-12-17T20:48:37.8745122Z [36;1m}[0m
+2026-12-17T20:48:37.8745607Z [36;1m[0m
+2026-12-17T20:48:37.8746165Z [36;1mexport UBSAN_OPTIONS=halt_on_error=1[0m
+2026-12-17T20:48:37.8747071Z [36;1mexport ASAN_OPTIONS=detect_leaks=1:halt_on_error=1[0m
+2026-12-17T20:48:37.8747958Z [36;1mrun_test 0[0m
+2026-12-17T20:48:37.8748504Z [36;1mrun_test 1[0m
+2026-12-17T20:48:37.8764079Z shell: /usr/bin/bash -e {0}
+2026-12-17T20:48:37.8764686Z ##[endgroup]
+2026-12-17T20:48:37.8941703Z Model name:                              AMD EPYC 9V45 96-Core Processor
+2026-12-17T20:48:37.8956254Z candidate.cpp: OK
+2026-12-17T20:48:37.8961866Z vector.inc: OK
+2026-12-17T20:48:40.2584058Z ISA 512 force=0
+2026-12-17T20:48:40.2584438Z PASS 210 plans 400 products 180 invalid 10 shared owner releases force=0
+2026-12-17T20:48:42.8978056Z ISA 2 force=1
+2026-12-17T20:48:42.8978412Z PASS 210 plans 400 products 180 invalid 10 shared owner releases force=1
+2026-12-17T20:48:45.7728648Z ISA 512 force=0
+2026-12-17T20:48:45.7728969Z PASS 210 plans 400 products 180 invalid 10 shared owner releases force=0
+2026-12-17T20:48:48.6805827Z ISA 2 force=1
+2026-12-17T20:48:48.6806612Z PASS 210 plans 400 products 180 invalid 10 shared owner releases force=1
+2026-12-17T20:48:48.6939193Z Post job cleanup.
+2026-12-17T20:48:48.7443140Z [command]/usr/bin/git version
+2026-12-17T20:48:48.7465567Z git version 2.56.1
+2026-12-17T20:48:48.7487333Z Temporarily overriding HOME='/home/runner/work/_temp/d59d0deb-a8bb-4e93-b339-35d07dfbcf6b' before making global git config changes
+2026-12-17T20:48:48.7488084Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-17T20:48:48.7490362Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/prdu-ntt-bench/prdu-ntt-bench
+2026-12-17T20:48:48.7511906Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-17T20:48:48.7529676Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-17T20:48:48.7655795Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-17T20:48:48.7686684Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-17T20:48:48.7943065Z Cleaning up orphan processes
+2026-12-17T20:48:48.8160609Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
