@@ -1,0 +1,72 @@
+name: IB10 G6f AVX-512 under memory caps on Xeon 8573C
+on:
+  push:
+    branches: [ci/ib10-vector-8573c]
+    paths: ['.github/workflows/ib10-vector-8573c.yml', 'ib10/vector8573.py']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, slot: a}
+          - {os: ubuntu-latest, slot: b}
+          - {os: ubuntu-latest, slot: c}
+          - {os: ubuntu-latest, slot: d}
+          - {os: ubuntu-latest, slot: e}
+          - {os: ubuntu-latest, slot: f}
+          - {os: ubuntu-24.04, slot: g}
+          - {os: ubuntu-24.04, slot: h}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - name: Identify runner
+        id: cpu
+        run: |
+          lscpu
+          if grep -q '8573C' /proc/cpuinfo && grep -qw avx512f /proc/cpuinfo &&
+            grep -qw avx512ifma /proc/cpuinfo && [ "$(nproc)" -ge 4 ]; then
+            echo 'active=yes' >> "$GITHUB_OUTPUT"
+          else
+            echo 'Target Xeon 8573C with AVX-512F and IFMA was not assigned.'
+          fi
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        if: steps.cpu.outputs.active == 'yes'
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        if: steps.cpu.outputs.active == 'yes'
+        with:
+          python-version: '3.13'
+      - name: Install benchmark dependencies
+        if: steps.cpu.outputs.active == 'yes'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential cmake patch unzip
+          python -m pip install numpy==2.3.5
+      - name: Run the 17-arm matrix with fresh inputs
+        if: steps.cpu.outputs.active == 'yes'
+        env:
+          SLOT: ${{ matrix.slot }}
+        run: python ib10/vector8573.py "$RUNNER_TEMP/g6f"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.cpu.outputs.active == 'yes'
+        with:
+          name: vector8573-${{ matrix.slot }}-attempt${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/g6f/native/evidence/
+            ${{ runner.temp }}/g6f/native/drivers/*_oracle.txt
+            ${{ runner.temp }}/g6f/native/drivers/reference_manifest.json
+            ${{ runner.temp }}/g6f/native/build/host.txt
+            ${{ runner.temp }}/g6f/native/build/tuned.txt
+            ${{ runner.temp }}/g6f/native/build/vector-tools.txt
+            ${{ runner.temp }}/g6f/native/build/libraries.sha256
+            ${{ runner.temp }}/g6f/native/benchmark.log
+          if-no-files-found: error
+          retention-days: 14
