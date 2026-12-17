@@ -1,0 +1,24 @@
+ifma02_ntt p50=1125899831345153 g=3
+primitives: mul/add/sub/ifma lane mismatches=0 (1M random + boundary)
+small-N (16..128): ifma_vs_direct_mismatch=0 scalar_vs_direct_mismatch=0
+large-N (4096..1048576): ifma_vs_scalar_mismatch=0
+bench N=4096 ifma_us_per_product=78.63 scalar_us_per_product=271.79 speedup=3.46x
+bench N=16384 ifma_us_per_product=354.26 scalar_us_per_product=1687.33 speedup=4.76x
+bench N=131072 ifma_us_per_product=9532.56 scalar_us_per_product=15576.02 speedup=1.63x
+bench N=1048576 ifma_us_per_product=92808.69 scalar_us_per_product=145623.45 speedup=1.57x
+ifma02_ntt p50=1125899831345153 g=3
+primitives: mul/add/sub/ifma lane mismatches=0 (1M random + boundary)
+small-N (16..128): ifma_vs_direct_mismatch=0 scalar_vs_direct_mismatch=0
+large-N (4096..1048576): ifma_vs_scalar_mismatch=0
+bench N=4096 ifma_us_per_product=82.26 scalar_us_per_product=303.94 speedup=3.69x
+bench N=16384 ifma_us_per_product=421.20 scalar_us_per_product=1742.30 speedup=4.14x
+bench N=131072 ifma_us_per_product=15663.12 scalar_us_per_product=16839.01 speedup=1.08x
+bench N=1048576 ifma_us_per_product=81458.14 scalar_us_per_product=129239.27 speedup=1.59x
+ifma02_ntt p50=1125899831345153 g=3
+primitives: mul/add/sub/ifma lane mismatches=0 (1M random + boundary)
+small-N (16..128): ifma_vs_direct_mismatch=0 scalar_vs_direct_mismatch=0
+large-N (4096..1048576): ifma_vs_scalar_mismatch=0
+bench N=4096 ifma_us_per_product=82.77 scalar_us_per_product=359.86 speedup=4.35x
+bench N=16384 ifma_us_per_product=391.24 scalar_us_per_product=1499.45 speedup=3.83x
+bench N=131072 ifma_us_per_product=8727.83 scalar_us_per_product=15473.11 speedup=1.77x
+bench N=1048576 ifma_us_per_product=85313.45 scalar_us_per_product=131914.59 speedup=1.55x
