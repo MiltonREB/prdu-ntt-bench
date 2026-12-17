@@ -63,3 +63,62 @@ selector. Better selection cannot recover a catalog gap. G6 still needs:
 No stable/commercial claim; `v1.1.0` remains intact at `a9f79aa3`.
 
 Audit JSON: `audit.json`.
+
+## Normalization of the aggregate numbers
+
+The headline memory-capacity factors are real, but they mix two effects:
+**aggregate throughput under a fixed cap with unequal worker counts** and
+**equal-worker engine speed**. The report's 70/70 maximum-worker check, 62
+HEXL-viable scenarios, 44 selector wins, 47/62 best-API32 wins and 55/70
+availability-adjusted wins all reproduce from the raw records. The equal-worker
+view is:
+
+| Campaign / host | Cap MiB | Aggregate (workers) | Equal-worker PRDU vs HEXL | Engine factor |
+|---|---:|---|---|---:|
+| M11 EPYC 7763 (AVX2-only) | 256 | 38.22 (4) vs 11.76 (2) | best PRDU T2 19.67 vs 11.76 | **1.67×** (aggregate 3.25×) |
+| M11 Xeon 6975P-C (AVX-512) | 256 | 57.95 (4) vs 23.53 (1) | best PRDU T1 23.46 vs 23.53 | **1.00×** (aggregate 2.46×) |
+| M11 EPYC 7763 | 384 | 38.09 (4) vs 21.56 (4) | best PRDU T4 38.37 vs 21.56 | **1.78×** |
+| M11 Xeon 6975P-C | 384 | 57.93 (4) vs 55.07 (4) | best PRDU T4 57.93 vs 55.07 | **1.05×** |
+| G6d EPYC 9V45 | 256 | 76.00 (4) vs 28.49 (1) | same motor T1 29.76 vs 28.49 | **1.04×** (aggregate 2.67×) |
+| G6d EPYC 9V74 | 256 | 53.10 (4) vs 24.05 (1) | same motor T1 26.28 vs 24.05 | **1.09×** (aggregate 2.21×) |
+| G6d EPYC 9V45 | 384 | 77.18 (4) vs 70.12 (4) | best PRDU T4 78.95 vs 70.12 | **1.13×** |
+| G6d EPYC 9V74 | 384 | 52.79 (4) vs 49.73 (4) | best PRDU T4 54.20 vs 49.73 | **1.09×** |
+
+API32 vs API64 shows the same distinction. At 256 MiB the aggregate gain is
++91.4% (EPYC 9V45: API64 T2 39.71 → API32 T4 76.00) and +96.3% (EPYC 9V74:
+27.05 → 53.10), but at equal worker count T2 the API32/API64 ratios are only
+**1.044×** and **1.036×**; at 384 MiB/T4 they are **1.066×** and **1.054×**.
+The large API32 gain is therefore mostly **memory-enabled concurrency**, not
+per-worker arithmetic speed.
+
+Products/s per GiB of actual peak memory (G6d, 1M) is 357 / 250 at 256 MiB
+versus 123 / 104 for HEXL (2.91× / 2.41×), and 363 / 248 at 384 MiB versus
+200 / 142 (1.81× / 1.75×). M11 per-GiB ratios are 4.02× / 2.69× at 256 MiB
+and 2.94× / 1.72× at 384 MiB. These are useful memory-productivity metrics,
+but they are still aggregate capacity metrics, not single-op latency claims.
+
+## Distance to G5 / G6
+
+- On EPYC 9V74, all G6d policies already meet G5; the best-API32 gap is at most
+  0.07% (median 0).
+- On EPYC 9V45, only three scenarios exceed 5% for `balanced_prdu32`; all are
+  4,096/16,384 cases. Choosing the best PRDU API32 retrospectively reduces them
+  to 4.19%, 5.48% and 1.43%; the remaining >5% is **5.48% at 4,096/512**
+  (selected arm already is the best API32), i.e. only **0.48 percentage points**
+  above the G5 max at that scenario. The other two are selector losses (up to
+  6.17 pp at 4,096/224).
+- Across the G6b full catalog the best-API32-vs-oracle gap was up to 5.02%
+  (EPYC 9V45) and **7.20%** (Xeon 8573C, 4,096/160); so on another host the
+  engine gap to close can be as large as ~2.2 pp.
+- G6 is still open: no AVX2-only G6d leg, no SEAL/OpenFHE/IBM controls, no
+  sizes beyond the five tested, no independent-host replication, and only
+  1/2/4 workers (the 8–64-worker projection is withdrawn).
+
+Route: **G6e** small-size cost decomposition (4k/16k, both hosts, seven caps,
+random blocks, independent processes, 1M control, separate preparation/copy/
+compute/barrier/hash timings, medians/dispersion/CIs); **G6f** fix the selector
+to choose the best PRDU API32 (removing the two selection losses) and close
+the 4,096/512 engine gap (≈0.5 pp on 9V45, up to ~2.2 pp on Xeon 8573C);
+**G6g** scale beyond four workers only on ≥8-core hardware with real 8/16/32/64
+measurements, p95 latency and products/s/GiB; then G7–G9. Keep aggregate and
+equal-worker metrics separate in every report.
