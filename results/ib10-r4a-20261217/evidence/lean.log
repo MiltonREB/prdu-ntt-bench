@@ -1,0 +1,20 @@
+/home/runner/work/_temp/r4a/Audit.lean:17:51: warning: Variable name `hw` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hw
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'PRDUFormalAlgebra.UnifiedR4.lazyWordBound' does not depend on any axioms
+'PRDUFormalAlgebra.UnifiedR4.lazyShoup_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PRDUFormalAlgebra.UnifiedR4.lazyShoup_congruent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PRDUFormalAlgebra.UnifiedR4.lazyRed2_bound' depends on axioms: [propext, Quot.sound]
+'PRDUFormalAlgebra.UnifiedR4.lazyRed2_congruent' depends on axioms: [propext, Quot.sound]
+'PRDUFormalAlgebra.UnifiedR4.lazyButterfly_bounds' depends on axioms: [propext, Quot.sound]
+'PRDUFormalAlgebra.UnifiedR4.lazyButterfly_congruent' depends on axioms: [propext, Quot.sound]
+'PRDUFormalAlgebra.UnifiedR4.compactConstants' does not depend on any axioms
+'PRDUFormalAlgebra.UnifiedR4.compactQ0_eq' depends on axioms: [propext, Quot.sound]
+'PRDUFormalAlgebra.UnifiedR4.compactQ0_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PRDUFormalAlgebra.UnifiedR4.compactResidue_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PRDUFormalAlgebra.UnifiedR4.compactLowWord_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PRDUFormalAlgebra.UnifiedR4.compactQuot_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PRDUFormalAlgebra.UnifiedR4.compactQuot_word' depends on axioms: [propext, Classical.choice, Quot.sound]
