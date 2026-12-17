@@ -1,0 +1,10 @@
+{
+  "historical_hashes_pass": 12,
+  "direct_convolution_n16": "PASS",
+  "new_hashes": {
+    "calibration": 27,
+    "holdout": 27
+  },
+  "scope": "reference preparation only; no native motor performance or G6 pass",
+  "wall_s": 22.006386834000295
+}
