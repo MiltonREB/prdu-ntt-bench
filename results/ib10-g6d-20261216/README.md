@@ -160,4 +160,45 @@ recalculations.
 
 Verified: the project is technically viable and the memory-capacity advantage
 is real; **G6 is still pending** (PRDU-only fails EPYC 9V45; no AVX2 G6d leg;
-no SEAL/OpenFHE/IBM; no >4 workers; R4A unverified).
+no SEAL/OpenFHE/IBM; no >4 workers). R4A is now PASS on the public branch
+(run 49972737299, `be67afe`, 14/14); R4B/NT08 remain pending.
+
+## Calibration predictivity and G6f policy implications (2026-12-17 audit)
+
+**The two loss cases are calibration-selection errors, confirmed from raw
+records** (calibration medians vs holdout medians, 4 workers, 9V45):
+
+| Scenario | Arm | Calibration | Holdout | Calibration winner | Holdout winner |
+|---|---|---:|---:|---|---|
+| 4,096/224 | K13_0 | 21,842.78 | 22,083.94 | K13_0 | **K13_2 (23,536.92)** |
+| 4,096/224 | K13_2 | 21,707.83 | 23,536.92 | | |
+| 16,384/384 | K13_0 | 5,439.67 | 5,582.41 | K13_0 | **K13_2 (5,817.27)** |
+| 16,384/384 | K13_2 | 5,391.59 | 5,817.27 | | |
+
+The selector chose correctly from calibration; the predictive gap is the
+problem. **A fixed preference for K13_2 is not a fix:** at 4,096/512 K13_0
+beats K13_2 on holdout (23,603.58 vs 23,514.09), and at 16,384/160 K13_0 also
+wins (5,814.76 vs 5,806.26); on 9V74 4,096/224 K13_0 wins as well.
+
+A simple top-1 calibration-vs-holdout comparison over the API32 arms at T4
+(with the caveat that it is not the exact policy rule) shows the scale:
+
+- **EPYC 9V45:** 25/33 scenarios changed winner; max gap from picking the
+  calibration top-1 **6.17%**, median **1.23%**.
+- **EPYC 9V74:** 16/32 changed; max **2.21%**, median **0.01%**.
+
+**Dispersion-only penalty caution (diagnostic, not a result):** in both wrong
+9V45 cases K13_0 actually had *lower* calibration dispersion than K13_2
+(4,096/224 spread 5.77% vs 9.65%, CV 1.89% vs 3.45%; 16,384/384 5.50% vs
+6.81%, CV 1.78% vs 2.31%). So a naive "penalize high dispersion" rule would
+still pick K13_0 and would not fix them; the same pattern appears at G6e
+9V74/16,384/192 profile (K13_0 cal spread 32.09% vs K13_2 52.34%, but K13_2
+wins holdout). **Recalibration when candidates are within a precommitted
+tie threshold is the more promising of the two**, combined with a stability
+guard only if it is validated independently.
+
+G6f should therefore evaluate four precommitted policies on fresh independent
+seeds: balanced, blocked, stability-penalized, and recalibration-on-tie, while
+keeping engines frozen and never using holdout results to choose the winner.
+Priority scenarios: 9V45 4,096/224, 4,096/512, 16,384/384, 16,384/160; 9V74
+16,384/192 (K13_0 vs K13_2); Xeon 8573C as independent control.
