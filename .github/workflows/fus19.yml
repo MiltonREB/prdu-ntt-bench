@@ -1,0 +1,260 @@
+name: FUS19 compiler control and 160 MiB cgroup
+on:
+  push:
+    branches: [ci/fus19-control-20261218]
+    paths: ['.github/workflows/fus19.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  trial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        slot: [a,b,c,d]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - id: cpu
+        run: |
+          lscpu | grep 'Model name'
+          if grep -Eq '8573C|6975P-C|9V74' /proc/cpuinfo && grep -q avx512ifma /proc/cpuinfo; then echo ready=1 >> "$GITHUB_OUTPUT"; fi
+      - name: Restore public HEXL 1.2.6 build
+        if: steps.cpu.outputs.ready == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/MiltonREB/prdu-ntt-bench/actions/artifacts/17154363940/zip > data.zip
+          echo '3a7a5c78048e0ed42d3a4e5bf9ff792692b47bced5184e115a3c09bd33116744  data.zip' | sha256sum -c -
+          unzip -q data.zip 'native/build/build/HEXL/install/*'
+          mkdir -p study/old
+          cp results/ib10-fus-ifma-20261217/fus16_repro/{experimental.cpp,oracle.hpp,compare.cpp} study/old/
+          cp study/old/experimental.cpp study/
+          cd study
+          sha256sum old/* > old/SHA256SUMS
+          sed -i 's@old/@@' old/SHA256SUMS
+          echo '46e0058795e3a0a90bd91b24a41ea7b8b9cc93706487e764d9f5ae3e625df4d4  experimental.cpp' | sha256sum -c -
+      - name: Matched trials
+        if: steps.cpu.outputs.ready == '1'
+        run: |
+          export HEXL_PREFIX="$PWD/native/build/build/HEXL/install"
+          echo "6fa2124f61d4f07005b442da50d6d468236648fa4056dc6026d9c84a7b2f7cd7  $HEXL_PREFIX/lib/libhexl.so.1.2.6" | sha256sum -c -
+          cd study
+          cat > cpu.cpp <<'END19'
+          #define main unused_upstream_main
+          #include "experimental.cpp"
+          #undef main
+          #include "oracle.hpp"
+          #include <hexl/hexl.hpp>
+
+          #include <array>
+          #include <cfenv>
+
+          using Clock = std::chrono::steady_clock;
+
+          static double milliseconds(Clock::duration duration) {
+              return std::chrono::duration<double, std::milli>(duration).count();
+          }
+
+          static long long ns(){timespec t{};assert(clock_gettime(CLOCK_THREAD_CPUTIME_ID,&t)==0);return t.tv_sec*1000000000LL+t.tv_nsec;}
+          static long long t1,t2,t3;
+          template<class Kernel>
+          void measure(char route, int batch, int position, const std::vector<U>& a,
+                       const std::vector<U>& b, std::vector<U>& x, std::vector<U>& y, Kernel kernel) {
+              const auto start = Clock::now();auto t0=ns();
+              std::copy(a.begin(), a.end(), x.begin());
+              std::copy(b.begin(), b.end(), y.begin());
+              auto tc=ns();
+              kernel();
+              auto tf=ns();const auto done = Clock::now();
+              std::printf("%d,%d,%d,%c,%.9f,%.9f,%.9f,%.9f,%.9f,%.9f,%.9f\n", batch, batch < 6, position, route,
+                          milliseconds(done - start), (tf-t0)/1e6,(tc-t0)/1e6,(t1-tc)/1e6,(t2-t1)/1e6,(t3-t2)/1e6,(tf-t3)/1e6);
+          }
+
+          int main(int argc, char** argv) {
+              if (argc != 3 || std::fegetround() != FE_TONEAREST) return 2;
+              const size_t n = std::stoull(argv[1]);
+              const unsigned replicate = std::stoul(argv[2]);
+              if (n != 262144 && n != 1048576) return 2;
+              const Native<false> full(n);
+              const Native<true, true> compact(n);
+              intel::hexl::NTT hexl(n, full.q, full.psi);
+              std::vector<U> a(n), b(n), x(n), y(n), expected(n);
+              std::mt19937_64 input(202612182441ULL + (U(n) << 8) + replicate);
+              std::mt19937_64 order(202612182451ULL + n + replicate);
+              std::array<std::array<char, 3>, 6> schedules{{
+                  {'C','F','H'}, {'C','H','F'}, {'F','C','H'},
+                  {'F','H','C'}, {'H','C','F'}, {'H','F','C'},
+              }};
+              for (int batch = 0; batch < 30; ++batch) {
+                  for (auto& value : a) value = input() % full.q;
+                  for (auto& value : b) value = input() % full.q;
+                  if (batch % 6 == 0) std::shuffle(schedules.begin(), schedules.end(), order);
+                  const auto& schedule = schedules[batch % 6];
+                  for (int index = 0; index < 3; ++index) {
+                      const char route = schedule[index];
+                      switch (route) {
+                      case 'C':
+                          measure(route, batch, index, a, b, x, y, [&] {
+                              full.forward_allcontig(x);
+                              t1=ns();
+                              full.forward_allcontig(y);
+                              t2=ns();
+                              full.pointwise(x, y);
+                              t3=ns();
+                              full.inverse_allcontig(x);
+                          });
+                          break;
+                      case 'F':
+                          measure(route, batch, index, a, b, x, y, [&] {
+                              compact.forward_allcontig(x);
+                              t1=ns();
+                              compact.forward_allcontig(y);
+                              t2=ns();
+                              compact.pointwise(x, y);
+                              t3=ns();
+                              compact.inverse_compact(x);
+                          });
+                          break;
+                      case 'H':
+                          measure(route, batch, index, a, b, x, y, [&] {
+                              hexl.ComputeForward(x.data(), x.data(), 1, 4);
+                              t1=ns();
+                              hexl.ComputeForward(y.data(), y.data(), 1, 4);
+                              t2=ns();
+                              intel::hexl::EltwiseMultMod(x.data(), x.data(), y.data(), n, full.q, 4);
+                              t3=ns();
+                              hexl.ComputeInverse(x.data(), x.data(), 1, 1);
+                          });
+                          break;
+                      }
+                      if (index == 0) std::copy(x.begin(), x.end(), expected.begin());
+                      else if (x != expected) return 1;
+                  }
+              }
+              for (U base = 3;; ++base) {
+                  const U root = power(base, (full.q - 1) / (2 * n));
+                  if (root != full.psi && power(root, n) == full.q - 1) {
+                      if (x != oracle(a, b, root)) return 1;
+                      break;
+                  }
+              }
+              std::fprintf(stderr, "oracle,%zu,PASS\n", n);
+          }
+
+          END19
+          cat > budget.cpp <<'END19'
+          #define main unused_original
+          #include "experimental.cpp"
+          #undef main
+          #include <hexl/hexl.hpp>
+          #include <barrier>
+          #include <thread>
+          #include <memory>
+          #include <fstream>
+          #include <iostream>
+          #include <sched.h>
+          #include <openssl/sha.h>
+          using V=std::vector<U>;
+          using Cl=std::chrono::steady_clock;
+          long mem(std::string label){
+           std::ifstream f("/proc/self/status"); std::string line;
+           while(getline(f,line)) if(line.starts_with(label))return std::stol(line.substr(label.size()));
+           std::abort();
+          }
+          int main(int argc,char**argv){
+           const size_t n=1048576;const U q=1125899831345153ULL;
+           int T=atoi(argv[1]),rep=atoi(argv[2]);char k=argv[3][0];long cap=atol(argv[4])*1024;
+           cpu_set_t avail;assert(sched_getaffinity(0,sizeof(avail),&avail)==0);
+           std::vector<int> cpus;for(int i=0;i<CPU_SETSIZE;i++)if(CPU_ISSET(i,&avail))cpus.push_back(i);
+           assert(cpus.size()>=T);
+           U root=0;for(U j=2;;j++){root=powm(j,(q-1)/(2*n),q);if(powm(root,n,q)==q-1)break;}
+           std::unique_ptr<Native<false>> c;std::unique_ptr<Native<true,true>> f;std::unique_ptr<intel::hexl::NTT> h;
+           if(k=='C')c=std::make_unique<Native<false>>(n);
+           else if(k=='F')f=std::make_unique<Native<true,true>>(n);
+           else h=std::make_unique<intel::hexl::NTT>(n,q,root);
+           if(c)assert(c->psi==root);if(f)assert(f->psi==root);
+           std::barrier sync(T);std::vector<std::thread> pool;
+           std::vector<Cl::time_point> starts(T),ends(T);
+           std::vector<std::array<unsigned char,32>> dig(T);
+           for(int t=0;t<T;t++)pool.emplace_back([&,t]{
+            cpu_set_t mask;CPU_ZERO(&mask);CPU_SET(cpus[t],&mask);assert(!sched_setaffinity(0,sizeof(mask),&mask));
+            V a(n),b(n),x(n),y(n);
+            std::mt19937_64 rng(202612181803ULL+rep*32+t);
+            for(int i=0;i<15;i++){
+             for(auto& z:a)z=rng()%q;for(auto& z:b)z=rng()%q;
+             sync.arrive_and_wait();
+             if(t==0 && cap && mem("VmHWM:")>cap)std::_Exit(77);
+             sync.arrive_and_wait();
+             starts[t]=Cl::now();x=a;y=b;
+             if(c){c->forward_allcontig(x);c->forward_allcontig(y);c->pointwise(x,y);c->inverse_allcontig(x);}
+             else if(f){f->forward_allcontig(x);f->forward_allcontig(y);f->pointwise(x,y);f->inverse_compact(x);}
+             else {h->ComputeForward(x.data(),x.data(),1,4);h->ComputeForward(y.data(),y.data(),1,4);intel::hexl::EltwiseMultMod(x.data(),x.data(),y.data(),n,q,4);h->ComputeInverse(x.data(),x.data(),1,1);}
+             ends[t]=Cl::now();sync.arrive_and_wait();
+             SHA256((unsigned char*)x.data(),n*sizeof(U),dig[t].data());
+             sync.arrive_and_wait();
+             if(t==0){
+              auto ns=std::chrono::duration_cast<std::chrono::nanoseconds>(*max_element(ends.begin(),ends.end())-*min_element(starts.begin(),starts.end())).count();
+              long rss=mem("VmRSS:"),peak=mem("VmHWM:");
+              if(cap && std::max(rss,peak)>cap)std::_Exit(77);
+              for(int j=0;j<T;j++){printf("%d,%d,%c,%ld,%d,%d,%ld,%ld,%ld,",T,rep,k,cap/1024,i,j,long(ns),rss,peak);for(auto b:dig[j])printf("%02x",int(b));puts("");}
+             }
+             sync.arrive_and_wait();
+            }
+           });
+           for(auto& w:pool)w.join();
+          }
+
+          END19
+          cat > ci.sh <<'END19'
+          set -eu
+          lscpu > host.txt
+          g++-13 --version > compiler.txt
+          cp old/oracle.hpp .
+          for mode in generic native; do
+           flags="-march=x86-64-v4 -mavx512ifma -mtune=generic"
+           if [ "$mode" = native ];then flags="-march=native";fi
+           g++-13 -std=c++20 -O3 $flags -fno-fast-math -ffp-contract=off -I"$HEXL_PREFIX/include" cpu.cpp -L"$HEXL_PREFIX/lib" -Wl,-rpath,"$HEXL_PREFIX/lib" -lhexl -o "$mode"
+          done
+          sha256sum generic native "$HEXL_PREFIX/lib/libhexl.so" > builds.txt
+          for r in 0 1 2 3;do
+           modes="generic native"
+           if [ "$r" = 1 ] || [ "$r" = 2 ];then modes="native generic";fi
+           for m in $modes;do
+           taskset -c "$(python3 -c 'import os;print(min(os.sched_getaffinity(0)))')" ./$m 1048576 "$r" > "$m$r.csv"
+           done
+          done
+          g++-13 -std=c++20 -O3 -march=native -fno-fast-math -ffp-contract=off -pthread -I"$HEXL_PREFIX/include" budget.cpp -L"$HEXL_PREFIX/lib" -Wl,-rpath,"$HEXL_PREFIX/lib" -lhexl -lcrypto -o budget
+          for r in 30 31 32; do
+           cases="F4 H1 H2 F2 C3"
+           if [ "$r" = 31 ];then cases="H2 F2 C3 F4 H1";elif [ "$r" = 32 ];then cases="C3 H1 F4 H2 F2";fi
+           for k in $cases;do
+           name="cap-$r-$k"
+           sudo systemd-run --wait --pipe --collect -p MemoryMax=160M -p MemorySwapMax=0 --uid="$(id -u)" --working-directory="$PWD" bash -ec '
+           dir=/sys/fs/cgroup$(cut -d: -f3 /proc/self/cgroup)
+           cat "$dir/memory.max" "$dir/memory.swap.max" >&2
+           test "$(cat "$dir/memory.max")" = 167772160
+           test "$(cat "$dir/memory.swap.max")" = 0
+           ./budget "$1" "$2" "$3" 0
+           cat "$dir/memory.peak" "$dir/memory.events" >&2
+           ' _ "${k:1}" "$r" "${k:0:1}" > "$name.csv" 2> "$name.txt" && echo "$name PASS" || echo "$name CHECK"
+           done
+          done
+
+          END19
+          bash ci.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.cpu.outputs.ready == '1'
+        with:
+          name: FUS19-${{ matrix.slot }}
+          path: |
+            study/*.csv
+            study/*.txt
+            study/*.sha256
+            study/*.cpp
+            study/*.py
+            study/*.sh
+          retention-days: 14
