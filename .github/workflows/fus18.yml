@@ -1,0 +1,273 @@
+name: FUS18 matched HEXL plan phases and RSS admission
+on:
+  push:
+    branches: [ci/fus18-memory-20261218]
+    paths: ['.github/workflows/fus18.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  trial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        slot: [a,b,c,d]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - id: cpu
+        run: |
+          lscpu | grep 'Model name'
+          if grep -Eq '8573C|6975P-C' /proc/cpuinfo && grep -q avx512ifma /proc/cpuinfo; then echo ready=1 >> "$GITHUB_OUTPUT"; fi
+      - name: Restore public HEXL 1.2.6 build
+        if: steps.cpu.outputs.ready == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/MiltonREB/prdu-ntt-bench/actions/artifacts/17154363940/zip > data.zip
+          echo '3a7a5c78048e0ed42d3a4e5bf9ff792692b47bced5184e115a3c09bd33116744  data.zip' | sha256sum -c -
+          unzip -q data.zip 'native/build/build/HEXL/install/*'
+          mkdir -p study/old
+          cp results/ib10-fus-ifma-20261217/fus16_repro/{experimental.cpp,oracle.hpp,compare.cpp} study/old/
+          cp study/old/experimental.cpp study/
+          cd study
+          sha256sum old/* > old/SHA256SUMS
+          sed -i 's@old/@@' old/SHA256SUMS
+          echo '46e0058795e3a0a90bd91b24a41ea7b8b9cc93706487e764d9f5ae3e625df4d4  experimental.cpp' | sha256sum -c -
+      - name: Matched trials
+        if: steps.cpu.outputs.ready == '1'
+        run: |
+          export HEXL_PREFIX="$PWD/native/build/build/HEXL/install"
+          echo "6fa2124f61d4f07005b442da50d6d468236648fa4056dc6026d9c84a7b2f7cd7  $HEXL_PREFIX/lib/libhexl.so.1.2.6" | sha256sum -c -
+          cd study
+          cat > isolated.cpp <<'ENDF'
+          #define main unused_upstream_main
+          #include "experimental.cpp"
+          #undef main
+          #include <hexl/hexl.hpp>
+          #include <fstream>
+          #include <unistd.h>
+          #include <type_traits>
+          #include <memory>
+          using Cl=std::chrono::steady_clock;
+          long rss(){long pages,res; std::ifstream f("/proc/self/statm");f>>pages>>res;assert(f);return res*sysconf(_SC_PAGESIZE)/1024;}
+          long peak(){rusage r{};assert(!getrusage(RUSAGE_SELF,&r));return r.ru_maxrss;}
+          constexpr U mod=1125899831345153ULL;
+          template<class T>int bench(size_t n,int rep){
+           U root=0;
+           for(U a=2;;a++){root=powm(a,(mod-1)/(2*n),mod);if(powm(root,n,mod)==mod-1)break;}
+           std::vector<U>a(n),b(n),x(n),y(n);
+           std::mt19937_64 g(202612181761ULL+(n<<8)+rep);
+           for(auto& z:a)z=g()%mod;
+           for(auto& z:b)z=g()%mod;
+           auto start=rss();auto begin=Cl::now();
+           std::unique_ptr<T> plan;
+           if constexpr(std::is_same_v<T,intel::hexl::NTT>)plan=std::make_unique<T>(n,mod,root);
+           else plan=std::make_unique<T>(n);
+           auto end=Cl::now();auto resident=rss();auto p=peak();
+           for(int i=0;i<4;i++){
+           x=a;y=b;
+           if constexpr(std::is_same_v<T,intel::hexl::NTT>){
+           plan->ComputeForward(x.data(),x.data(),1,4);plan->ComputeForward(y.data(),y.data(),1,4);
+           intel::hexl::EltwiseMultMod(x.data(),x.data(),y.data(),n,mod,4);plan->ComputeInverse(x.data(),x.data(),1,1);
+           }else{
+           assert(root==plan->psi);plan->forward_allcontig(x);plan->forward_allcontig(y);plan->pointwise(x,y);
+           if constexpr(std::is_same_v<T,Native<false>>)plan->inverse_allcontig(x);else plan->inverse_compact(x);
+           }}
+           auto after=rss();auto high=peak();
+           fprintf(stderr,"%.9f,%ld,%ld,%ld,%ld,%ld\n",std::chrono::duration<double,std::milli>(end-begin).count(),start,resident,p,after,high);
+           return fwrite(x.data(),sizeof(U),n,stdout)==n?0:1;
+          }
+          int main(int argc,char**argv){
+           size_t n=std::stoul(argv[1]);int r=atoi(argv[2]);char m=argv[3][0];
+           if(m=='H')return bench<intel::hexl::NTT>(n,r);
+           if(m=='F')return bench<Native<true,true>>(n,r);
+           return bench<Native<false>>(n,r);
+          }
+          ENDF
+          cat > run.py <<'ENDF'
+          import os,subprocess,random,itertools,hashlib
+          cpu=min(os.sched_getaffinity(0));os.sched_setaffinity(0,{cpu})
+          def sizes(r):return (262144,1048576)[::1 if r%2==0 else -1]
+          def run(bin,n,r,*args):return subprocess.run(['./'+bin,str(n),str(r),*args],capture_output=True,check=True)
+          orders=list(itertools.permutations('CFH'));random.Random(2026121817).shuffle(orders)
+          with open('rss.csv','w') as f:
+           print('n,rep,route,build_ms,before_kib,plan_kib,plan_peak_kib,after_kib,peak_kib,sha256',file=f)
+           for r,order in enumerate(orders):
+            for n in sizes(r):
+             dig=set()
+             for m in order:
+              t=run('isolated',n,r,m);assert len(t.stdout)==8*n
+              d=hashlib.sha256(t.stdout).hexdigest();dig.add(d)
+              print(n,r,m,t.stderr.decode().strip(),d,file=f,sep=',',flush=True)
+             assert len(dig)==1
+          print('RSS OK',flush=True)
+          with open('lat.csv','w') as f:
+           print('mode,n,rep,batch,warmup,position,route,total,kernel,copy,fwd1,fwd2,point,inverse',file=f)
+           for r in range(4):
+            for n in sizes(r):
+             for mode in ['base','phases'][::1 if r%2==0 else -1]:
+              t=run(mode,n,r);assert t.stderr.decode().strip()==f'oracle,{n},PASS'
+              lines=t.stdout.decode().splitlines();assert len(lines)==90
+              for line in lines:print(mode,n,r,line+(',,,,,' if mode=='base' else ''),sep=',',file=f)
+              f.flush();print(n,r,mode,'PASS',flush=True)
+          ENDF
+          cat > create.py <<'ENDF'
+          from pathlib import Path
+          p=Path('old/compare.cpp').read_text().replace('202612171600','202612181741').replace('202612171699','202612181751')
+          Path('base.cpp').write_text(p)
+          p=p.replace('template<class Kernel>','static Clock::time_point t1,t2,t3;\ntemplate<class Kernel>').replace('%.9f,%.9f\\n','%.9f,%.9f,%.9f,%.9f,%.9f,%.9f,%.9f\\n').replace('milliseconds(done - copied));','milliseconds(done - copied), milliseconds(copied-start),milliseconds(t1-copied),milliseconds(t2-t1),milliseconds(t3-t2),milliseconds(done-t3));')
+          l=[]
+          for line in p.splitlines():
+           l.append(line)
+           if 'forward_allcontig(x)' in line or 'ComputeForward(x' in line:l.append('                    t1=Clock::now();')
+           if 'forward_allcontig(y)' in line or 'ComputeForward(y' in line:l.append('                    t2=Clock::now();')
+           if '.pointwise(' in line or 'EltwiseMultMod' in line:l.append('                    t3=Clock::now();')
+          Path('phases.cpp').write_text('\n'.join(l)+'\n')
+          ENDF
+          cat > run.sh <<'ENDF'
+          set -eu
+          (cd old; sha256sum -c SHA256SUMS)
+          python3 create.py
+          for x in isolated base phases; do
+           g++ -std=c++20 -O3 -march=native -fno-fast-math -ffp-contract=off -Iold -I"$HEXL_PREFIX/include" "$x.cpp" -L"$HEXL_PREFIX/lib" -Wl,-rpath,"$HEXL_PREFIX/lib" -lhexl -o "$x"
+          done
+          grep -m1 "model name" /proc/cpuinfo > host.txt
+          g++ --version > compiler.txt
+          sha256sum "$HEXL_PREFIX/lib/libhexl.so" > hexl.sha256
+          python3 run.py
+          ENDF
+          cat > cpu.py <<'ENDF'
+          from pathlib import Path
+          s=Path('phases.cpp').read_text().replace('static Clock::time_point t1,t2,t3;',"""static long long ns(){timespec t{};assert(clock_gettime(CLOCK_THREAD_CPUTIME_ID,&t)==0);return t.tv_sec*1000000000LL+t.tv_nsec;}
+          static long long t1,t2,t3;""").replace('const auto start = Clock::now();','const auto start = Clock::now();auto t0=ns();').replace('const auto copied = Clock::now();','auto tc=ns();').replace('const auto done = Clock::now();','auto tf=ns();const auto done = Clock::now();').replace('milliseconds(done - copied), milliseconds(copied-start),milliseconds(t1-copied),milliseconds(t2-t1),milliseconds(t3-t2),milliseconds(done-t3)','(tf-t0)/1e6,(tc-t0)/1e6,(t1-tc)/1e6,(t2-t1)/1e6,(t3-t2)/1e6,(tf-t3)/1e6')
+          for x in ('t1','t2','t3'):s=s.replace(x+'=Clock::now()',x+'=ns()')
+          Path('cpu.cpp').write_text(s)
+          s=Path('isolated.cpp').read_text().replace('auto begin=Cl::now();','timespec t0{},t1{};clock_gettime(CLOCK_THREAD_CPUTIME_ID,&t0);auto begin=Cl::now();').replace('auto end=Cl::now();','auto end=Cl::now();clock_gettime(CLOCK_THREAD_CPUTIME_ID,&t1);').replace('"%.9f,%ld','"%.9f,%.9f,%ld').replace('end-begin).count(),start','end-begin).count(),(t1.tv_sec-t0.tv_sec)*1000+(t1.tv_nsec-t0.tv_nsec)/1e6,start')
+          Path('cold.cpp').write_text(s)
+          s=Path('run.py').read_text().replace("run('isolated'","run('cold'").replace("open('rss.csv'","open('cold.csv'").replace('build_ms,before','wall,build_ms,before').replace("open('lat.csv'","open('cpu.csv'").replace('total,kernel','total,cpu').replace("['base','phases']","['cpu']")
+          Path('cpu_run.py').write_text(s)
+          ENDF
+          cat > cpu.sh <<'ENDF'
+          set -eu
+          python3 cpu.py
+          for x in cpu cold; do
+           g++ -std=c++20 -O3 -march=native -fno-fast-math -ffp-contract=off -Iold -I"$HEXL_PREFIX/include" "$x.cpp" -L"$HEXL_PREFIX/lib" -Wl,-rpath,"$HEXL_PREFIX/lib" -lhexl -o "$x"
+          done
+          python3 cpu_run.py
+          ENDF
+          cat > budget.cpp <<'ENDF'
+          #define main unused_original
+          #include "experimental.cpp"
+          #undef main
+          #include <hexl/hexl.hpp>
+          #include <barrier>
+          #include <thread>
+          #include <memory>
+          #include <fstream>
+          #include <iostream>
+          #include <sched.h>
+          #include <openssl/sha.h>
+          using V=std::vector<U>;
+          using Cl=std::chrono::steady_clock;
+          long mem(std::string label){
+           std::ifstream f("/proc/self/status"); std::string line;
+           while(getline(f,line)) if(line.starts_with(label))return std::stol(line.substr(label.size()));
+           std::abort();
+          }
+          int main(int argc,char**argv){
+           const size_t n=1048576;const U q=1125899831345153ULL;
+           int T=atoi(argv[1]),rep=atoi(argv[2]);char k=argv[3][0];long cap=atol(argv[4])*1024;
+           cpu_set_t avail;assert(sched_getaffinity(0,sizeof(avail),&avail)==0);
+           std::vector<int> cpus;for(int i=0;i<CPU_SETSIZE;i++)if(CPU_ISSET(i,&avail))cpus.push_back(i);
+           assert(cpus.size()>=T);
+           U root=0;for(U j=2;;j++){root=powm(j,(q-1)/(2*n),q);if(powm(root,n,q)==q-1)break;}
+           std::unique_ptr<Native<false>> c;std::unique_ptr<Native<true,true>> f;std::unique_ptr<intel::hexl::NTT> h;
+           if(k=='C')c=std::make_unique<Native<false>>(n);
+           else if(k=='F')f=std::make_unique<Native<true,true>>(n);
+           else h=std::make_unique<intel::hexl::NTT>(n,q,root);
+           if(c)assert(c->psi==root);if(f)assert(f->psi==root);
+           std::barrier sync(T);std::vector<std::thread> pool;
+           std::vector<Cl::time_point> starts(T),ends(T);
+           std::vector<std::array<unsigned char,32>> dig(T);
+           for(int t=0;t<T;t++)pool.emplace_back([&,t]{
+            cpu_set_t mask;CPU_ZERO(&mask);CPU_SET(cpus[t],&mask);assert(!sched_setaffinity(0,sizeof(mask),&mask));
+            V a(n),b(n),x(n),y(n);
+            std::mt19937_64 rng(202612181803ULL+rep*32+t);
+            for(int i=0;i<15;i++){
+             for(auto& z:a)z=rng()%q;for(auto& z:b)z=rng()%q;
+             sync.arrive_and_wait();
+             if(t==0 && cap && mem("VmHWM:")>cap)std::_Exit(77);
+             sync.arrive_and_wait();
+             starts[t]=Cl::now();x=a;y=b;
+             if(c){c->forward_allcontig(x);c->forward_allcontig(y);c->pointwise(x,y);c->inverse_allcontig(x);}
+             else if(f){f->forward_allcontig(x);f->forward_allcontig(y);f->pointwise(x,y);f->inverse_compact(x);}
+             else {h->ComputeForward(x.data(),x.data(),1,4);h->ComputeForward(y.data(),y.data(),1,4);intel::hexl::EltwiseMultMod(x.data(),x.data(),y.data(),n,q,4);h->ComputeInverse(x.data(),x.data(),1,1);}
+             ends[t]=Cl::now();sync.arrive_and_wait();
+             SHA256((unsigned char*)x.data(),n*sizeof(U),dig[t].data());
+             sync.arrive_and_wait();
+             if(t==0){
+              auto ns=std::chrono::duration_cast<std::chrono::nanoseconds>(*max_element(ends.begin(),ends.end())-*min_element(starts.begin(),starts.end())).count();
+              long rss=mem("VmRSS:"),peak=mem("VmHWM:");
+              if(cap && std::max(rss,peak)>cap)std::_Exit(77);
+              for(int j=0;j<T;j++){printf("%d,%d,%c,%ld,%d,%d,%ld,%ld,%ld,",T,rep,k,cap/1024,i,j,long(ns),rss,peak);for(auto b:dig[j])printf("%02x",int(b));puts("");}
+             }
+             sync.arrive_and_wait();
+            }
+           });
+           for(auto& w:pool)w.join();
+          }
+          ENDF
+          cat > bench.py <<'ENDF'
+          import os,subprocess,random,itertools,statistics as st,csv
+          S=[1,2,3,4]
+          orders=['CFH','FHC','HCF']
+          def run(t,r,k,cap):
+           p=subprocess.run(['./budget',str(t),str(r),k,str(cap)],text=True,capture_output=True)
+           if p.returncode==77 and cap:return None
+           p.check_returncode()
+           lines=p.stdout.splitlines();assert len(lines)==15*t
+           file.write(p.stdout);file.flush()
+           return max(max(map(int,l.split(',')[7:9])) for l in lines)/1024
+          peak={}
+          with open('raw.csv','w') as file, open('admission.csv','w') as out:
+           print('workers,rep,route,cap,batch,thread,ns,rss_kib,hwm_kib,digest',file=file)
+           print('cap,rep,route,workers,status',file=out)
+           for r in range(3):
+            for t in S[r:]+S[:r]:
+             for k in orders[r]:
+              v=run(t,r,k,0);peak[k,t]=max(peak.get((k,t),0),v)
+             print('profile',r,t,flush=True)
+           for cap in (128,160,192,224,256):
+            for r in range(3):
+             for k in orders[r]:
+              for t in reversed(S):
+               if peak[k,t]>cap:continue
+               if run(t,10+r,k,cap)!=None:
+                print(cap,10+r,k,t,'ADMITTED',file=out,sep=',',flush=True);break
+              else:print(cap,10+r,k,0,'OUTSIDE',file=out,sep=',',flush=True)
+            print('cap',cap,flush=True)
+          ENDF
+          cat > budget.sh <<'ENDF'
+          set -eu
+          g++ -std=c++20 -O3 -march=native -fno-fast-math -ffp-contract=off -pthread -I"$HEXL_PREFIX/include" budget.cpp -L"$HEXL_PREFIX/lib" -Wl,-rpath,"$HEXL_PREFIX/lib" -lhexl -lcrypto -o budget
+          python3 bench.py
+          ENDF
+          bash run.sh
+          bash cpu.sh
+          bash budget.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.cpu.outputs.ready == '1'
+        with:
+          name: FUS18-${{ matrix.slot }}
+          path: |
+            study/*.csv
+            study/*.txt
+            study/*.sha256
+            study/*.cpp
+            study/*.py
+            study/*.sh
+          retention-days: 14
