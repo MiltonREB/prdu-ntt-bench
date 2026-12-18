@@ -1,0 +1,10 @@
+N=262144
+         5:	binding file libhexl.so.1.2.6 [0] to libhexl.so.1.2.6 [0]: normal symbol `void intel::hexl::ForwardTransformToBitReverseAVX512<52>(unsigned long*, unsigned long const*, unsigned long, unsigned long, unsigned long const*, unsigned long const*, unsigned long, unsigned long, unsigned long, unsigned long)'
+         5:	binding file libhexl.so.1.2.6 [0] to libhexl.so.1.2.6 [0]: normal symbol `void intel::hexl::EltwiseMultModAVX512Float<4>(unsigned long*, unsigned long const*, unsigned long const*, unsigned long, unsigned long)'
+         5:	binding file libhexl.so.1.2.6 [0] to libhexl.so.1.2.6 [0]: normal symbol `void intel::hexl::InverseTransformFromBitReverseAVX512<52>(unsigned long*, unsigned long const*, unsigned long, unsigned long, unsigned long const*, unsigned long const*, unsigned long, unsigned long, unsigned long, unsigned long)'
+oracle,262144,PASS
+N=1048576
+        10:	binding file libhexl.so.1.2.6 [0] to libhexl.so.1.2.6 [0]: normal symbol `void intel::hexl::ForwardTransformToBitReverseAVX512<52>(unsigned long*, unsigned long const*, unsigned long, unsigned long, unsigned long const*, unsigned long const*, unsigned long, unsigned long, unsigned long, unsigned long)'
+        10:	binding file libhexl.so.1.2.6 [0] to libhexl.so.1.2.6 [0]: normal symbol `void intel::hexl::EltwiseMultModAVX512Float<4>(unsigned long*, unsigned long const*, unsigned long const*, unsigned long, unsigned long)'
+        10:	binding file libhexl.so.1.2.6 [0] to libhexl.so.1.2.6 [0]: normal symbol `void intel::hexl::InverseTransformFromBitReverseAVX512<52>(unsigned long*, unsigned long const*, unsigned long, unsigned long, unsigned long const*, unsigned long const*, unsigned long, unsigned long, unsigned long, unsigned long)'
+oracle,1048576,PASS
