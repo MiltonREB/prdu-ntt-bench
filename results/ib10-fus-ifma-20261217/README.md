@@ -24,8 +24,8 @@ results; they are parallel diagnostics.
 | `neg_ifma02` | canonical radix-2 butterfly, variable twiddles | 30-bit: 6.21/5.39/3.48/1.71× at 1k/16k/262k/1M; 50-bit: 6.21/2.92/3.10/2.37× | butterfly only; no NTT/HEXL/API32; one host |
 | `neg_ifma03` | forward negacyclic NTT (twist+bit reversal included; inverse checked but not timed) | 1.12–2.06× vs scalar across 30/48/50/51 bits | no convolution benchmark; scalar Shoup with vectorization disabled; one host |
 | `neg_ifma04` | fused prototype (forward/inverse/convolution) | 1.30–1.92× at N=64/1k/16k, but **0.42–0.96× at 262k/1M** (regression) | extra workspace/precompute excluded; RSS not measured; convolution checked only at N=64; one host |
-| `neg_ifma04d` | base vs "direct" variant | direct forward faster at large N, but direct inverse/convolution much slower (e.g. 50-bit N=1M conv 108.2 vs 56.2 ms) | **no README**, no compiler/cpu files; no protocol; one host |
-| `neg_ifma04e` | base vs "direct" variant | direct inverse/convolution much faster (50-bit N=1M conv 39.3 vs 55.3 ms); direct forward similar/slightly slower | **no README**; one host; contradictory to 04d — needs author clarification before use |
+| `neg_ifma04d` | direct forward + **scalar inverse** | direct forward faster at large N, but direct inverse/convolution much slower (e.g. 50-bit N=1M conv 108.2 vs 56.2 ms) | **no README**, no compiler/cpu files; intermediate scaffold; see `ADDENDUM.md` |
+| `neg_ifma04e` | direct forward + **vectorized inverse** | inverse/convolution much faster (50-bit N=1M conv 39.3 vs 55.3 ms); completes 04d; forward same as 04d | **no README**; one host; see `ADDENDUM.md` (diff + local rerun) |
 
 Audit notes:
 - `neg_ifma04` confirms the **large-N regression** risk: a fused candidate that
@@ -108,8 +108,9 @@ for this line; `fus_proof01` is a hand proof for the FP64 pointwise quotient.
   contract and is a portability risk compared with integer Shoup.
 - FUS-16 shows PRDU slower than HEXL; no claim of "ventaja arquitectónica" at
   same modulus is supported yet.
-- `neg_ifma04d/e` lack READMEs and contradict each other; do not rely on them
-  until clarified.
+- `neg_ifma04d/e` lack READMEs but **do not contradict**: 04d is scalar-inverse
+  scaffold, 04e is the completed vector-inverse direct variant (see
+  `ADDENDUM.md` for diff and local rerun).
 
 ## 4. What this changes in our route
 
@@ -124,9 +125,10 @@ for this line; `fus_proof01` is a hand proof for the FP64 pointwise quotient.
    needs formal bounds or replacement by integer Shoup.
 4. **Before adopting FUS memory plans**, resolve FUS-15 4/7-worker equivalence
    and FUS-14 affinity/C-C variability; C/F latency differences are small.
-5. **Clarify neg_ifma04d/e** (README/protocol/diff) and keep 51-bit rows
-   outside the `4q<2^52` region. Do not use 30-bit q≈2^30 rows to claim p30
-   vector16 superiority.
+5. **neg_ifma04d/e clarified in `ADDENDUM.md`**: 04d is vector-forward/scalar-
+   inverse scaffold; 04e adds vector inverse and fixes large-N inverse/
+   convolution. Keep 51-bit rows outside the `4q<2^52` region. Do not use
+   30-bit q≈2^30 rows to claim p30 vector16 superiority.
 
 ## 5. Evidence copied here
 
