@@ -1,0 +1,8 @@
+CPU(s):                                  4
+On-line CPU(s) list:                     0-3
+Model name:                              Intel(R) Xeon(R) 6973P-C
+CPU(s) scaling MHz:                      163%
+CPU max MHz:                             2600.0000
+CPU min MHz:                             800.0000
+NUMA node0 CPU(s):                       0-3
+ISA_OK

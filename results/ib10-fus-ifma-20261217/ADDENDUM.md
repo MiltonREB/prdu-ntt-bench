@@ -83,6 +83,12 @@ route; gap is total latency vs that run's own HEXL):
 | | 1048576 | 24.518 | 24.525 | 17.490 | +40.18% | +40.22% |
 | **Xeon 8573C / GCC13.3 (50197844183)** | 262144 | 4.503 | 4.438 | 3.239 | **+39.03%** | **+37.02%** |
 | | 1048576 | 26.273 | 25.921 | 16.907 | **+55.40%** | **+53.32%** |
+| **Xeon 6975P-C / GCC13.3 (50198108358)** | 262144 | 3.913 | 3.901 | 2.592 | **+50.96%** | **+50.54%** |
+| | 1048576 | 22.142 | 21.908 | 13.688 | **+61.76%** | **+60.05%** |
+| Xeon 6973P-C / GCC13.3 (50198142808) | 262144 | 4.268 | 4.284 | 2.577 | +65.62% | +66.24% |
+| | 1048576 | 22.165 | 22.005 | 13.722 | +61.53% | +60.36% |
+| EPYC 9V45 / GCC11.4 (50198108358) | 262144 | 2.157 | 2.105 | 1.701 | +26.81% | +23.75% |
+| | 1048576 | 9.382 | 9.367 | 8.003 | +17.23% | +17.04% |
 | EPYC 9V74 / GCC11.4 (50197835765) | 262144 | 3.173 | 3.193 | 2.474 | +28.25% | +29.06% |
 | | 1048576 | 14.019 | 14.113 | 12.478 | +12.35% | +13.10% |
 | EPYC 9V74 / GCC13.3 (50197835765) | 262144 | 3.030 | 3.038 | 2.576 | +17.62% | +17.93% |
@@ -90,29 +96,33 @@ route; gap is total latency vs that run's own HEXL):
 | EPYC 9V74 / GCC13.3 (50196942256) | 262144 | 3.063 | 3.059 | 2.863 | +6.98% | +6.85% |
 | | 1048576 | 14.438 | 14.220 | 12.998 | +11.08% | +9.40% |
 
-- **Intel replication confirms the FUS-16 direction on both Intel hosts, and
-  the target Xeon 8573C is worse than EPYC:** on Xeon 8573C GCC13.3 PRDU is
-  +37–39% slower at 262k and +53–55% slower at 1M than HEXL 1.2.6. It is not an
-  AMD-only artifact, and the target Xeon 8573C does not rescue the gap.
+- **Intel replication confirms the FUS-16 direction on all three tested Intel
+  Xeons (6975P-C, 8573C, 6973P-C), and the target Xeons are worse than EPYC:**
+  on Xeon 6975P-C GCC13.3 PRDU is +50.5–51.0% slower at 262k and +60.1–61.8%
+  slower at 1M; on 8573C +37–39% / +53–55%; on 6973P-C +65.6–66.2% / +60.4–
+  61.5%. It is not an AMD-only artifact; target Xeon 6975P-C/8573C do not
+  rescue the gap.
 - **Compiler/host sensitivity is large:** on EPYC 9V74 the same GCC13.3 gives
   +7.0–17.6% at 262k and +9.4–13.1% at 1M (two EPYC runs); GCC11.4 gives
   +28.3–29.1% at 262k; the original FUS-16 package (GCC14.2) gives
   +16.6–17.6% at 262k. The gap on Intel Xeon is larger than on EPYC, but the
   exact percentage is host/compiler/run dependent. One runner per cell, one
   replicate, one worker, no caps/RSS.
-- Scope: Xeon 6973P-C, Xeon 8573C, EPYC 9V74; **Xeon 6975P-C still pending**.
-  Evidence: `fus16_repro/xeon6973P-C/`, `fus16_repro/xeon8573C-gcc13/`,
-  `fus16_repro/EPYC9V74-gcc11/`, `fus16_repro/EPYC9V74-gcc13/`; runs
-  50196756508, 50197844183, 50197835765, 50196942256. The ubuntu-24.04 leg of
-  50196756508 was EPYC 7763 without AVX512IFMA (`N/A_ISA`).
+- Scope: Xeon 6973P-C, Xeon 8573C, Xeon 6975P-C, EPYC 9V74, EPYC 9V45; all
+  target Xeons now have at least one FUS-16 run. Evidence:
+  `fus16_repro/xeon6973P-C/`, `xeon6973P-C-gcc13/`, `xeon8573C-gcc13/`,
+  `xeon6975P-C-gcc13/`, `EPYC9V74-gcc11/`, `EPYC9V74-gcc13/`,
+  `EPYC9V45-gcc11/`; runs 50196756508, 50197844183, 50197835765, 50196942256,
+  50198108358, 50198142808. The ubuntu-24.04 leg of 50196756508 was EPYC 7763
+  without AVX512IFMA (`N/A_ISA`).
 
 ## 3. What remains after this addendum
 
 - **Close the FUS-16 gap**: still P0. This addendum confirms it is real on a
   second host and larger locally; no optimization is claimed here.
-- **Xeon 6975P-C / 8573C FUS-16**: still not measured; Xeon 6973P-C (run
-  50196756508) already confirms the gap on Intel; need broader Intel campaign
-  and caps.
+- **Xeon FUS-16**: 6975P-C, 8573C and 6973P-C now measured; all show PRDU
+  slower than HEXL. Still need caps, multi-replicate controlled campaign, and
+  optimization/phase profiling; not just more hosts.
 - `neg_ifma04e` direct variant and `neg_ifma04` fused variant need a short
   README/protocol; `neg_ifma04d` is an intermediate scaffold.
 - G2 Lean, FUS-15 4/7, FUS-14, G6/G7/R4B/NT08/G9 remain as previously listed.

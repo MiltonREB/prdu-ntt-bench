@@ -1,0 +1,5 @@
+CPU(s):                                  4
+On-line CPU(s) list:                     0-3
+Model name:                              Intel(R) Xeon(R) 6975P-C
+NUMA node0 CPU(s):                       0-3
+ISA_OK
