@@ -1,0 +1,36 @@
+name: IFMA52 Shoup Lean bounds (public)
+on:
+  push:
+    branches: ['analysis/ib10-fus-ifma-20261217']
+    paths:
+      - 'lean/**'
+      - '.github/workflows/ib10-ifma52-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: lean
+          build: false
+          use-mathlib-cache: true
+      - name: Compile IFMA52 Shoup bounds
+        run: |
+          set -euo pipefail
+          cd lean
+          lake env lean IFMA52Shoup.lean 2>&1 | tee "$GITHUB_WORKSPACE/ifma52-lean.log"
+      - name: Upload Lean log
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ifma52-lean-log-public
+          path: ifma52-lean.log
+          if-no-files-found: warn
+          retention-days: 14
