@@ -68,12 +68,36 @@ Median total / kernel latency (ms):
   data strengthens that the gap is not an EPYC-only artifact and adds a second
   Intel data point (not Xeon 6975P-C/8573C).
 
+## 2b. GitHub Intel Xeon 6973P-C replication (run 50196756508)
+
+The added workflow `.github/workflows/ib10-fus16-hexl.yml` built HEXL 1.2.6 on
+the runner and ran the unmodified FUS-16 comparator on **Intel Xeon 6973P-C,
+GCC 11.4.0**, 4 logical CPUs, one worker, one replicate per size. Both oracle
+lines are PASS; all C/F/H coefficient outputs matched inside `compare`.
+Median total / kernel latency (ms, 24 measured batches per route):
+
+| N | C total | F total | HEXL total | C vs HEXL | F vs HEXL |
+|---:|---:|---:|---:|---:|---:|
+| 262144 | 4.724 / 4.438 | 4.612 / 4.328 | 3.607 / 3.324 | **+30.97%** | **+27.86%** |
+| 1048576 | 24.518 / 22.746 | 24.525 / 22.781 | 17.490 / 15.679 | **+40.18%** | **+40.22%** |
+
+- **Intel replication confirms the FUS-16 direction:** PRDU C/F is slower than
+  HEXL 1.2.6 at equal p50 on Xeon 6973P-C too, and the gap is larger than on
+  the EPYC 9V74 campaign. It is not an AMD-only artifact.
+- Scope: one Xeon 6973P-C runner, GCC 11.4, one replicate, single worker, no
+  caps/RSS, non-Xeon 6975P-C/8573C. This is a replication of direction, not a
+  full G4 matrix.
+- Evidence: `fus16_repro/xeon6973P-C/` (csv, oracle `.err`, host/flags/compiler,
+  build/cmake logs); run 50196756508. The ubuntu-24.04 leg was EPYC 7763
+  without AVX512IFMA and reported `N/A_ISA`.
+
 ## 3. What remains after this addendum
 
 - **Close the FUS-16 gap**: still P0. This addendum confirms it is real on a
   second host and larger locally; no optimization is claimed here.
-- **Xeon 6975P-C / 8573C FUS-16**: still not measured; need a controlled Intel
-  campaign with HEXL 1.2.6 and caps.
+- **Xeon 6975P-C / 8573C FUS-16**: still not measured; Xeon 6973P-C (run
+  50196756508) already confirms the gap on Intel; need broader Intel campaign
+  and caps.
 - `neg_ifma04e` direct variant and `neg_ifma04` fused variant need a short
   README/protocol; `neg_ifma04d` is an intermediate scaffold.
 - G2 Lean, FUS-15 4/7, FUS-14, G6/G7/R4B/NT08/G9 remain as previously listed.
