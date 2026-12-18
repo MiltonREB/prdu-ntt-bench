@@ -118,6 +118,24 @@ route; gap is total latency vs that run's own HEXL):
 
 ## 3. What remains after this addendum
 
+### Phase profile (new, `fus16_profile/PROFILE.md`)
+
+The phase profiler on Xeon 8573C / 6975P-C / EPYC 9V45 shows the gap is
+**forward + inverse**, not pointwise:
+
+| Host / 1M | Forward C vs H | Pointwise C vs H | Inverse C vs H |
+|---|---:|---:|---:|
+| Xeon 8573C | 16.264 vs 10.053 ms (+61.8%) | 0.668 vs 0.663 ms (+0.8%) | 8.012 vs 4.605 ms (+74.0%) |
+| Xeon 6975P-C | 14.204 vs 8.622 ms (+64.7%) | 0.604 vs 0.608 ms (−0.7%) | 6.837 vs 3.907 ms (+75.0%) |
+| EPYC 9V45 | 5.803 vs 5.014 ms (+15.7%) | 0.294 vs 0.238 ms (+23.5%) | 2.527 vs 1.971 ms (+28.2%) |
+
+Pointwise is at parity; normalization/fusion cannot close the gap. The next
+modification must target the forward/inverse butterfly path (Intel stage
+layout/permutation/carry/codegen), not pointwise. `F`'s `inverse_compact` is
+slightly faster than C (8573C 7.737 vs 8.012 ms at 1M) but still far from HEXL.
+
+## 3b. What remains after this addendum
+
 - **Close the FUS-16 gap**: still P0. This addendum confirms it is real on a
   second host and larger locally; no optimization is claimed here.
 - **Xeon FUS-16**: 6975P-C, 8573C and 6973P-C now measured; all show PRDU

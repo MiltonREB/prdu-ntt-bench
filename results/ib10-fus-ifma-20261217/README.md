@@ -135,7 +135,10 @@ for this line; `fus_proof01` is a hand proof for the FP64 pointwise quotient.
    close the +16.6%/+7.0% gap vs HEXL at equal p50 (profile phases, try FUS
    mode 1, check caps/Intel, and compare like-for-like pointwise). The Xeon
    6973P-C, 8573C and 6975P-C replications show the gap is larger on Intel
-   (+28–66%), so this is the primary blocker.
+   (+28–66%), so this is the primary blocker. **Phase profile** (`fus16_profile/
+   PROFILE.md`): pointwise is at parity; forward/inverse account for the gap
+   (Xeon 6975P-C 1M forward +64.7%, inverse +75.0%; 8573C +61.8%/+74.0%);
+   optimize butterflies/stage layout, not pointwise or normalization.
 3. **G2 formal remains open:** FUS-PROOF-01 is not Lean; the FP64 quotient path
    needs formal bounds or replacement by integer Shoup.
 4. **Before adopting FUS memory plans**, resolve FUS-15 4/7-worker equivalence
