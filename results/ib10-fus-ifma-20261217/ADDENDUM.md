@@ -155,6 +155,23 @@ Run 50199265461 built both HEXL and FUS-16 with GCC14.2 on the target Xeons
 implementation issue (forward/inverse butterflies), not the compiler or
 pointwise. Evidence: `fus16_gcc14/xeon8573C-gcc14/`, `xeon6975P-C-gcc14/`.
 
+### Clang 18 sensitivity
+
+Clang 18.1.3 (with HEXL built by Clang) on Xeon 6975P-C, three runs
+(runs 50202271826, 50202280053; oracle PASS):
+
+| Xeon 6975P-C / Clang18 | 262k C/F vs HEXL | 1M C/F vs HEXL |
+|---|---:|---:|
+| run a | 3.617/3.627 vs 2.749 ms → +31.6/+31.9% | 22.143/22.077 vs 14.379 ms → +54.0/+53.5% |
+| run b | 3.949/3.947 vs 2.757 ms → +43.2/+43.2% | 22.182/21.997 vs 14.455 ms → +53.5/+52.2% |
+| run c | 3.616/3.615 vs 2.650 ms → +36.5/+36.4% | 21.740/21.544 vs 13.916 ms → +56.2/+54.8% |
+
+Clang improves the 262k gap versus GCC13 (+51% → ~+32–43%) but **does not
+close it**; 1M remains +52–56%. EPYC 9V45 Clang: 262k +27.6/+21.4%, 1M
++24.8/+23.8%. Compiler choice helps modestly; forward/inverse implementation
+remains the blocker. Evidence: `fus16_clang/xeon6975P-C-clang18/`,
+`EPYC9V45-clang18/`.
+
 ## 3b. What remains after this addendum
 
 - **Close the FUS-16 gap**: still P0. This addendum confirms it is real on a

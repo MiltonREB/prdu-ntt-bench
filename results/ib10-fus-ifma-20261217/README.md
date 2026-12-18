@@ -141,7 +141,8 @@ for this line; `fus_proof01` is a hand proof for the FP64 pointwise quotient.
    optimize butterflies/stage layout, not pointwise or normalization. **GCC14
    sensitivity** (`fus16_gcc14/`): GCC14.2 does not close the gap (8573C +37/
    +36% at 262k remains; 6975P-C worsens to +56/+71%); compiler-only is not a
-   solution.
+   solution. **Clang18** (`fus16_clang/`): helps 6975P-C 262k (+32–43% vs
+   GCC13 +51%) but 1M remains +52–56%; still not closed.
 3. **G2 formal remains open:** FUS-PROOF-01 is not Lean; the FP64 quotient path
    needs formal bounds or replacement by integer Shoup.
 4. **Before adopting FUS memory plans**, resolve FUS-15 4/7-worker equivalence
