@@ -134,6 +134,27 @@ modification must target the forward/inverse butterfly path (Intel stage
 layout/permutation/carry/codegen), not pointwise. `F`'s `inverse_compact` is
 slightly faster than C (8573C 7.737 vs 8.012 ms at 1M) but still far from HEXL.
 
+### Compiler sensitivity: GCC14.2 vs GCC13.3 on the target Xeons
+
+Run 50199265461 built both HEXL and FUS-16 with GCC14.2 on the target Xeons
+(one replicate, one worker, oracle PASS). Median total latency (ms):
+
+| Host / compiler | N | C | F | HEXL | C vs HEXL | F vs HEXL |
+|---|---:|---:|---:|---:|---:|---:|
+| Xeon 8573C / GCC13.3 | 262144 | 4.503 | 4.438 | 3.239 | +39.0% | +37.0% |
+| Xeon 8573C / GCC14.2 | 262144 | 4.441 | 4.389 | 3.237 | +37.2% | +35.6% |
+| Xeon 8573C / GCC13.3 | 1048576 | 26.273 | 25.921 | 16.907 | +55.4% | +53.3% |
+| Xeon 8573C / GCC14.2 | 1048576 | 26.141 | 25.807 | 17.080 | +53.0% | +51.1% |
+| Xeon 6975P-C / GCC13.3 | 262144 | 3.913 | 3.901 | 2.592 | +51.0% | +50.5% |
+| Xeon 6975P-C / GCC14.2 | 262144 | 4.028 | 4.047 | 2.582 | +56.0% | +56.7% |
+| Xeon 6975P-C / GCC13.3 | 1048576 | 22.142 | 21.908 | 13.688 | +61.8% | +60.1% |
+| Xeon 6975P-C / GCC14.2 | 1048576 | 21.707 | 21.672 | 12.696 | +71.0% | +70.7% |
+
+**Compiler-only change is not a solution:** GCC14 helps 8573C only marginally
+(~1–2 pp) and makes the 6975P-C gap worse. The remaining gap is a kernel
+implementation issue (forward/inverse butterflies), not the compiler or
+pointwise. Evidence: `fus16_gcc14/xeon8573C-gcc14/`, `xeon6975P-C-gcc14/`.
+
 ## 3b. What remains after this addendum
 
 - **Close the FUS-16 gap**: still P0. This addendum confirms it is real on a

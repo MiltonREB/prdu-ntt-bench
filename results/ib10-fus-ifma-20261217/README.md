@@ -138,7 +138,10 @@ for this line; `fus_proof01` is a hand proof for the FP64 pointwise quotient.
    (+28–66%), so this is the primary blocker. **Phase profile** (`fus16_profile/
    PROFILE.md`): pointwise is at parity; forward/inverse account for the gap
    (Xeon 6975P-C 1M forward +64.7%, inverse +75.0%; 8573C +61.8%/+74.0%);
-   optimize butterflies/stage layout, not pointwise or normalization.
+   optimize butterflies/stage layout, not pointwise or normalization. **GCC14
+   sensitivity** (`fus16_gcc14/`): GCC14.2 does not close the gap (8573C +37/
+   +36% at 262k remains; 6975P-C worsens to +56/+71%); compiler-only is not a
+   solution.
 3. **G2 formal remains open:** FUS-PROOF-01 is not Lean; the FP64 quotient path
    needs formal bounds or replacement by integer Shoup.
 4. **Before adopting FUS memory plans**, resolve FUS-15 4/7-worker equivalence

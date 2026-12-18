@@ -1,0 +1,30 @@
+[  3%] Building C object cmake/third-party/cpu-features/cpu-features-build/CMakeFiles/utils.dir/src/filesystem.c.o
+[  7%] Building C object cmake/third-party/cpu-features/cpu-features-build/CMakeFiles/utils.dir/src/stack_line_reader.c.o
+[ 11%] Building C object cmake/third-party/cpu-features/cpu-features-build/CMakeFiles/utils.dir/src/string_view.c.o
+[ 11%] Built target utils
+[ 14%] Building C object cmake/third-party/cpu-features/cpu-features-build/CMakeFiles/cpu_features.dir/src/cpuinfo_x86.c.o
+[ 18%] Linking C static library lib/libcpu_features.a
+[ 18%] Built target cpu_features
+[ 22%] Building CXX object hexl/CMakeFiles/hexl.dir/eltwise/eltwise-mult-mod.cpp.o
+[ 25%] Building CXX object hexl/CMakeFiles/hexl.dir/eltwise/eltwise-reduce-mod.cpp.o
+[ 29%] Building CXX object hexl/CMakeFiles/hexl.dir/eltwise/eltwise-sub-mod.cpp.o
+[ 33%] Building CXX object hexl/CMakeFiles/hexl.dir/eltwise/eltwise-add-mod.cpp.o
+[ 37%] Building CXX object hexl/CMakeFiles/hexl.dir/eltwise/eltwise-fma-mod.cpp.o
+[ 40%] Building CXX object hexl/CMakeFiles/hexl.dir/eltwise/eltwise-cmp-add.cpp.o
+[ 44%] Building CXX object hexl/CMakeFiles/hexl.dir/eltwise/eltwise-cmp-sub-mod.cpp.o
+[ 48%] Building CXX object hexl/CMakeFiles/hexl.dir/ntt/ntt-internal.cpp.o
+[ 51%] Building CXX object hexl/CMakeFiles/hexl.dir/ntt/ntt-radix-2.cpp.o
+[ 55%] Building CXX object hexl/CMakeFiles/hexl.dir/ntt/ntt-radix-4.cpp.o
+[ 59%] Building CXX object hexl/CMakeFiles/hexl.dir/number-theory/number-theory.cpp.o
+[ 62%] Building CXX object hexl/CMakeFiles/hexl.dir/eltwise/eltwise-mult-mod-avx512dq.cpp.o
+[ 66%] Building CXX object hexl/CMakeFiles/hexl.dir/eltwise/eltwise-mult-mod-avx512ifma.cpp.o
+[ 70%] Building CXX object hexl/CMakeFiles/hexl.dir/eltwise/eltwise-reduce-mod-avx512.cpp.o
+[ 74%] Building CXX object hexl/CMakeFiles/hexl.dir/eltwise/eltwise-add-mod-avx512.cpp.o
+[ 77%] Building CXX object hexl/CMakeFiles/hexl.dir/eltwise/eltwise-cmp-sub-mod-avx512.cpp.o
+[ 81%] Building CXX object hexl/CMakeFiles/hexl.dir/eltwise/eltwise-cmp-add-avx512.cpp.o
+[ 85%] Building CXX object hexl/CMakeFiles/hexl.dir/eltwise/eltwise-sub-mod-avx512.cpp.o
+[ 88%] Building CXX object hexl/CMakeFiles/hexl.dir/eltwise/eltwise-fma-mod-avx512.cpp.o
+[ 92%] Building CXX object hexl/CMakeFiles/hexl.dir/ntt/fwd-ntt-avx512.cpp.o
+[ 96%] Building CXX object hexl/CMakeFiles/hexl.dir/ntt/inv-ntt-avx512.cpp.o
+[100%] Linking CXX static library lib/libhexl.a
+[100%] Built target hexl

@@ -1,0 +1,8 @@
+CPU(s):                                  4
+On-line CPU(s) list:                     0-3
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+CPU(s) scaling MHz:                      131%
+CPU max MHz:                             2300.0000
+CPU min MHz:                             800.0000
+NUMA node0 CPU(s):                       0-3
+ISA_OK
