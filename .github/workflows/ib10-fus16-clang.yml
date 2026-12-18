@@ -1,0 +1,68 @@
+name: FUS-16 Clang sensitivity - Intel
+on:
+  push:
+    branches: ['analysis/ib10-fus-ifma-20261217']
+    paths: ['.github/workflows/ib10-fus16-clang.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fus16clang:
+    strategy:
+      fail-fast: false
+      matrix:
+        leg: [a, b]
+        os: [ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Host and toolchain
+        run: |
+          lscpu | grep -E 'Model name|CPU\(s\)|MHz' > host.txt || true
+          grep -m1 '^flags' /proc/cpuinfo > flags.txt || true
+          if ! grep -qw avx512ifma /proc/cpuinfo; then
+            echo "N/A_ISA: AVX512IFMA not exposed" | tee -a host.txt
+            exit 0
+          fi
+          sudo apt-get update -qq > apt_update.log 2>&1 || true
+          sudo apt-get install -y -qq clang > apt_install.log 2>&1
+          clang++ --version > compiler.txt 2>&1
+          cat compiler.txt
+          echo "ISA_OK" >> host.txt
+      - name: Build HEXL 1.2.6 with Clang
+        run: |
+          set -euo pipefail
+          if ! grep -q ISA_OK host.txt; then exit 0; fi
+          git clone -q --depth 1 --branch v1.2.6 https://github.com/intel/hexl.git hexl
+          cmake -S hexl -B hexl/build -DCMAKE_BUILD_TYPE=Release -DHEXL_BENCHMARK=OFF -DHEXL_TESTING=OFF -DHEXL_EXPORT=ON -DCMAKE_INSTALL_PREFIX=$HOME/hexl-install -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ > cmake.log 2>&1
+          cmake --build hexl/build -j"$(nproc)" > build.log 2>&1
+          cmake --install hexl/build > install.log 2>&1
+      - name: Compile and run FUS-16 with Clang
+        run: |
+          set -euo pipefail
+          if ! grep -q ISA_OK host.txt; then exit 0; fi
+          cd results/ib10-fus-ifma-20261217/fus16_repro
+          clang++ -std=c++20 -O3 -march=native -fno-fast-math -ffp-contract=off -I$HOME/hexl-install/include compare.cpp -L$HOME/hexl-install/lib -lhexl -pthread -o compare_clang 2> compile.err
+          export OMP_NUM_THREADS=1
+          ./compare_clang 262144 0 > "$GITHUB_WORKSPACE/clang_262k.csv" 2> "$GITHUB_WORKSPACE/clang_262k.err"
+          ./compare_clang 1048576 0 > "$GITHUB_WORKSPACE/clang_1m.csv" 2> "$GITHUB_WORKSPACE/clang_1m.err"
+          cat "$GITHUB_WORKSPACE/clang_262k.err" "$GITHUB_WORKSPACE/clang_1m.err"
+      - name: Upload Clang evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: fus16-clang-${{ matrix.leg }}
+          path: |
+            host.txt
+            flags.txt
+            compiler.txt
+            clang_262k.csv
+            clang_262k.err
+            clang_1m.csv
+            clang_1m.err
+            results/ib10-fus-ifma-20261217/fus16_repro/compile.err
+          if-no-files-found: warn
+          retention-days: 14
