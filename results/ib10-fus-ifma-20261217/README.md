@@ -98,18 +98,20 @@ for this line; `fus_proof01` is a hand proof for the FP64 pointwise quotient.
   fusion improved PRDU substantially but did not yet produce an architectural
   advantage over HEXL.
 
-  **Intel replication (run 50196756508, Xeon 6973P-C, GCC 11.4):** C/F total
-  at 262k 4.724/4.612 ms vs HEXL 3.607 ms (**+30.97/+27.86%**); at 1M
-  24.518/24.525 ms vs 17.490 ms (**+40.18/+40.22%**); oracle PASS. Same
-  direction, larger gap; one replicate, one worker, no caps; not Xeon
-  6975P-C/8573C. See `ADDENDUM.md` and `fus16_repro/xeon6973P-C/`.
+  **Intel replications (runs 50196756508 / 50197844183):** Xeon 6973P-C,
+  GCC 11.4: 262k C/F 4.724/4.612 ms vs HEXL 3.607 ms (**+30.97/+27.86%**);
+  1M 24.518/24.525 vs 17.490 ms (**+40.18/+40.22%**). **Xeon 8573C, GCC 13.3:**
+  262k 4.503/4.438 vs 3.239 ms (**+39.03/+37.02%**); 1M 26.273/25.921 vs
+  16.907 ms (**+55.40/+53.32%**); oracle PASS. Same direction, larger gap on
+  Intel; the target 8573C is worse than EPYC. One replicate/worker, no caps;
+  Xeon 6975P-C still pending. See `ADDENDUM.md` and `fus16_repro/`.
 
 ## 3. Cross-cutting limits
 
 - Main campaign on AMD EPYC 9V74 (GCC 14.2); FUS-16 replicated on Intel Xeon
-  6973P-C (GCC 11.4) and a local Ice Lake smoke run; still no Xeon
-  6975P-C/8573C, no caps matrix, no SEAL/OpenFHE/IBM, no G5/G6, no selector
-  promotion.
+  6973P-C (GCC 11.4), Xeon 8573C (GCC 13.3) and a local Ice Lake smoke run;
+  still no Xeon 6975P-C, no caps matrix, no SEAL/OpenFHE/IBM, no G5/G6, no
+  selector promotion.
 - FUS pointwise uses a **binary64 rounded reciprocal**; `FUS-PROOF-01` is a hand
   proof conditional on round-to-nearest/ties-to-even and no reassociation.
   Builds use `-fno-fast-math -ffp-contract=off`; this is not yet a Lean
@@ -129,8 +131,8 @@ for this line; `fus_proof01` is a hand proof for the FP64 pointwise quotient.
 2. **FUS-16 is a stop condition for advantage claims:** before promoting,
    close the +16.6%/+7.0% gap vs HEXL at equal p50 (profile phases, try FUS
    mode 1, check caps/Intel, and compare like-for-like pointwise). The Xeon
-   6973P-C replication shows the gap is larger on Intel (+28–40%), so this is
-   the primary blocker.
+   6973P-C and 8573C replications show the gap is larger on Intel (+28–55%), so
+   this is the primary blocker.
 3. **G2 formal remains open:** FUS-PROOF-01 is not Lean; the FP64 quotient path
    needs formal bounds or replacement by integer Shoup.
 4. **Before adopting FUS memory plans**, resolve FUS-15 4/7-worker equivalence
