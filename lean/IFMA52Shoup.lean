@@ -42,6 +42,7 @@ theorem p50_lt_B52 : p50 < B52 := by decide
 /-- c = floor(w*B/p) < B for every canonical w < p. -/
 theorem shoupTable52_bound (w : Nat) (hw : w < p50) :
     shoupTable52 w < B52 := by
+  simp only [p50, B52] at hw ⊢
   have h : p50 * (w * B52 / p50) + w * B52 % p50 = w * B52 :=
     Nat.div_add_mod _ _
   have hr : w * B52 % p50 < p50 := Nat.mod_lt _ (by decide)
@@ -54,6 +55,7 @@ theorem shoupEstimate52_bounds (x w : Nat) (hx : x < p50)
     (hw : w < p50) :
     shoupEstimate52 x w * p50 <= x * w ∧
       x * w < (shoupEstimate52 x w + 2) * p50 := by
+  simp only [p50, B52] at hx hw ⊢
   let c := shoupTable52 w
   let r := w * B52 % p50
   let q := shoupEstimate52 x w
@@ -83,6 +85,7 @@ theorem shoupEstimate52_bounds (x w : Nat) (hx : x < p50)
 /-- The unreduced remainder is strictly below 2*p50. -/
 theorem shoupResidue52_bound (x w : Nat) (hx : x < p50)
     (hw : w < p50) : shoupResidue52 x w < 2 * p50 := by
+  simp only [p50, B52] at hx hw ⊢
   have h := shoupEstimate52_bounds x w hx hw
   change shoupEstimate52 x w * p50 <= x * w ∧
     x * w < (shoupEstimate52 x w + 2) * p50 at h
@@ -92,6 +95,7 @@ theorem shoupResidue52_bound (x w : Nat) (hx : x < p50)
 /-- One conditional subtraction yields the exact canonical residue. -/
 theorem shoupCorrect52_exact (x w : Nat) (hx : x < p50)
     (hw : w < p50) : shoupCorrect52 x w = (x * w) % p50 := by
+  simp only [p50, B52] at hx hw ⊢
   have h := shoupEstimate52_bounds x w hx hw
   have hb := shoupResidue52_bound x w hx hw
   have he : x * w = shoupEstimate52 x w * p50 + shoupResidue52 x w := by
@@ -117,6 +121,7 @@ theorem shoupCorrect52_exact (x w : Nat) (hx : x < p50)
     low-52 residual: r < 2*p50 < 2^51 < 2^52. -/
 theorem shoupResidue52_signed52 (x w : Nat) (hx : x < p50)
     (hw : w < p50) : shoupResidue52 x w < 2 ^ 51 := by
+  simp only [p50, B52] at hx hw ⊢
   have hb := shoupResidue52_bound x w hx hw
   omega
 
