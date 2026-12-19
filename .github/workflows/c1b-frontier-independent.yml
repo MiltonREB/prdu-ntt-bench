@@ -1,0 +1,28 @@
+name: C1b frontier independent replay
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  independent_replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install GMP binding and NumPy
+        run: |
+          python -m pip install --disable-pip-version-check gmpy2 numpy
+      - name: Download the pinned public frontier witness
+        run: |
+          curl --fail --location --retry 5 --silent --show-error -o witness_c1b_n3506176.i64le.xz "https://raw.githubusercontent.com/theslyprofessor/opt-certs-2026-12/246ca22bead4419b53be57e02bc95e15aad5dbc6/C_1b_ub_v1/witness_c1b_n3506176.i64le.xz"
+      - name: Run own exact GMP Kronecker verifier
+        run: |
+          python research/c1b_frontera_20261219/independent_replay.py witness_c1b_n3506176.i64le.xz | tee replay_output.txt
+      - name: Upload replay transcript
+        uses: actions/upload-artifact@v4
+        with:
+          name: c1b-frontier-independent-replay
+          path: replay_output.txt
+          if-no-files-found: error
