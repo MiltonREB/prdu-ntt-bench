@@ -1,0 +1,35 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+CheckAxioms.lean:38:5: warning: Variable name `hw` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hw
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CheckAxioms.lean:79:18: warning: This simp argument is unused:
+  B52
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [p50] at h0 h1 ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CheckAxioms.lean:101:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+CheckAxioms.lean:105:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+CheckAxioms.lean:86:18: warning: This simp argument is unused:
+  B52
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [p50] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CheckAxioms.lean:110:18: warning: This simp argument is unused:
+  B52
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [p50] at hb ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'PRDUFormalAlgebra.IFMA52.shoupTable52_bound' depends on axioms: [propext, Quot.sound]
+'PRDUFormalAlgebra.IFMA52.shoupEstimate52_bounds' depends on axioms: [propext, Quot.sound]
+'PRDUFormalAlgebra.IFMA52.shoupResidue52_bound' depends on axioms: [propext, Quot.sound]
+'PRDUFormalAlgebra.IFMA52.shoupCorrect52_exact' depends on axioms: [propext, Quot.sound]
+'PRDUFormalAlgebra.IFMA52.shoupResidue52_signed52' depends on axioms: [propext, Quot.sound]
