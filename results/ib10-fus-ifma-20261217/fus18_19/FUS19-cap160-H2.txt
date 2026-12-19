@@ -1,0 +1,10 @@
+Running as unit: run-u20.service
+167772160
+0
+_: line 6:  2222 Killed                  ./budget "$1" "$2" "$3" 0
+Finished with result: oom-kill
+Main processes terminated with: code=exited/status=137
+Service runtime: 278ms
+CPU time consumed: 284ms
+Memory peak: 1.8M
+Memory swap peak: 0B

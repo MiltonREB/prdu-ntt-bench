@@ -1,0 +1,17 @@
+Running as unit: run-u18.service
+167772160
+0
+153399296
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+sock_throttled 0
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 868ms
+CPU time consumed: 3.376s
+Memory peak: 1.8M
+Memory swap peak: 0B
